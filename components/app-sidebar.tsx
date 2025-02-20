@@ -39,7 +39,13 @@ const items = [
 
 function AppSidebar() {
   return (
-    <Sidebar side="right" variant="floating">
+    <Sidebar side="right" collapsible="icon"
+    // style={{
+    //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+    //       borderBottom:"1px solid rgba(255,255,255, .04)",
+    //       boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
+    // }}
+    className="!bg-stone-500" >
       <SidebarHeader />
       <SidebarContent>
         <SidebarGroup>
@@ -60,7 +66,27 @@ function AppSidebar() {
             </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter />
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+          <div
+          style={{
+            background: "rgba(9, 15, 21, .3)",
+            boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
+            border: "1px solid rgba(255, 255, 255, .04)",
+            padding: "15px",
+            borderRadius: "10px",
+            fontSize: "11px",
+            color: "rgba(255,255,255,.8)",
+            fontWeight: 600,
+          }}
+          className="min-h-10 min-w-10 "
+        >
+          Copyrights @ 2024. Platinum_Hestia
+        </div>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

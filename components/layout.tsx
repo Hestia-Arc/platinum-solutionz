@@ -8,15 +8,19 @@ interface LayoutProps {
 
 function Layout({ children }: LayoutProps) {
   return (
-    <>
+    <div
+      style={{
+        backgroundImage: `url(/chalkboard_screen.jpg)`,
+        backgroundRepeat: "repeat",
+        backgroundSize: "contain",
+      }}
+    >
       <SidebarProvider>
+        <main className="w-full h-full">{children}</main>
+        <SidebarTrigger />
         <AppSidebar />
-        <main className="flex">
-          {children}
-          <SidebarTrigger />
-        </main>
       </SidebarProvider>
-    </>
+    </div>
   );
 }
 
