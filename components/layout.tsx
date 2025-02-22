@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
 import AppSidebar from "./app-sidebar";
+import CustomSidebar, { MobileNavigation } from "./CustomSidebar";
 
 interface LayoutProps {
   children: ReactNode;
@@ -14,12 +15,16 @@ function Layout({ children }: LayoutProps) {
         backgroundRepeat: "repeat",
         backgroundSize: "contain",
       }}
+      className="flex flex-col sm:flex-row h-screen"
     >
-      <SidebarProvider>
-        <main className="w-full h-full">{children}</main>
-        <SidebarTrigger />
-        <AppSidebar />
-      </SidebarProvider>
+      {/* <SidebarProvider> */}
+        <main className="sm:flex-1 h-[85vh] overflow-y-auto overflow-x-hidden">{children}</main>
+       
+        <CustomSidebar/>
+        <MobileNavigation/>
+        {/* <SidebarTrigger /> */}
+        {/* <AppSidebar /> */}
+      {/* </SidebarProvider> */}
     </div>
   );
 }
