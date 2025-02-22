@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
-import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
-import AppSidebar from "./app-sidebar";
+// import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
+// import AppSidebar from "./app-sidebar";
 import CustomSidebar, { MobileNavigation } from "./CustomSidebar";
 
 interface LayoutProps {
