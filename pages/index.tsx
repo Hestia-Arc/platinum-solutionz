@@ -23,7 +23,7 @@ export default function Home() {
     >
       <div className="flex flex-col justify-center gap-3">
         <h6>Welcome &sbquo; </h6>
-        <h4 className=" text-title">I'm Platinum_Hestia</h4>
+        <h4 className=" text-title">I&apos;m Platinum_Hestia</h4>
         <div
           style={{
             backgroundColor: "rgba(130, 36, 227, 0.04)",
