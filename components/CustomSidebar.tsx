@@ -1,6 +1,27 @@
-import { Calendar, Home, Search, User } from "lucide-react";
+import {
+  GalleryVerticalEnd,
+  Github,
+  Home,
+  Keyboard,
+  Linkedin,
+  MessageCircleMore,
+  Plus,
+  Search,
+  Settings,
+  User,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 
 function CustomSidebar() {
   const date = new Date().getFullYear();
@@ -35,7 +56,7 @@ function CustomSidebar() {
           </div>
         </div>
 
-        <div>© {date} Platinum_Hestia</div>
+        <div>&copy; {date} Platinum_Hestia</div>
       </div>
     </div>
   );
@@ -57,7 +78,7 @@ const items = [
   {
     title: "Projects",
     url: "/projects",
-    icon: Calendar,
+    icon: GalleryVerticalEnd,
   },
   {
     title: "Resources",
@@ -83,9 +104,7 @@ export const MobileNavigation = () => {
       >
         {items.map((item) => (
           <div key={item.title}>
-            <Link href={item.url}
-             className="flex items-center  "
-             >
+            <Link href={item.url} className="flex items-center  ">
               <item.icon />
             </Link>
             {/* </SidebarMenuButton> */}
@@ -101,7 +120,75 @@ export const MobileNavigation = () => {
           }}
           className="h-full w-12 flex items-center justify-center "
         >
-          <Search />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              {/* <Button variant="outline"> */}
+              <MessageCircleMore />
+              {/* </Button> */}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuLabel>Socials</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <Linkedin />
+                  <span>LinkedIn</span>
+                  {/* <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut> */}
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Github />
+                  <span>GitHub</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Settings />
+                  <span>Settings</span>
+                  {/* <DropdownMenuShortcut>⌘S</DropdownMenuShortcut> */}
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Keyboard />
+                  <span>Keyboard shortcuts</span>
+                  {/* <DropdownMenuShortcut>⌘K</DropdownMenuShortcut> */}
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <Users />
+                  <span>Team</span>
+                </DropdownMenuItem>
+                {/* <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              <UserPlus />
+              <span>Invite users</span>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>
+                  <Mail />
+                  <span>Email</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <MessageSquare />
+                  <span>Message</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <PlusCircle />
+                  <span>More...</span>
+                </DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub> */}
+                <DropdownMenuItem>
+                  <Plus />
+                  <span>New Team</span>
+                  {/* <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut> */}
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {/*  */}
         </div>
 
         {/* <div>@{date}. Platinum_Hestia</div> */}

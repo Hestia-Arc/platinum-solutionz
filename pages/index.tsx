@@ -11,13 +11,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// &apos; = '
+// &lsquo; = 
+// &#39; = 
+// &rsquo; =
+
 export default function Home() {
   return (
     <div
       className={`${geistSans.variable} ${geistMono.variable} h-screen p-4 lg:py-16 lg:px-10 flex font-[family-name:var(--font-geist-sans)]`}
     >
       <div className="flex flex-col justify-center gap-3">
-        <h6>Welcome,</h6>
+        <h6>Welcome &sbquo; </h6>
         <h4 className=" text-title">I'm Platinum_Hestia</h4>
         <div
           style={{

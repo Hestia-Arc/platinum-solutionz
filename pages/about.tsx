@@ -1,6 +1,5 @@
 import { Separator } from "@/components/ui/separator";
 import { style } from "./projects";
-import { Divide } from "lucide-react";
 import { useState } from "react";
 
 function About() {
