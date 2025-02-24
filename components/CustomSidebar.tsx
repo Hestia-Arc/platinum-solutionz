@@ -35,7 +35,7 @@ function CustomSidebar() {
           </div>
         </div>
 
-        <div>@{date}. Platinum_Hestia</div>
+        <div>© {date} Platinum_Hestia</div>
       </div>
     </div>
   );
@@ -68,7 +68,7 @@ const items = [
 
 export const MobileNavigation = () => {
   return (
-    <div className="w-full h-[15vh] p-2  block sm:hidden  ">
+    <div className="w-full h-[65px] p-2 block sm:hidden  ">
       <div
         style={{
           fontWeight: "bold",
@@ -79,21 +79,29 @@ export const MobileNavigation = () => {
           borderTop: "1px solid rgba(255,255,255, .04)",
           boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
         }}
-        className="w-full h-full px-3 rounded flex items-center justify-center "
+        className="w-full h-full rounded pl-5  flex items-center justify-between "
       >
-        {/* <div>Platinum Solutionz</div> */}
+        {items.map((item) => (
+          <div key={item.title}>
+            <Link href={item.url}
+             className="flex items-center  "
+             >
+              <item.icon />
+            </Link>
+            {/* </SidebarMenuButton> */}
+          </div>
+        ))}
 
-        <div className="w-full flex justify-between text-[12px] ">
-          {items.map((item) => (
-            <div key={item.title}>
-              {/* <SidebarMenuButton asChild> */}
-              <Link href={item.url} className="flex items-center gap-2">
-                <item.icon />
-                {/* <span>{item.title}</span> */}
-              </Link>
-              {/* </SidebarMenuButton> */}
-            </div>
-          ))}
+        {/* socials */}
+        <div
+          style={{
+            backgroundColor: "rgba(130, 36, 227, 0.04)",
+            borderBottom: "1px solid rgba(255,255,255, .04)",
+            boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
+          }}
+          className="h-full w-12 flex items-center justify-center "
+        >
+          <Search />
         </div>
 
         {/* <div>@{date}. Platinum_Hestia</div> */}
