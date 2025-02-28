@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import UnderStyle from "@/components/UnderStyle";
-import SvgChain, { SvgChainVertical } from "@/components/SvgChain";
+import SvgChain from "@/components/SvgChain";
+import BoxFades from "@/components/BoxFades";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,8 +25,9 @@ export default function Home() {
     <div
       className={`${geistSans.variable} ${geistMono.variable} h-screen relative p-4 lg:py-16 lg:px-10 flex font-[family-name:var(--font-geist-sans)]`}
     >
-      <div className=" absolute top-[-10%] bottom-0 left-[-2%] z-[-0]">
-        <SvgChainVertical />
+      <div className=" absolute top-0 bottom-0 left-0 z-[-0]">
+        <BoxFades/>
+        {/* <SvgChainVertical /> */}
       </div>
       <div className="flex flex-col justify-center gap-3 z-50 pl-28">
         <h6>Welcome &sbquo; </h6>

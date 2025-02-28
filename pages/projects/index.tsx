@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 // import { Button } from "@/components/ui/button";
 // import { Input } from "@/components/ui/input";
 // import { Label } from "@/components/ui/label";
@@ -28,30 +28,25 @@ function Projects() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className=" h-screen relative p-4 lg:pt-6 lg:pb-1 lg:px-10">
-      <div className=" absolute top-[-10%] bottom-0 left-[-2%] z-[-0]">
+    <div className=" h-screen relative p-4 lg:pt-6 lg:pb-1 lg:px-6">
+      <div className=" absolute top-[-10%] bottom-0 left-[-6%] z-[-0]">
         <SvgChainVertical />
       </div>
       {/* ============ large screens */}
       <div className=" h-[100%] w-full hidden lg:block ">
-        <div className="w-full flex flex-col items-end ">
-          <h5 className=" leading-7 text-title ">Projects</h5>
+        <div className="w-[95%] flex flex-col items-end ">
 
           {/* btns */}
-          <div className="flex  gap-1 ">
+          <div className="flex gap-1 min-w-[200px] ">
             <div
-              style={{
-                backgroundColor: "rgba(130, 36, 227, 0.04)",
-                borderBottom: "1px solid rgba(255,255,255, .04)",
-                boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
-              }}
+              
               className={style}
             >
               Enterprise
             </div>
-            <Separator orientation="vertical" />
+            {/* <Separator orientation="horizontal"  className="w-2" /> */}
             <div className={style}>Hackathon</div>
-            <Separator orientation="vertical" />
+            {/* <Separator orientation="horizontal" /> */}
             <div className={style}>Landing Pages</div>
           </div>
 
@@ -60,10 +55,15 @@ function Projects() {
         </div>
 
         {/* right */}
-        <ScrollArea className="w-full h-[500px] ml-20 mt-2  ">
+        <div className="w-[90%] h-[500px] ml-20 mt-2  ">
           {!isOpen && (
             // <>
-            <div className="w-full h-full p-2 flex justify-end gap-5 ">
+            <Carousel 
+            orientation="horizontal"
+            className=" w-full"
+            // className="w-full h-full p-2 flex justify-end gap-5 "
+            >
+              <CarouselContent>
               {[
                 "Cr-cycle Real Estate CRM",
                 "Le_Cadance E-commerce",
@@ -71,6 +71,7 @@ function Projects() {
                 "Subscription Application",
               ]?.map((item, i) => {
                 return (
+                  <CarouselItem className="basis-1/3">
                   <div
                     key={i}
                     className="w-[300px] shrink-0 h-[480px] relative rounded-sm flex flex-col gap-2 "
@@ -115,9 +116,14 @@ function Projects() {
                       <div> Demo</div>
                     </div>
                   </div>
+                  </CarouselItem>
                 );
               })}
-            </div>
+              </CarouselContent>
+
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
             //  {/* </> */}
           )}
 
@@ -146,12 +152,11 @@ function Projects() {
             </div>
           )}
 
-          <ScrollBar orientation="horizontal" />
-        </ScrollArea>
+        </div>
       </div>
 
       {/* ================== mobile */}
-      <div className=" h-[100%] w-full lg:hidden flex flex-col items-start gap-3">
+      <div className=" h-[100%] w-full lg:h-0 lg:hidden flex flex-col items-start gap-3">
         <h5 className=" leading-7 text-title ">Projects</h5>
 
         {/* btns */}

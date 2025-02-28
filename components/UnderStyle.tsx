@@ -1,17 +1,17 @@
-import { Cabin_Sketch, Corben, } from "next/font/google";
+import { Cabin_Sketch, } from "next/font/google";
 import React from "react";
 
-const cabin = Cabin_Sketch({
+export const cabin = Cabin_Sketch({
   variable: "--font-cabin",
   weight: "700",
   subsets: ["latin"],
 });
 
-const fruktur = Corben({
-  variable: "--font-fruktur",
-  weight: "400",
-  subsets: ["latin"],
-});
+// const fruktur = Corben({
+//   variable: "--font-fruktur",
+//   weight: "400",
+//   subsets: ["latin"],
+// });
 
 function UnderStyle() {
   return (
@@ -36,7 +36,7 @@ function UnderStyle() {
           // color: "rgba(255,255,255,.8)",
           fontWeight: 600,
         }}
-        className={` ${fruktur.variable} tracking-widest absolute bottom-[-46%] right-[2%]  px-3 py-2 text-[18px] text-cyan-600 font-[family-name:var(--font-fruktur)]`}
+        className={` absolute bottom-[-46%] right-[2%]  px-3 py-2 text-[18px] text-cyan-600 `}
       >
         Frontend Developer
       </div>
