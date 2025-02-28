@@ -22,9 +22,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { useRouter } from "next/router";
 
 function CustomSidebar() {
+  const router = useRouter();
+  const isActive = (href: string) => router.pathname === href;
   const date = new Date().getFullYear();
+
   return (
     <div className="w-[200px] p-2 pr-3 rounded hidden sm:block ">
       <div
@@ -42,12 +46,16 @@ function CustomSidebar() {
         <div className="flex flex-col gap-5">
           <div>Platinum Solutionz</div>
 
-          <div className="flex flex-col gap-5 text-[12px] ">
+          <div className="flex flex-col gap-3 text-[12px] ">
             {items.map((item) => (
               <div key={item.title}>
                 {/* <SidebarMenuButton asChild> */}
-                <Link href={item.url} className="flex items-center gap-2">
-                  <item.icon />
+                <Link href={item.url}
+                style={isActive(`${item?.url}`) ? activeStyle : {}}
+                className="flex items-center gap-2 px-2 py-1 text-stone-400">
+                  <item.icon
+                    className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
+                  />
                   <span>{item.title}</span>
                 </Link>
                 {/* </SidebarMenuButton> */}
@@ -86,6 +94,14 @@ const items = [
     icon: Search,
   },
 ];
+
+const activeStyle = {
+  backgroundColor: "rgba(0,0,0,0.1)",
+  borderBottom: "1px solid rgba(255,255,255,0.07)",
+  // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
+  // padding: "10px 8px",
+  color: "rgba(255,255,255,.8)",
+};
 
 export const MobileNavigation = () => {
   return (

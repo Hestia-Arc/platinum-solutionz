@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { style } from "./projects";
+import UnderStyle from "@/components/UnderStyle";
+import SvgChain, { SvgChainVertical } from "@/components/SvgChain";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,19 +13,24 @@ const geistMono = Geist_Mono({
 });
 
 // &apos; = '
-// &lsquo; = 
-// &#39; = 
+// &lsquo; =
+// &#39; =
 // &rsquo; =
 
 export default function Home() {
   return (
     <div
-      className={`${geistSans.variable} ${geistMono.variable} h-screen p-4 lg:py-16 lg:px-10 flex font-[family-name:var(--font-geist-sans)]`}
+      className={`${geistSans.variable} ${geistMono.variable} h-screen relative p-4 lg:py-16 lg:px-10 flex font-[family-name:var(--font-geist-sans)]`}
     >
-      <div className="flex flex-col justify-center gap-3">
+      <div className=" absolute top-[-10%] bottom-0 left-[-2%] z-[-0]">
+        <SvgChainVertical />
+      </div>
+      <div className="flex flex-col justify-center gap-3 z-50 pl-28">
         <h6>Welcome &sbquo; </h6>
         <h4 className=" text-title">I&apos;m Platinum_Hestia</h4>
-        <div
+        <UnderStyle />
+        <SvgChain />
+        {/* <div
           style={{
             backgroundColor: "rgba(130, 36, 227, 0.04)",
             borderBottom: "1px solid rgba(255,255,255, .04)",
@@ -33,7 +39,7 @@ export default function Home() {
           className={style}
         >
           Creative Frontend Developer
-        </div>
+        </div> */}
       </div>
     </div>
   );
