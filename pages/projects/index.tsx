@@ -71,9 +71,9 @@ function Projects() {
                 "Subscription Application",
               ]?.map((item, i) => {
                 return (
-                  <CarouselItem className="basis-1/3">
+                  <CarouselItem  key={i} className="basis-1/3">
                   <div
-                    key={i}
+                   
                     className="w-[300px] shrink-0 h-[480px] relative rounded-sm flex flex-col gap-2 "
                   >
                     <div
