@@ -77,7 +77,6 @@ function Projects() {
                     className="w-[300px] shrink-0 h-[480px] relative rounded-sm flex flex-col gap-2 "
                   >
                     <div
-                      key={i}
                       className=" w-full h-full rounded "
                       style={{
                         background: "rgba(9, 15, 21, .3)",
