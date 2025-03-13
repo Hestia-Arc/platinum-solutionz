@@ -30,38 +30,36 @@ function CustomSidebar() {
   const date = new Date().getFullYear();
 
   return (
-    <div className="w-[200px] p-2 pr-3 rounded hidden sm:block ">
+    <div className="w-[200px] rounded hidden sm:flex flex-col gap-3 ">
+      <div className=" w-full h-[200px] bg-cyan-800 text-[30px] rounded-bl-4xl flex items-center justify-center">
+        PH_Z
+      </div>
+
       <div
         style={{
           fontWeight: "bold",
           fontSize: "11px",
           color: "rgba(255,255,255,.8)",
-          backgroundColor: "rgba(30, 115, 190, 0.07)",
-          borderBottom: "1px solid rgba(255,255,255, .04)",
-          borderTop: "1px solid rgba(255,255,255, .04)",
-          boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
         }}
-        className="w-full h-full p-5 flex flex-col justify-between "
+        className="w-full flex-1 p-5 flex flex-col justify-between "
       >
-        <div className="flex flex-col gap-5">
-          <div>Platinum Solutionz</div>
-
-          <div className="flex flex-col gap-3 text-[12px] ">
-            {items.map((item) => (
-              <div key={item.title}>
-                {/* <SidebarMenuButton asChild> */}
-                <Link href={item.url}
+        <div className="flex flex-col gap-3 text-[12px] ">
+          {items.map((item) => (
+            <div key={item.title}>
+              {/* <SidebarMenuButton asChild> */}
+              <Link
+                href={item.url}
                 style={isActive(`${item?.url}`) ? activeStyle : {}}
-                className="flex items-center gap-2 px-2 py-1 text-stone-400">
-                  <item.icon
-                    className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
-                  />
-                  <span>{item.title}</span>
-                </Link>
-                {/* </SidebarMenuButton> */}
-              </div>
-            ))}
-          </div>
+                className="flex items-center gap-2 px-2 py-1 text-stone-400"
+              >
+                <item.icon
+                  className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
+                />
+                <span>{item.title}</span>
+              </Link>
+              {/* </SidebarMenuButton> */}
+            </div>
+          ))}
         </div>
 
         <div>&copy; {date} Platinum_Hestia</div>

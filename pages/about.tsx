@@ -2,7 +2,7 @@ import { SvgChainVertical } from "@/components/SvgChain";
 import { Montserrat } from "next/font/google";
 import { Button } from "@/components/ui/button";
 
-const mont = Montserrat({
+export const mont = Montserrat({
   variable: "--font-mont",
   weight: "700",
   subsets: ["latin"],
