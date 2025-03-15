@@ -5,26 +5,21 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Play } from "lucide-react";
+import { ChevronDownCircle, PlayCircle } from "lucide-react";
 import React, { useState } from "react";
 import { mont } from "../about";
-
-const sList = [
-  "Cr-cycle Real Estate CRM",
-  "Le_Cadance E-commerce",
-  "Mutual Video Application",
-  "Subscription Application",
-];
+import { projects } from "@/resources/data";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState<any>(projects[1]);
 
   return (
-    <div className=" h-screen flex flex-col-reverse lg:flex-row items-center p-3 lg:px-6">
-      <SideList />
+    <div className=" lg:h-screen flex flex-col-reverse lg:flex-row items-center p-2 lg:px-6">
+      <SideList selected={selected} setSelected={(v: any) => setSelected(v)} />
       {/* ============ large screens */}
-      <div className=" flex-1 flex flex-col justify-center bor ">
-        <div className="w-[95%] flex flex-col items-end ">
+      <div className=" flex-1 flex flex-col lg:justify-center">
+        <div className="lg:w-[95%] flex flex-col lg:items-end ">
           {/* btns */}
           <div className="flex gap-1 min-w-[200px] ">
             <div className={style}>Enterprise</div>
@@ -39,9 +34,9 @@ function Projects() {
         </div>
 
         {/* each */}
-        <div className="w-[90%] h-[300px] lg:h-[500px] lg:ml-10 mt-2  ">
+        <div className="w-[90%] h-[300px] lg:h-[500px] lg:ml-10 mt-2 lg:mt-4.5  ">
           {!isOpen && (
-            <div className="w-full shrink-0 h-[480px] relative rounded-sm flex flex-col gap-2 ">
+            <div className="w-full h-full shrink-0  relative rounded-sm flex flex-col gap-2 ">
               <div
                 className=" w-full h-full rounded "
                 style={{
@@ -55,35 +50,38 @@ function Projects() {
                   fontWeight: 600,
                 }}
               >
+                <h6>{selected?.id}</h6>
+                <div>
+                  <h3
+                    className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 mt-5 lg:mt-20 text-[20px] lg:text-[50px] tracking-wider  w-[60%] h-fit  opacity-60 `}
+                  >
+                    {selected?.title}
+                  </h3>
+                  <p className="text-[16px] mt-4">{selected?.desc}</p>
+                </div>
 
+                {/* demo btn */}
+                <div className="h-10 absolute bottom-2 left-2 flex gap-5 items-center px-2">
+                  {/* more */}
+                  <div onClick={() => setIsOpen(true)} className=" animate-pulse" > <ChevronDownCircle/> more</div>
 
-               <h6>01</h6>
-               <h3 className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 mt-20 text-[60px] tracking-wider  w-[80%] h-fit  opacity-60 `}>{sList[0]}</h3>
-              </div>
-              <div
-                onClick={() => setIsOpen(true)}
-                // style={{
-                //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                // }}
-                className="h-10 absolute top-2 left-2 flex items-center px-2"
-              >
-                {/* {item} */}
-              </div>
-              <div
-                // onClick={() => setIsOpen(true)}
-                // style={{
-                //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                // }}
-                className="h-10 absolute bottom-2 left-2 flex items-center px-2"
-              >
-                <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
-                  <Play className=" text-zinc-500 h-5 w-4" />
-                </button>
-                <div> Demo</div>
+                  {/* demo */}
+                  <div
+                    // onClick={() => setIsOpen(true)}
+                    // style={{
+                    //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+                    //   borderBottom: "1px solid rgba(255,255,255, .04)",
+                    //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+                    // }}
+                    className="h-10 flex items-center px-2"
+                  >
+                    <PlayCircle className=" opacity-40" />
+                    {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+                      <Play className=" text-zinc-500 h-5 w-4" />
+                    </button> */}
+                    <div> Demo</div>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -95,15 +93,16 @@ function Projects() {
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink
-                    // href="/"
+                      // href="/"
+                      onClick={() => setIsOpen(false)}
                     >
-                      Projects
+                      Back
                     </BreadcrumbLink>
                   </BreadcrumbItem>
-                  <BreadcrumbSeparator />
+                  {/* <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink>Enterprise</BreadcrumbLink>
-                  </BreadcrumbItem>
+                  </BreadcrumbItem> */}
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink>CRM</BreadcrumbLink>
@@ -114,8 +113,6 @@ function Projects() {
           )}
         </div>
       </div>
-
-    
     </div>
   );
 }
@@ -124,27 +121,30 @@ export default Projects;
 
 export const style = "h-8 lg:h-10 flex items-center px-3  ";
 
-const SideList = () => {
+const SideList = ({selected, setSelected }: any) => {
   return (
     <div className="w-fit py-2 flex lg:flex-col items-center gap-3 ">
       <Line2 />
-      {sList?.map((item, i) => {
-        return <Box2 />;
+      {projects?.map((item, i) => {
+        return <Box2 item={item} index={i +1} selected={selected} setSelected={setSelected} />;
       })}
       <Line2 />
     </div>
   );
 };
 
-const Box2 = () => {
+const Box2 = ({ item, index, selected, setSelected }: any) => {
   return (
     <div
+    onClick={() => setSelected(item)}
       style={{
         backgroundColor: "rgba(30, 115, 190, 0.01)",
         boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
       }}
-      className="h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md border border-zinc-500 opacity-25"
-    ></div>
+      className={`h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md flex items-center justify-center border ${selected?.id === index ? "border-zinc-700" : "border-zinc-800"} opacity-80`}
+    >
+      {item?.title}
+    </div>
   );
 };
 

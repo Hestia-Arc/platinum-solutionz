@@ -28,7 +28,7 @@ const Box = () => {
         backgroundColor: "rgba(30, 115, 190, 0.01)",
         boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
       }}
-      className="h-[80px] w-[100px] rounded-md border border-zinc-500 opacity-25"
+      className="h-[60px] w-[60px] rounded-md border border-zinc-500 opacity-25"
     ></div>
   );
 };

@@ -2,7 +2,7 @@ import React from "react";
 
 function BoxFades() {
   return (
-    <div className="h-screen w-[300px] flex flex-col opacity-70">
+    <div className="h-screen w-[300px] flex flex-col opacity-50">
       {/* 1 */}
       <div className="flex">
         <Box sx="bg-cyan-600 opacity-50" />

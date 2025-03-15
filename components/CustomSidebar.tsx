@@ -30,9 +30,9 @@ function CustomSidebar() {
   const date = new Date().getFullYear();
 
   return (
-    <div className="w-[200px] rounded hidden sm:flex flex-col gap-3 ">
-      <div className=" w-full h-[200px] bg-cyan-800 text-[30px] rounded-bl-4xl flex items-center justify-center">
-        PH_Z
+    <div className="w-[120px] rounded hidden sm:flex flex-col gap-3 ">
+      <div className=" w-full h-[120px] text-center bg-cyan-800 text-[14px] flex items-center justify-center">
+        Platinum <br /> Hestia
       </div>
 
       <div
@@ -41,9 +41,9 @@ function CustomSidebar() {
           fontSize: "11px",
           color: "rgba(255,255,255,.8)",
         }}
-        className="w-full flex-1 p-5 flex flex-col justify-between "
+        className="w-full flex-1 py-5 flex flex-col justify-between  "
       >
-        <div className="flex flex-col gap-3 text-[12px] ">
+        <div className="flex flex-col items-center gap-3 text-[12px] ">
           {items.map((item) => (
             <div key={item.title}>
               {/* <SidebarMenuButton asChild> */}
@@ -55,9 +55,8 @@ function CustomSidebar() {
                 <item.icon
                   className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
                 />
-                <span>{item.title}</span>
+                <span style={isActive(`${item?.url}`) ? {display: "block"} : {display: "none"}}>{item.title}</span>
               </Link>
-              {/* </SidebarMenuButton> */}
             </div>
           ))}
         </div>

@@ -29,9 +29,12 @@ export default function Home() {
         <BoxFades/>
         {/* <SvgChainVertical /> */}
       </div>
-      <div className="flex flex-col justify-center gap-3 z-50 pl-28">
+      <div className="flex flex-col justify-center gap-8 z-50 pl-28">
+        <div>
         <h6>Welcome &sbquo; </h6>
-        <h4 className=" text-title">I&apos;m Platinum_Hestia</h4>
+        <h4 className=" text-title mt-2">I&apos;m Platinum_Hestia</h4>
+        </div>
+        
         <UnderStyle />
         <SvgChain />
         {/* <div
