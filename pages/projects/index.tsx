@@ -161,10 +161,11 @@ const Box2 = ({
   item: IProjectProps;
   index: number;
   selected: IProjectProps;
-  setSelected: any;
+  setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
 }) => {
   return (
     <div
+    key={index}
       onClick={() => setSelected(item)}
       style={{
         backgroundColor: "rgba(30, 115, 190, 0.01)",
