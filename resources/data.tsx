@@ -1,7 +1,22 @@
+import { StaticImageData } from "next/image";
 import Cadence from "../public/Cadence-Store.png";
 import Splitify from "../public/Splitify-dashboard.png";
 
-export const projects = [
+export interface IProjectProps {
+  id: number;
+  title: string;
+  img: StaticImageData | any;
+  link: string;
+  desc: string;
+  stack: string[];
+  src: string;
+  api?: string;
+  date?: string;
+  p1?: string;
+  p2?: string;
+}
+
+export const projects: IProjectProps[] = [
   {
     id: 1,
     title: "Reydesk",

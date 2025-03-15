@@ -8,15 +8,15 @@ import {
 import { ChevronDownCircle, PlayCircle } from "lucide-react";
 import React, { useState } from "react";
 import { mont } from "../about";
-import { projects } from "@/resources/data";
+import { IProjectProps, projects } from "@/resources/data";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState<any>(projects[1]);
+  const [selected, setSelected] = useState<IProjectProps>(projects[1]);
 
   return (
     <div className=" lg:h-screen flex flex-col-reverse lg:flex-row items-center p-2 lg:px-6">
-      <SideList selected={selected} setSelected={(v: any) => setSelected(v)} />
+      <SideList selected={selected} setSelected={(v) => setSelected(v)} />
       {/* ============ large screens */}
       <div className=" flex-1 flex flex-col lg:justify-center">
         <div className="lg:w-[95%] flex flex-col lg:items-end ">
@@ -63,7 +63,13 @@ function Projects() {
                 {/* demo btn */}
                 <div className="h-10 absolute bottom-2 left-2 flex gap-5 items-center px-2">
                   {/* more */}
-                  <div onClick={() => setIsOpen(true)} className=" animate-pulse" > <ChevronDownCircle/> more</div>
+                  <div
+                    onClick={() => setIsOpen(true)}
+                    className=" animate-pulse"
+                  >
+                    {" "}
+                    <ChevronDownCircle /> more
+                  </div>
 
                   {/* demo */}
                   <div
@@ -121,27 +127,52 @@ export default Projects;
 
 export const style = "h-8 lg:h-10 flex items-center px-3  ";
 
-const SideList = ({selected, setSelected }: any) => {
+const SideList = ({
+  selected,
+  setSelected,
+}: {
+  selected: IProjectProps;
+  setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
+}) => {
   return (
     <div className="w-fit py-2 flex lg:flex-col items-center gap-3 ">
       <Line2 />
       {projects?.map((item, i) => {
-        return <Box2 item={item} index={i +1} selected={selected} setSelected={setSelected} />;
+        return (
+          <Box2
+            item={item}
+            index={i + 1}
+            selected={selected}
+            setSelected={setSelected}
+          />
+        );
       })}
       <Line2 />
     </div>
   );
 };
 
-const Box2 = ({ item, index, selected, setSelected }: any) => {
+const Box2 = ({
+  item,
+  index,
+  selected,
+  setSelected,
+}: {
+  item: IProjectProps;
+  index: number;
+  selected: IProjectProps;
+  setSelected: any;
+}) => {
   return (
     <div
-    onClick={() => setSelected(item)}
+      onClick={() => setSelected(item)}
       style={{
         backgroundColor: "rgba(30, 115, 190, 0.01)",
         boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
       }}
-      className={`h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md flex items-center justify-center border ${selected?.id === index ? "border-zinc-700" : "border-zinc-800"} opacity-80`}
+      className={`h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md flex items-center justify-center border ${
+        selected?.id === index ? "border-zinc-700" : "border-zinc-800"
+      } opacity-80`}
     >
       {item?.title}
     </div>
