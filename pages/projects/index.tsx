@@ -139,12 +139,14 @@ const SideList = ({
       <Line2 />
       {projects?.map((item, i) => {
         return (
-          <Box2
-            item={item}
-            index={i + 1}
-            selected={selected}
-            setSelected={setSelected}
-          />
+          <div key={i}>
+            <Box2
+              item={item}
+              index={i + 1}
+              selected={selected}
+              setSelected={setSelected}
+            />
+          </div>
         );
       })}
       <Line2 />
@@ -165,7 +167,6 @@ const Box2 = ({
 }) => {
   return (
     <div
-    key={index}
       onClick={() => setSelected(item)}
       style={{
         backgroundColor: "rgba(30, 115, 190, 0.01)",
