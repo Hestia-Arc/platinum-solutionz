@@ -5,34 +5,27 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { ChevronDownCircle, PlayCircle } from "lucide-react";
+import {
+  ArrowBigLeftDash,
+  ArrowDownLeftSquare,
+  ArrowLeftSquare,
+  ArrowRightSquare,
+  ChevronDownCircle,
+  PlayCircle,
+} from "lucide-react";
 import React, { useState } from "react";
-import { mont } from "../about";
 import { IProjectProps, projects } from "@/resources/data";
+import { mont } from "@/resources/utils";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState<IProjectProps>(projects[1]);
 
   return (
-    <div className=" lg:h-screen flex flex-col-reverse lg:flex-row items-center p-2 lg:px-6">
-      <SideList selected={selected} setSelected={(v) => setSelected(v)} />
+    <div className=" flex-1 flex items-center ">
+      {/* <SideList selected={selected} setSelected={(v) => setSelected(v)} /> */}
       {/* ============ large screens */}
       <div className=" flex-1 flex flex-col lg:justify-center">
-        <div className="lg:w-[95%] flex flex-col lg:items-end ">
-          {/* btns */}
-          <div className="flex gap-1 min-w-[200px] ">
-            <div className={style}>Enterprise</div>
-            {/* <Separator orientation="horizontal"  className="w-2" /> */}
-            <div className={style}>Hackathon</div>
-            {/* <Separator orientation="horizontal" /> */}
-            <div className={style}>Landing Pages</div>
-          </div>
-
-          {/* prev/next */}
-          <div></div>
-        </div>
-
         {/* each */}
         <div className="w-[90%] h-[300px] lg:h-[500px] lg:ml-10 mt-2 lg:mt-4.5  ">
           {!isOpen && (
@@ -119,6 +112,23 @@ function Projects() {
           )}
         </div>
       </div>
+
+      {/*  */}
+      <div className=" bg-[#131212] h-full w-[300px] py-20 px-5">
+        <div className="uppercase tracking-widest text-[11px]">Enterprise</div>
+        <hr className=" opacity-45 w-[50%]" />
+
+        {/* card */}
+        <div className=" relative">
+          <div className=" absolute top-0 right-0 h-[180px] w-[350px] bg-[#ffffff99] mt-5"></div>
+        </div>
+
+        {/* nav */}
+        <div className=" absolute bottom-5 right-10 flex items-center gap-8 h-[40px] w-[150px] mt-5">
+          <ArrowLeftSquare className=" opacity-40 " />
+          <ArrowRightSquare className=" opacity-40 " />
+        </div>
+      </div>
     </div>
   );
 }
@@ -184,3 +194,17 @@ const Box2 = ({
 const Line2 = () => {
   return <div className="h-[60px] w-[1.8px] rounded-2xl bg-[#f5f5f517]"></div>;
 };
+
+// {/* <div className="lg:w-[95%] flex flex-col lg:items-end ">
+//           {/* btns */}
+//           <div className="flex gap-1 min-w-[200px] ">
+//             <div className={style}>Enterprise</div>
+//             {/* <Separator orientation="horizontal"  className="w-2" /> */}
+//             <div className={style}>Hackathon</div>
+//             {/* <Separator orientation="horizontal" /> */}
+//             <div className={style}>Landing Pages</div>
+//           </div>
+
+//           {/* prev/next */}
+//           <div></div>
+//         </div> */}

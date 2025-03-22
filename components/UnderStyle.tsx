@@ -1,6 +1,6 @@
 import React from "react";
 import localFont from 'next/font/local'
-import { mont } from "@/pages/about";
+import { mont } from "@/resources/utils";
 
 export const myFont = localFont({ src: '../resources/my-font.ttf' })
 

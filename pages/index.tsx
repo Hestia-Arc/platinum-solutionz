@@ -1,18 +1,6 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import UnderStyle from "@/components/UnderStyle";
-import SvgChain from "@/components/SvgChain";
-import BoxFades from "@/components/BoxFades";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+import Image from "next/image";
+import homeBg from "../public/w-frame01.png"
+import { quicksand } from "@/resources/utils";
 
 
 // &apos; = '
@@ -23,20 +11,42 @@ const geistMono = Geist_Mono({
 export default function Home() {
   return (
     <div
-      className={`${geistSans.variable} ${geistMono.variable} h-screen relative p-4 lg:py-16 lg:px-10 flex font-[family-name:var(--font-geist-sans)]`}
+      className={`${quicksand.className} font-[family-name:var(--font-sand)]  h-screen relative p-4 lg:py-24 lg:px-24 flex `}
     >
-      <div className=" absolute top-0 bottom-0 left-0 z-[-0]">
-        <BoxFades/>
-        {/* <SvgChainVertical /> */}
-      </div>
-      <div className="flex flex-col justify-center gap-8 z-50 pl-28">
-        <div>
+      
+
+
+      <div className="relative flex flex-col justify-center gap-8 h-full w-full">
+       {/* image */}
+       {/* <div className=" opacity-25 border">
+       <Image
+        src={homeBg}
+        alt="home-blueprint"
+        // width={500}
+        className="!h-[50%] !w-[30%] "
+        layout="responsive"
+      /> */}
+       {/* </div> */}
+       
+
+       {/* text */}
+        <div className="absolute bottom-0 right-0 h-[200px] min-w-[300px] flex flex-col items-end">
+        <h2 className="text-[#f2f2f2] text-[60px] capitalize  leading-tight">
+            Creative 
+          </h2>
+          <h3 className="text-[#f2f2f2] text-[24px] tracking-wider leading-5">
+            Frontend Developer
+          </h3>
+        </div>
+        {/* <div>
         <h6>Welcome &sbquo; </h6>
+        <h4 className=" text-title tracking-tight mt-2">Comprehensive Q</h4>
+
         <h4 className=" text-title mt-2">I&apos;m Platinum_Hestia</h4>
         </div>
         
         <UnderStyle />
-        <SvgChain />
+        <SvgChain /> */}
         {/* <div
           style={{
             backgroundColor: "rgba(130, 36, 227, 0.04)",

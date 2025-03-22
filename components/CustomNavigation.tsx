@@ -1,3 +1,4 @@
+"use client"
 import {
   GalleryVerticalEnd,
   Github,
@@ -24,50 +25,53 @@ import {
 } from "./ui/dropdown-menu";
 import { useRouter } from "next/router";
 
-function CustomSidebar() {
+function CustomNavigation() {
   const router = useRouter();
   const isActive = (href: string) => router.pathname === href;
   const date = new Date().getFullYear();
 
   return (
-    <div className="w-[120px] rounded hidden sm:flex flex-col gap-3 ">
-      <div className=" w-full h-[120px] text-center bg-cyan-800 text-[14px] flex items-center justify-center">
-        Platinum <br /> Hestia
-      </div>
-
+    <div className="w-full bg-[#131212] relative h-[60px] tracking-wide pr-24 flex items-center justify-end ">
+      <div className=" absolute top-0 left-0 w-[170px] h-[90px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">platinum <br /> codecore</div>
       <div
         style={{
-          fontWeight: "bold",
           fontSize: "11px",
           color: "rgba(255,255,255,.8)",
         }}
-        className="w-full flex-1 py-5 flex flex-col justify-between  "
+        className="min-w-10 flex gap-8  "
       >
-        <div className="flex flex-col items-center gap-3 text-[12px] ">
-          {items.map((item) => (
-            <div key={item.title}>
-              {/* <SidebarMenuButton asChild> */}
-              <Link
-                href={item.url}
-                style={isActive(`${item?.url}`) ? activeStyle : {}}
-                className="flex items-center gap-2 px-2 py-1 text-stone-400"
-              >
-                <item.icon
-                  className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
-                />
-                <span style={isActive(`${item?.url}`) ? {display: "block"} : {display: "none"}}>{item.title}</span>
-              </Link>
-            </div>
-          ))}
-        </div>
+        {items.map((item) => {
+          return (
+            <>
+              {/* {!isActive(`${item?.url}`) && ( */}
+                <div key={item.title}>
+                  <Link
+                    href={item.url}
+                    // style={isActive(`${item?.url}`) ? activeStyle : {}}
+                    // className="flex items-center gap-2 px-2 py-1 text-stone-400"
+                    className=" uppercase"
+                  >
+                    {/* <item.icon
+    className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
+  /> */}
+                    <span>{item.title}</span>
+                  </Link>
+                </div>
+              {/* )} */}
+            </>
+          );
+        })}
 
-        <div>&copy; {date} Platinum_Hestia</div>
+        {/* <div>&copy; {date} Platinum_Hestia</div> */}
       </div>
+
+      <div className=" absolute top-0 right-0 w-[60px] h-[59.5px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased"></div>
+
     </div>
   );
 }
 
-export default CustomSidebar;
+export default CustomNavigation;
 
 const items = [
   {
@@ -209,3 +213,19 @@ export const MobileNavigation = () => {
     </div>
   );
 };
+
+//  {/* {items.map((item) => (
+//             <div key={item.title}>
+//               {/* <SidebarMenuButton asChild> */}
+//               <Link
+//                 href={item.url}
+//                 style={isActive(`${item?.url}`) ? activeStyle : {}}
+//                 className="flex items-center gap-2 px-2 py-1 text-stone-400"
+//               >
+//                 <item.icon
+//                   className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
+//                 />
+//                 <span style={isActive(`${item?.url}`) ? {display: "block"} : {display: "none"}}>{item.title}</span>
+//               </Link>
+//             </div>
+//           ))} */}

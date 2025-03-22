@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
-// import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
-// import AppSidebar from "./app-sidebar";
-import CustomSidebar, { MobileNavigation } from "./CustomSidebar";
+import CustomNavigation from "./CustomNavigation";
+import { quicksand } from "@/resources/utils";
 
 interface LayoutProps {
   children: ReactNode;
@@ -15,22 +14,17 @@ function Layout({ children }: LayoutProps) {
         backgroundRepeat: "repeat",
         backgroundSize: "contain",
 
-        fontWeight: "bold",
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      className="flex flex-col sm:flex-row h-screen"
+      
     >
-      {/* <SidebarProvider> */}
-      <main className="sm:flex-1 h-[89vh] sm:h-[100vh] overflow-y-auto overflow-x-hidden">
+      <main
+        className={` ${quicksand.className} font-[family-name:var(--font-sand)] tracking-wider h-screen relative flex flex-col  overflow-y-auto lg:overflow-y-hidden overflow-x-hidden antialiased`}
+      >
+        <CustomNavigation />
         {children}
       </main>
-
-      <CustomSidebar />
-      <MobileNavigation />
-      {/* <SidebarTrigger /> */}
-      {/* <AppSidebar /> */}
-      {/* </SidebarProvider> */}
     </div>
   );
 }
