@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import {
   GalleryVerticalEnd,
   Github,
@@ -9,6 +9,7 @@ import {
   Plus,
   Search,
   Settings,
+  SheetIcon,
   User,
   Users,
 } from "lucide-react";
@@ -24,32 +25,50 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { useRouter } from "next/router";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
+import { Button } from "./ui/button";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
 
 function CustomNavigation() {
   const router = useRouter();
-  const isActive = (href: string) => router.pathname === href;
+  // const isActive = (href: string) => router.pathname === href;
+  const isActive = (href: string) => router.asPath === href;
   const date = new Date().getFullYear();
 
   return (
-    <div className="w-full bg-[#131212] relative h-[60px] tracking-wide pr-24 flex items-center justify-end ">
-      <div className=" absolute top-0 left-0 w-[170px] h-[90px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">platinum <br /> codecore</div>
+    <div className="absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px] tracking-wide pr-24 flex items-center justify-end ">
+      <div className=" absolute top-0 left-0 w-[170px] h-[90px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
+        platinum <br /> codecore
+      </div>
       <div
         style={{
           fontSize: "11px",
           color: "rgba(255,255,255,.8)",
         }}
-        className="min-w-10 flex gap-8  "
+        className="min-w-10 h-full flex items-center gap-8  "
       >
         {items.map((item) => {
           return (
             <>
-              {/* {!isActive(`${item?.url}`) && ( */}
+              {!isActive(`${item?.url}`) && (
                 <div key={item.title}>
                   <Link
                     href={item.url}
                     // style={isActive(`${item?.url}`) ? activeStyle : {}}
                     // className="flex items-center gap-2 px-2 py-1 text-stone-400"
-                    className=" uppercase"
+                    className={`uppercase ${
+                      isActive(item.url) ? "text-cyan-700" : ""
+                    }`}
                   >
                     {/* <item.icon
     className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
@@ -57,7 +76,7 @@ function CustomNavigation() {
                     <span>{item.title}</span>
                   </Link>
                 </div>
-              {/* )} */}
+              )}
             </>
           );
         })}
@@ -65,8 +84,43 @@ function CustomNavigation() {
         {/* <div>&copy; {date} Platinum_Hestia</div> */}
       </div>
 
-      <div className=" absolute top-0 right-0 w-[60px] h-[59.5px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased"></div>
-
+      {/* sheet */}
+      <div className=" absolute top-0 right-0 w-[60px] h-[60px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
+        <Sheet>
+          <SheetTrigger asChild>
+            <button >
+              <SheetIcon />{" "}
+            </button>
+          </SheetTrigger>
+          <SheetContent className="pt-16 w-[300px] ">
+            <SheetHeader className="">
+              <SheetTitle>Edit profile</SheetTitle>
+              <SheetDescription>
+                Make changes to your profile here. Click save when you're done.
+              </SheetDescription>
+            </SheetHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="name" className="text-right">
+                  Name
+                </Label>
+                <Input id="name" value="Pedro Duarte" className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="username" className="text-right">
+                  Username
+                </Label>
+                <Input id="username" value="@peduarte" className="col-span-3" />
+              </div>
+            </div>
+            <SheetFooter>
+              <SheetClose asChild>
+                <Button type="submit">Save changes</Button>
+              </SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      </div>
     </div>
   );
 }

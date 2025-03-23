@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import CustomNavigation from "./CustomNavigation";
-import { quicksand } from "@/resources/utils";
+import { oswald, quicksand } from "@/resources/utils";
 
 interface LayoutProps {
   children: ReactNode;
@@ -17,10 +17,10 @@ function Layout({ children }: LayoutProps) {
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      
+      className="min-w-[375px] max-w-[1440px] mx-auto"
     >
       <main
-        className={` ${quicksand.className} font-[family-name:var(--font-sand)] tracking-wider h-screen relative flex flex-col  overflow-y-auto lg:overflow-y-hidden overflow-x-hidden antialiased`}
+        className={` ${oswald.className} font-[family-name:var(--font-oswald)] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-auto lg:overflow-y-hidden overflow-x-hidden antialiased`}
       >
         <CustomNavigation />
         {children}
