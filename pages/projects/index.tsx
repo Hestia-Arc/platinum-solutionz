@@ -12,12 +12,13 @@ import {
   PlayCircle,
 } from "lucide-react";
 import React, { useState } from "react";
-import { IProjectProps, projects } from "@/resources/data";
+import { IProjectProps} from "@/resources/data";
 import { mont } from "@/resources/utils";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState<IProjectProps>(projects[1]);
+  const pl = 1;
+  // const [selected, setSelected] = useState<IProjectProps>(projects[1]);
 
   return (
     <div className=" flex-1 flex items-center ">
@@ -41,14 +42,14 @@ function Projects() {
                   fontWeight: 600,
                 }}
               >
-                <h6>{selected?.id}</h6>
+                <h6>{pl}</h6>
                 <div>
                   <h3
                     className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 mt-5 lg:mt-20 text-[20px] lg:text-[50px] tracking-wider  w-[60%] h-fit  opacity-60 `}
                   >
-                    {selected?.title}
+                    {pl}
                   </h3>
-                  <p className="text-[16px] mt-4">{selected?.desc}</p>
+                  <p className="text-[16px] mt-4">{pl}</p>
                 </div>
 
                 {/* demo btn */}
@@ -135,32 +136,32 @@ export default Projects;
 
 export const style = "h-8 lg:h-10 flex items-center px-3  ";
 
-const SideList = ({
-  selected,
-  setSelected,
-}: {
-  selected: IProjectProps;
-  setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
-}) => {
-  return (
-    <div className="w-fit py-2 flex lg:flex-col items-center gap-3 ">
-      <Line2 />
-      {projects?.map((item, i) => {
-        return (
-          <div key={i}>
-            <Box2
-              item={item}
-              index={i + 1}
-              selected={selected}
-              setSelected={setSelected}
-            />
-          </div>
-        );
-      })}
-      <Line2 />
-    </div>
-  );
-};
+// const SideList = ({
+//   selected,
+//   setSelected,
+// }: {
+//   selected: IProjectProps;
+//   setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
+// }) => {
+//   return (
+//     <div className="w-fit py-2 flex lg:flex-col items-center gap-3 ">
+//       <Line2 />
+//       {projects?.map((item, i) => {
+//         return (
+//           <div key={i}>
+//             <Box2
+//               item={item}
+//               index={i + 1}
+//               selected={selected}
+//               setSelected={setSelected}
+//             />
+//           </div>
+//         );
+//       })}
+//       <Line2 />
+//     </div>
+//   );
+// };
 
 const Box2 = ({
   item,
