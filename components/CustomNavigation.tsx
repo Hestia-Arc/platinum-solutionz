@@ -1,5 +1,7 @@
 "use client";
 import {
+  AlignJustifyIcon,
+  CreditCard,
   GalleryVerticalEnd,
   Github,
   Home,
@@ -46,16 +48,94 @@ function CustomNavigation() {
   const date = new Date().getFullYear();
 
   return (
-    <div className="absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px] tracking-wide pr-24 flex items-center justify-end ">
-      <div className=" absolute top-0 left-0 w-[170px] h-[90px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
+    <div className="absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[55px] lg:h-[60px] tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end ">
+      <div className=" absolute top-0 left-0 w-[100px] h-[80px] flex justify-center items-center lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
+        pcodecore
+      </div>
+
+      {/* l-screen */}
+      <div className=" absolute top-0 left-0 w-[170px] h-[90px] hidden lg:flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
         platinum <br /> codecore
       </div>
+
+      <div className="">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className=" hover:bg-amber-300 opacity-60 rounded-xs"
+            >
+              <AlignJustifyIcon />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56 bg-[#313021] text-[#ff]">
+            <DropdownMenuLabel>Navigation</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <User />
+                <span>Profile</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CreditCard />
+                <span>Billing</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Settings />
+                <span>Settings</span>
+                {/* <DropdownMenuShortcut>⌘S</DropdownMenuShortcut> */}
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Keyboard />
+                <span>Keyboard shortcuts</span>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <Users />
+                <span>Team</span>
+              </DropdownMenuItem>
+              {/* <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              <UserPlus />
+              <span>Invite users</span>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>
+                  <Mail />
+                  <span>Email</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <MessageSquare />
+                  <span>Message</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <PlusCircle />
+                  <span>More...</span>
+                </DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub> */}
+              <DropdownMenuItem>
+                <Plus />
+                <span>New Team</span>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {/* l-screen nav */}
       <div
         style={{
           fontSize: "11px",
           color: "rgba(255,255,255,.8)",
         }}
-        className="min-w-10 h-full flex items-center gap-8  "
+        className="min-w-10 h-full hidden lg:flex items-center gap-8  "
       >
         {items.map((item) => {
           return (
@@ -85,10 +165,10 @@ function CustomNavigation() {
       </div>
 
       {/* sheet */}
-      <div className=" absolute top-0 right-0 w-[60px] h-[60px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
+      <div className=" absolute top-0 right-0 w-[50px] h-[55px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
         <Sheet>
           <SheetTrigger asChild>
-            <button >
+            <button>
               <SheetIcon />{" "}
             </button>
           </SheetTrigger>
