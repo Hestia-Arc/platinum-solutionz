@@ -6,8 +6,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import {
-  ArrowBigLeftDash,
-  ArrowDownLeftSquare,
   ArrowLeftSquare,
   ArrowRightSquare,
   ChevronDownCircle,

@@ -18,7 +18,7 @@ export default function Home() {
           <h2
             className={` text-[#997e24] text-[38px] lg:text-[56px] uppercase font-normal leading-tight tracking-widest `}
           >
-            Hello, I'm Esther
+            Hello, I&apos;m Esther
             {/* Simplify complex needs <br /> with high-performance applications */}
           </h2>
           <h2

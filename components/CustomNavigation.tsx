@@ -45,7 +45,7 @@ function CustomNavigation() {
   const router = useRouter();
   // const isActive = (href: string) => router.pathname === href;
   const isActive = (href: string) => router.asPath === href;
-  const date = new Date().getFullYear();
+  // const date = new Date().getFullYear();
 
   return (
     <div className="absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[55px] lg:h-[60px] tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end ">
@@ -176,7 +176,7 @@ function CustomNavigation() {
             <SheetHeader className="">
               <SheetTitle>Edit profile</SheetTitle>
               <SheetDescription>
-                Make changes to your profile here. Click save when you're done.
+                Make changes to your profile here. Click save when you are done.
               </SheetDescription>
             </SheetHeader>
             <div className="grid gap-4 py-4">
@@ -230,13 +230,13 @@ const items = [
   },
 ];
 
-const activeStyle = {
-  backgroundColor: "rgba(0,0,0,0.1)",
-  borderBottom: "1px solid rgba(255,255,255,0.07)",
-  // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
-  // padding: "10px 8px",
-  color: "rgba(255,255,255,.8)",
-};
+// const activeStyle = {
+//   backgroundColor: "rgba(0,0,0,0.1)",
+//   borderBottom: "1px solid rgba(255,255,255,0.07)",
+//   // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
+//   // padding: "10px 8px",
+//   color: "rgba(255,255,255,.8)",
+// };
 
 export const MobileNavigation = () => {
   return (
