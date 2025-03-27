@@ -12,7 +12,7 @@ import {
   PlayCircle,
 } from "lucide-react";
 import React, { useState } from "react";
-import { IProjectProps} from "@/resources/data";
+// import { IProjectProps} from "@/resources/data";
 import { mont } from "@/resources/utils";
 
 function Projects() {
@@ -163,36 +163,36 @@ export const style = "h-8 lg:h-10 flex items-center px-3  ";
 //   );
 // };
 
-const Box2 = ({
-  item,
-  index,
-  selected,
-  setSelected,
-}: {
-  item: IProjectProps;
-  index: number;
-  selected: IProjectProps;
-  setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
-}) => {
-  return (
-    <div
-      onClick={() => setSelected(item)}
-      style={{
-        backgroundColor: "rgba(30, 115, 190, 0.01)",
-        boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
-      }}
-      className={`h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md flex items-center justify-center border ${
-        selected?.id === index ? "border-zinc-700" : "border-zinc-800"
-      } opacity-80`}
-    >
-      {item?.title}
-    </div>
-  );
-};
+// const Box2 = ({
+//   item,
+//   index,
+//   selected,
+//   setSelected,
+// }: {
+//   item: IProjectProps;
+//   index: number;
+//   selected: IProjectProps;
+//   setSelected: React.Dispatch<React.SetStateAction<IProjectProps>>;
+// }) => {
+//   return (
+//     <div
+//       onClick={() => setSelected(item)}
+//       style={{
+//         backgroundColor: "rgba(30, 115, 190, 0.01)",
+//         boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
+//       }}
+//       className={`h-[80px] w-[80px] lg:h-[100px] lg:w-[180px] rounded-md flex items-center justify-center border ${
+//         selected?.id === index ? "border-zinc-700" : "border-zinc-800"
+//       } opacity-80`}
+//     >
+//       {item?.title}
+//     </div>
+//   );
+// };
 
-const Line2 = () => {
-  return <div className="h-[60px] w-[1.8px] rounded-2xl bg-[#f5f5f517]"></div>;
-};
+// const Line2 = () => {
+//   return <div className="h-[60px] w-[1.8px] rounded-2xl bg-[#f5f5f517]"></div>;
+// };
 
 // {/* <div className="lg:w-[95%] flex flex-col lg:items-end ">
 //           {/* btns */}
