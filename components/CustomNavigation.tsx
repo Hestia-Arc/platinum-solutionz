@@ -58,7 +58,7 @@ function CustomNavigation() {
         platinum <br /> codecore
       </div>
 
-      <div className="">
+      <div className="block lg:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -165,7 +165,7 @@ function CustomNavigation() {
       </div>
 
       {/* sheet */}
-      <div className=" absolute top-0 right-0 w-[50px] h-[55px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
+      <div className=" absolute top-0 right-0 w-[50px] h-[60px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
         <Sheet>
           <SheetTrigger asChild>
             <button>

@@ -50,13 +50,7 @@ export default function Home() {
           </div> */}
 
         {/*  */}
-        {/* <div className="flex gap-3">
-            {[{tag: "plan", color: "#B12930"},{tag: "Analysis", color: "#283E6B"}, {tag: "design", color: "#0094DB"},{tag: "implement", color: "#0B9E8A"}, {tag: "testing", color: "#EBB717"},{tag: "maintenance", color: "#EF8201"}].map((item, i) => {
-              return(
-                <div key={i} style={{backgroundColor: item?.color}} className={` p-1 px-2 uppercase text-[11px] rounded-xs`}>{item.tag}</div>
-              )
-            })}
-          </div>
+        {/* 
         </div> */}
       </div>
     </div>
