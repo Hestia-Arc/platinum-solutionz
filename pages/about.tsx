@@ -1,74 +1,153 @@
 import { Button } from "@/components/ui/button";
-import { Award, User } from "lucide-react";
+// import { Award, User } from "lucide-react";
+import { useState } from "react";
 
 function About() {
-  // const [isOpen, setIsOpen] = useState(1);
+  const [card, setCard] = useState(1);
   return (
     <div
       className={` h-screen relative z-[999] flex justify-center pt-6 pb-2 pr-[60px] `}
     >
       {/* inner */}
       <div className="w-full h-full flex justify-end gap-10">
-        {/* card1 */}
-        {/* <div className="  flex flex-col border gap-3">
-          {[
-            { tag: "plan", color: "#B12930" },
-            { tag: "Analysis", color: "#283E6B" },
-            { tag: "design", color: "#0094DB" },
-            { tag: "implement", color: "#0B9E8A" },
-            { tag: "testing", color: "#EBB717" },
-            { tag: "maintenance", color: "#EF8201" },
-          ].map((item, i) => {
-            return (
-              <div
-                key={i}
-                style={{ backgroundColor: item?.color }}
-                className={` p-1 px-2 uppercase text-[11px] rounded-xs`}
-              >
-                {item.tag}
-              </div>
-            );
-          })}
-        </div> */}
+        {/* content */}
+        <div className=" h-full flex-1 flex flex-col ml-10 pt-8">
+          {/* cards top */}
+          {card === 1 && (
+          <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light py-10">
+            <div className="flex-1 bg-[#084940] h-full w-[400px] "></div>
 
-        {/* card2 */}
-        <div className=" w-[500px] flex flex-col items-center justify-center gap-10 text-[26px] font-light">
-          <p>
-            As a driven and detail-oriented Frontend Developer, I am dedicated
-            to building functional web solutions that deliver on your specific
-            needs. I leverage my experience in building intuitive web interfaces
-            that drive results.
-          </p>
+            {/*  */}
+            <div className=" flex-1 flex flex-col items-center justify-center gap-10 text-[20px] font-light">
+              <p>
+                As a driven and detail-oriented Frontend Developer, I am
+                dedicated to building functional web solutions that deliver on
+                your specific needs. I leverage my experience in building
+                intuitive web interfaces that drive results.
+              </p>
 
-          <p>
-            Adept in building modern, responsive and functional UIs using React,
-            MUI, tailored to specific user needs, ensuring an accessible and
-            seamless experience across all devices.
-          </p>
+              <p>
+                Adept in building modern, responsive and functional UIs using
+                React, MUI, tailored to specific user needs, ensuring an
+                accessible and seamless experience across all devices.
+              </p>
+            </div>
+          </div>
+        )}
+
+          {/* skills */}
+          {card === 2 && (
+             <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light">
+             <div className="flex-1 bg-[#084940] h-full w-[400px]"></div>
+ 
+            
+           </div>
+           )}
+
+          {/* experiences */}
+          {card === 3 && (
+             <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light">
+             <div className="flex-1 bg-[#084940] h-full w-[400px]"></div>
+ 
+             {/*  */}
+             <div className=" flex-1 flex flex-col items-center justify-center gap-10 text-[20px] font-light">
+               <p>
+                 As a driven and detail-oriented Frontend Developer, I am
+                 dedicated to building functional web solutions that deliver on
+                 your specific needs. I leverage my experience in building
+                 intuitive web interfaces that drive results.
+               </p>
+ 
+               <p>
+                 Adept in building modern, responsive and functional UIs using
+                 React, MUI, tailored to specific user needs, ensuring an
+                 accessible and seamless experience across all devices.
+               </p>
+             </div>
+           </div>
+           )}
+
+
+          {/* services */}
+          {/* {card === 1 && ( )} */}
+
+
+          {/* ---------- card agile */}
+          <div className="flex -gap-1 py-3 opacity-35">
+            {[
+              { tag: "plan", color: "#B12930" },
+              { tag: "Analysis", color: "#283E6B" },
+              { tag: "design", color: "#0094DB" },
+              { tag: "implement", color: "#0B9E8A" },
+              { tag: "testing", color: "#EBB717" },
+              { tag: "maintenance", color: "#EF8201" },
+            ].map((item, i) => {
+              return (
+                <div
+                  key={i}
+                  style={{
+                    // border: `2px solid ${item?.color}`,
+                    backgroundColor: item?.color,
+                    clipPath:
+                      "polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%)",
+                  }}
+                  className={`h-[40px] w-[130px] rounded-md flex items-center justify-center p-1 px-2 uppercase text-[11px] `}
+                >
+                  {item.tag}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* card3 */}
-        <div
-          style={{
-            // backgroundColor: "rgba(30, 115, 190, 0.01)",
-            boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
-          }}
-          className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
-        >
-          <div className=" border border-stone-800 rounded-full p-1  antialiased">
-            <div className="bg-cyan-900 h-[150px] w-[150px] shadow-2xl rounded-full"></div>
-          </div>
+        <div className=" flex flex-col items-end w-[300px] ml-16">
+          <div
+            style={
+              {
+                // backgroundColor: "rgba(30, 115, 190, 0.01)",
+                // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
+              }
+            }
+            className=" h-fit w-[300px] relative border border-[#30312c] flex flex-col items-center shadow-2xl py-8 rounded-xl "
 
-          <div>
-            <h3 className=" uppercase text-[26px]"> Afolabi Esther</h3>
-            <div>Front-end Developer</div>
+            // className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
+          >
+            <div className=" absolute top-10 -left-20 flex flex-col justify-center items-end bg-[#202020] h-[80px] w-[130px] px-3 rounded">
+              <h6 className=" text-[16px] opacity-65">{card === 1 ? "A little" : "My"}</h6>
+              <h4 className=" text-[22px] text-[#997e24]">
+                {card === 1 && "ABOUT ME"}
+                {card === 2 && "SKILLS"}
+                {card === 3 && "EXPERIENCES"}
+                {card === 4 && "SERVICES"}
+                {card === 5 && "CONTACT"}
+                </h4>
+            </div>
+
+            {/* top */}
+            <div className=" flex flex-col items-center">
+              <div className=" border border-stone-800 rounded-full p-1  antialiased">
+                <div className="bg-cyan-900 h-[150px] w-[150px] shadow-2xl rounded-full"></div>
+              </div>
+
+              <div className=" text-center">
+                <h3 className=" uppercase text-[26px]"> Afolabi Esther</h3>
+                <div>Creative Front-end Developer</div>
+              </div>
+            </div>
+          </div>
+          {/*  */}
+          <div className=" w-[300px] flex flex-col items-end gap-1 pr-2 text-[18px] mt-10">
+            <Button variant="ghost"  onClick={() => setCard(1)}>Intro</Button>
+            <Button variant="ghost" onClick={() => setCard(2)}>Skills</Button>
+            <Button variant="ghost" onClick={() => setCard(3)}>Experiences</Button>
           </div>
         </div>
       </div>
 
       {/* --------------- right lane */}
       <div className=" absolute top-0 bottom-0 right-0 w-[50px] bg-cyan-950 flex flex-col justify-center ">
-        <div className=" flex flex-col gap-2">
+        {/* <div className=" flex flex-col gap-2">
           <Button variant="ghost" className={navStyle}>
             <User />
           </Button>
@@ -78,7 +157,7 @@ function About() {
           <Button variant="ghost" className={navStyle}>
             <User />
           </Button>
-        </div>
+        </div> */}
       </div>
     </div>
   );
