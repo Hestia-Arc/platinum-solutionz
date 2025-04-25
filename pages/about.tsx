@@ -193,7 +193,7 @@ export default About;
 //  className="w-[50%] h-[65%] mt-10 rounded-md"></div>
 // </div>
 
-const navStyle = "text-[12px] h-8 bg-transparent";
+// const navStyle = "text-[12px] h-8 bg-transparent";
 
 // const Vision = () => {
 //   return (
