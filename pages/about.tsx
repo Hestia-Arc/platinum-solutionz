@@ -4,76 +4,103 @@ import { useState } from "react";
 
 function About() {
   const [card, setCard] = useState(1);
+  const [xCard, setXCard] = useState<{} | any>(expList?.[0]);
+
   return (
     <div
-      className={` h-screen relative z-[999] flex justify-center pt-6 pb-2 pr-[60px] `}
+      className={` h-screen relative z-[999] flex justify-center pt-14 pb-2 pr-5 `}
     >
       {/* inner */}
-      <div className="w-full h-full flex justify-end gap-10">
+      <div className="w-full h-full flex justify-end gap-28">
         {/* content */}
-        <div className=" h-full flex-1 flex flex-col ml-10 pt-8">
+        <div className=" h-full flex-1 flex flex-col ml-10 pt-3">
           {/* cards top */}
           {card === 1 && (
-          <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light py-10">
-            <div className="flex-1 bg-[#084940] h-full w-[400px] "></div>
+            <div className=" w-full flex-1 flex  justify-center font-light py-7">
+              {/* card agile left */}
+              <div className=" flex flex-col justify-center h-full w-[250px] mr-20 border border-[#997e2490] rounded-xs relative ">
+                <div className="flex flex-col gap-3 opacity-95 absolute slide-out-to-top-1/2 -right-8 bg-[#202020] p-3 rounded-md">
+                  {[
+                    { tag: "plan", color: "#B12930" },
+                    { tag: "Analysis", color: "#283E6B" },
+                    { tag: "design", color: "#0094DB" },
+                    { tag: "implement", color: "#0B9E8A" },
+                    { tag: "testing", color: "#EBB717" },
+                    { tag: "maintenance", color: "#EF8201" },
+                  ].map((item, i) => {
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          // border: `2px solid ${item?.color}`,
+                          backgroundColor: item?.color,
+                        }}
+                        className={`h-[45px] w-[180px] rounded-xs flex items-center justify-center  p-1 px-2 uppercase text-[11px] `}
+                      >
+                        {item.tag}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
 
-            {/*  */}
-            <div className=" flex-1 flex flex-col items-center justify-center gap-10 text-[20px] font-light">
-              <p>
-                As a driven and detail-oriented Frontend Developer, I am
-                dedicated to building functional web solutions that deliver on
-                your specific needs. I leverage my experience in building
-                intuitive web interfaces that drive results.
-              </p>
+              {/*  */}
+              <div className=" flex-1 h-fit flex flex-col items-center  gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded">
+                <p>
+                  As a driven and detail-oriented Frontend Developer, I am
+                  dedicated to building functional web solutions that deliver on
+                  your specific needs. I leverage my experience in building
+                  intuitive web interfaces that drive results.
+                </p>
 
-              <p>
-                Adept in building modern, responsive and functional UIs using
-                React, MUI, tailored to specific user needs, ensuring an
-                accessible and seamless experience across all devices.
-              </p>
+                <p>
+                  Adept in building modern, responsive and functional UIs using
+                  React, MUI, tailored to specific user needs, ensuring an
+                  accessible and seamless experience across all devices.
+                </p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
           {/* skills */}
           {card === 2 && (
-             <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light">
-             <div className="flex-1 bg-[#084940] h-full w-[400px]"></div>
- 
-            
-           </div>
-           )}
+            <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light">
+              <div className="flex-1 bg-[#084940] h-full w-[400px]"></div>
+            </div>
+          )}
 
           {/* experiences */}
           {card === 3 && (
-             <div className=" w-full flex-1 flex items-center justify-center gap-10 font-light">
-             <div className="flex-1 bg-[#084940] h-full w-[400px]"></div>
- 
-             {/*  */}
-             <div className=" flex-1 flex flex-col items-center justify-center gap-10 text-[20px] font-light">
-               <p>
-                 As a driven and detail-oriented Frontend Developer, I am
-                 dedicated to building functional web solutions that deliver on
-                 your specific needs. I leverage my experience in building
-                 intuitive web interfaces that drive results.
-               </p>
- 
-               <p>
-                 Adept in building modern, responsive and functional UIs using
-                 React, MUI, tailored to specific user needs, ensuring an
-                 accessible and seamless experience across all devices.
-               </p>
-             </div>
-           </div>
-           )}
+            <div className=" w-full flex-1 flex  justify-center gap-5 py-7 font-light">
+              <div className="w-[200px] flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
+                {expList?.map((item, i) => {
+                  return <div key={i} onClick={() => setXCard(item)}>{item?.name}</div>;
+                })}
+              </div>
 
+              {/*  */}
+              <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light">
+                <div>
+                  <h3 className="text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
+                  <p className="text-[16px] text-stone-400">
+                    {xCard?.date}
+                  </p>
+                </div>
+                <p>
+                  As a driven and detail-oriented Frontend Developer, I am
+                  dedicated to building functional web solutions that deliver on
+                  your specific needs. I leverage my experience in building
+                  intuitive web interfaces that drive results.
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* services */}
           {/* {card === 1 && ( )} */}
 
-
-          {/* ---------- card agile */}
-          <div className="flex -gap-1 py-3 opacity-35">
+          {/* ---------- card agile bottom */}
+          {/* <div className="flex -gap-1 py-3 opacity-35">
             {[
               { tag: "plan", color: "#B12930" },
               { tag: "Analysis", color: "#283E6B" },
@@ -97,7 +124,7 @@ function About() {
                 </div>
               );
             })}
-          </div>
+          </div> */}
         </div>
 
         {/* card3 */}
@@ -114,14 +141,16 @@ function About() {
             // className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
           >
             <div className=" absolute top-10 -left-20 flex flex-col justify-center items-end bg-[#202020] h-[80px] w-[130px] px-3 rounded">
-              <h6 className=" text-[16px] opacity-65">{card === 1 ? "A little" : "My"}</h6>
+              <h6 className=" text-[16px] opacity-65">
+                {card === 1 ? "A little" : "My"}
+              </h6>
               <h4 className=" text-[22px] text-[#997e24]">
                 {card === 1 && "ABOUT ME"}
                 {card === 2 && "SKILLS"}
                 {card === 3 && "EXPERIENCES"}
                 {card === 4 && "SERVICES"}
                 {card === 5 && "CONTACT"}
-                </h4>
+              </h4>
             </div>
 
             {/* top */}
@@ -138,26 +167,17 @@ function About() {
           </div>
           {/*  */}
           <div className=" w-[300px] flex flex-col items-end gap-1 pr-2 text-[18px] mt-10">
-            <Button variant="ghost"  onClick={() => setCard(1)}>Intro</Button>
-            <Button variant="ghost" onClick={() => setCard(2)}>Skills</Button>
-            <Button variant="ghost" onClick={() => setCard(3)}>Experiences</Button>
+            <Button variant="ghost" onClick={() => setCard(1)}>
+              Intro
+            </Button>
+            <Button variant="ghost" onClick={() => setCard(2)}>
+              Skills
+            </Button>
+            <Button variant="ghost" onClick={() => setCard(3)}>
+              Experiences
+            </Button>
           </div>
         </div>
-      </div>
-
-      {/* --------------- right lane */}
-      <div className=" absolute top-0 bottom-0 right-0 w-[50px] bg-cyan-950 flex flex-col justify-center ">
-        {/* <div className=" flex flex-col gap-2">
-          <Button variant="ghost" className={navStyle}>
-            <User />
-          </Button>
-          <Button variant="ghost" className={navStyle}>
-            <Award />
-          </Button>
-          <Button variant="ghost" className={navStyle}>
-            <User />
-          </Button>
-        </div> */}
       </div>
     </div>
   );
@@ -273,3 +293,16 @@ export default About;
 //     </div>
 //   );
 // };
+
+const expList = [
+  {
+    name: "Netware Innovative Labs",
+    date: "April 2024 - Present",
+    info: "",
+  },
+  {
+    name: "Huygensoft Limited",
+    date: "October 2022 - February 2024",
+    info: "",
+  },
+]
