@@ -6,128 +6,172 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import {
-  ArrowLeftSquare,
-  ArrowRightSquare,
   ChevronDownCircle,
+  ChevronLeft,
+  ChevronRight,
   PlayCircle,
 } from "lucide-react";
 import React, { useState } from "react";
 // import { IProjectProps} from "@/resources/data";
 import { mont } from "@/resources/utils";
+import { projects } from "@/resources/data";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
-  const pl = 1;
   // const [selected, setSelected] = useState<IProjectProps>(projects[1]);
 
   return (
     <div className=" flex-1 flex items-center ">
       {/* <SideList selected={selected} setSelected={(v) => setSelected(v)} /> */}
       {/* ============ large screens */}
-      <div className=" flex-1 flex flex-col lg:justify-center">
+      <div className=" flex-1 h-full relative mt-28 z-[99999999] ">
         {/* each */}
-        <div className="w-[90%] h-[300px] lg:h-[500px] lg:ml-10 mt-2 lg:mt-4.5  ">
-          {!isOpen && (
-            <div className="w-full h-full shrink-0  relative rounded-sm flex flex-col gap-2 ">
-              <div
-                className=" w-full h-full rounded "
-                style={{
-                  background: "rgba(9, 15, 21, .3)",
-                  boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                  border: "1px solid rgba(255, 255, 255, .06)",
-                  padding: "15px",
-                  borderRadius: "10px",
-                  fontSize: "11px",
-                  color: "rgba(255,255,255,.8)",
-                  fontWeight: 600,
-                }}
-              >
-                <h6>{pl}</h6>
-                <div>
-                  <h3
-                    className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 mt-5 lg:mt-20 text-[20px] lg:text-[50px] tracking-wider  w-[60%] h-fit  opacity-60 `}
-                  >
-                    {pl}
-                  </h3>
-                  <p className="text-[16px] mt-4">{pl}</p>
-                </div>
+        {projects?.map((item, i) => {
+          return (
+            <div
+              key={i}
+              className={` absolute top-0 ${
+                i === 0
+                  ? "right-10"
+                  : i === 1
+                  ? "right-20"
+                  : i === 2
+                  ? "right-30"
+                  : i === 3
+                  ? "right-40"
+                  : ""
+              }  w-[74%] h-[300px] lg:h-[500px] lg:ml-10  `}
+            >
+              {!isOpen && (
+                <div className="w-full h-full shrink-0 relative flex  ">
+                  <div className=" w-[500px] bg-[#181616] pt-2 pb-8 px-6 flex flex-col justify-between">
+                    <div className=" flex justify-end">
+                    <h6 className="text-[40px] opacity-20 font-light">0{item.id}</h6>
 
-                {/* demo btn */}
-                <div className="h-10 absolute bottom-2 left-2 flex gap-5 items-center px-2">
-                  {/* more */}
-                  <div
-                    onClick={() => setIsOpen(true)}
-                    className=" animate-pulse"
-                  >
-                    {" "}
-                    <ChevronDownCircle /> more
-                  </div>
+                    </div>
+                    <div className=" w-full">
+                      <div>
+                        <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                        <h3
+                        className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
+                      >
+                        {item?.title}
+                      </h3>
+                      </div>
+                      
+                      <p className="text-[16px] mt-3 opacity-70">{item?.desc?.length > 30 ? item?.desc?.slice(0, 30) + "..." : item?.desc}</p>
+                   {/* demo btn */}
+                      <div className=" mt-5 flex gap-5 items-center px-2 opacity-80">
+                        {/* more */}
+                        <div
+                          onClick={() => setIsOpen(true)}
+                          className=" animate-pulse"
+                        >
+                          {" "}
+                          <ChevronDownCircle className="  text-[#997e24]" /> 
+                        </div>
 
-                  {/* demo */}
-                  <div
-                    // onClick={() => setIsOpen(true)}
-                    // style={{
-                    //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                    //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                    //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                    // }}
-                    className="h-10 flex items-center px-2"
-                  >
-                    <PlayCircle className=" opacity-40" />
-                    {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+                        {/* demo */}
+                        <div
+                          // onClick={() => setIsOpen(true)}
+                          // style={{
+                          //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+                          //   borderBottom: "1px solid rgba(255,255,255, .04)",
+                          //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+                          // }}
+                          className="h-10 flex items-center gap-1 px-2"
+                        >
+                          <PlayCircle className="  text-[#997e24]" />
+                          {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
-                    <div> Demo</div>
+                          <div> Demo</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    
+                  </div>
+
+                  {/*  */}
+                  <div
+                    className=" bg-[#181616] w-full h-full p-2 pl-0"
+                    style={{
+                      background: "rgba(9, 15, 21, .9)",
+                      boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                      border: "1px solid rgba(255, 255, 255, .06)",
+                      borderTopRightRadius: "10px",
+                      borderBottomRightRadius: "10px",
+                    }}
+                  >
+                    <div
+                      className=" w-full h-full "
+                      style={{
+                        background: "rgba(9, 15, 21, .3)",
+                        backgroundImage: `url(${item?.img})`,
+                        backgroundRepeat: "no-repeat",
+                        backgroundSize: "cover",
+                        backgroundPosition: "top right",
+                        boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                        border: "1px solid rgba(255, 255, 255, .06)",
+                        padding: "15px",
+                        borderTopRightRadius: "10px",
+                        borderBottomRightRadius: "10px",
+                        fontSize: "11px",
+                        color: "rgba(255,255,255,.8)",
+                        fontWeight: 600,
+                      }}
+                    >
+                      
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          )}
+              )}
 
-          {/* item details */}
-          {isOpen && (
-            <div className="w-full h-full ">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink
-                      // href="/"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      Back
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  {/* <BreadcrumbSeparator />
+              {/* item details */}
+              {isOpen && (
+                <div className="w-full h-full ">
+                  <Breadcrumb>
+                    <BreadcrumbList>
+                      <BreadcrumbItem>
+                        <BreadcrumbLink
+                          // href="/"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          Back
+                        </BreadcrumbLink>
+                      </BreadcrumbItem>
+                      {/* <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink>Enterprise</BreadcrumbLink>
                   </BreadcrumbItem> */}
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink>CRM</BreadcrumbLink>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+                      <BreadcrumbSeparator />
+                      <BreadcrumbItem>
+                        <BreadcrumbLink>CRM</BreadcrumbLink>
+                      </BreadcrumbItem>
+                    </BreadcrumbList>
+                  </Breadcrumb>
+                </div>
+              )}
             </div>
-          )}
+          );
+        })}
+      </div>
+
+      {/* nav  */}
+      <div className=" bg-[#131212] h-full w-[50px] flex flex-col justify-end pb-10">
+        
+        <div className="  flex flex-col items-center gap-0.5 mt-auto ">
+          <div className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]">
+            <ChevronLeft className=" text-[#997e24]" />
+          </div>
+          <div className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]">
+            <ChevronRight className=" text-[#997e24] " />
+          </div>
         </div>
       </div>
 
-      {/*  */}
-      <div className=" bg-[#131212] h-full w-[300px] py-20 px-5">
-        <div className="uppercase tracking-widest text-[11px]">Enterprise</div>
-        <hr className=" opacity-45 w-[50%]" />
-
-        {/* card */}
-        <div className=" relative">
-          <div className=" absolute top-0 right-0 h-[180px] w-[350px] bg-[#ffffff99] mt-5"></div>
-        </div>
-
-        {/* nav */}
-        <div className=" absolute bottom-5 right-10 flex items-center gap-8 h-[40px] w-[150px] mt-5">
-          <ArrowLeftSquare className=" opacity-40 " />
-          <ArrowRightSquare className=" opacity-40 " />
-        </div>
-      </div>
+      <div className=" absolute top-24 -left-3 h-[500px] w-[50px] border border-[#997e2490] "></div>
     </div>
   );
 }

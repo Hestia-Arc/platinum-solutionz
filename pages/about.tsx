@@ -132,11 +132,11 @@ function About() {
           <div
             style={
               {
-                // backgroundColor: "rgba(30, 115, 190, 0.01)",
+                backgroundColor: "rgba(30, 115, 190, .05)",
                 // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
               }
             }
-            className=" h-fit w-[300px] relative border border-[#30312c] flex flex-col items-center shadow-2xl py-8 rounded-xl "
+            className=" h-fit w-[300px] relative border-x-[1px] border-[#30312c] flex flex-col items-center shadow-2xl py-8"
 
             // className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
           >
