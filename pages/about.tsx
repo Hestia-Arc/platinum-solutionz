@@ -4,7 +4,7 @@ import { useState } from "react";
 
 function About() {
   const [card, setCard] = useState(1);
-  const [xCard, setXCard] = useState<{} | any>(expList?.[0]);
+  const [xCard, setXCard] = useState<typeof expList[0] | undefined>(expList?.[0]);
 
   return (
     <div
