@@ -8,17 +8,17 @@ function About() {
 
   return (
     <div
-      className={` h-screen relative z-[999] flex justify-center pt-14 pb-2 pr-5 `}
+      className={` h-screen relative z-[999] flex justify-center p-3 lg:p-0 lg:pt-14 lg:pb-2 lg:pr-5 overflow-y-hidden `}
     >
       {/* inner */}
-      <div className="w-full h-full flex justify-end gap-28">
+      <div className="w-full h-full flex flex-col lg:flex-row lg:justify-end lg:gap-28 overflow-y-hidden">
         {/* content */}
-        <div className=" h-full flex-1 flex flex-col ml-10 pt-3">
+        <div className=" h-[77%] lg:h-full lg:flex-1 flex flex-col lg:ml-10 pt-3 ">
           {/* cards top */}
           {card === 1 && (
-            <div className=" w-full flex-1 flex  justify-center font-light py-7">
+            <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center font-light py-2 lg:py-7">
               {/* card agile left */}
-              <div className=" flex flex-col justify-center h-full w-[250px] mr-20 border border-[#997e2490] rounded-xs relative ">
+              <div className="hidden lg:flex flex-col justify-center h-full w-[250px] mr-20 border border-[#997e2490] rounded-xs relative ">
                 <div className="flex flex-col gap-3 opacity-95 absolute slide-out-to-top-1/2 -right-8 bg-[#202020] p-3 rounded-md">
                   {[
                     { tag: "plan", color: "#B12930" },
@@ -44,8 +44,35 @@ function About() {
                 </div>
               </div>
 
+              {/* mobile agile */}
+               <div className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border border-[#997e2490] rounded-xs relative ">
+                <div className="flex justify-center flex-wrap gap-3 opacity-95 absolute top-1/3 right-0 mx-3 bg-[#202020] p-3 rounded-md">
+                  {[
+                    { tag: "plan", color: "#B12930" },
+                    { tag: "Analysis", color: "#283E6B" },
+                    { tag: "design", color: "#0094DB" },
+                    { tag: "implement", color: "#0B9E8A" },
+                    { tag: "testing", color: "#EBB717" },
+                    { tag: "maintenance", color: "#EF8201" },
+                  ].map((item, i) => {
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          // border: `2px solid ${item?.color}`,
+                          backgroundColor: item?.color,
+                        }}
+                        className={`h-[35px] w-[80px] rounded-xs flex items-center justify-center  p-1 px-2 uppercase text-[11px] `}
+                      >
+                        {item.tag}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/*  */}
-              <div className=" flex-1 h-fit flex flex-col items-center  gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded">
+              <div className=" flex-1 lg:h-fit flex flex-col items-center  gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
                 <p>
                   As a driven and detail-oriented Frontend Developer, I am
                   dedicated to building functional web solutions that deliver on
@@ -71,17 +98,28 @@ function About() {
 
           {/* experiences */}
           {card === 3 && (
-            <div className=" w-full flex-1 flex  justify-center gap-5 py-7 font-light">
-              <div className="w-[200px] flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
+            <div className=" w-full h-full flex-1 flex-col lg:flex-row  justify-center gap-5 py-5 lg:py-7 font-light ">
+              <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
                 {expList?.map((item, i) => {
                   return <div key={i} onClick={() => setXCard(item)}>{item?.name}</div>;
                 })}
               </div>
 
+              {/* mobile list dropdown */}
+              <div className="h-fit flex lg:hidden gap-4 mb-4">
+                <div className="h-8 w-8 border"></div>
+               <div>
+                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
+                  <p className="text-[16px] text-stone-400">
+                    {xCard?.date}
+                  </p>
+                </div>
+              </div>
+
               {/*  */}
-              <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light">
-                <div>
-                  <h3 className="text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
+              <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
+                <div className=" hidden lg:block">
+                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
                   <p className="text-[16px] text-stone-400">
                     {xCard?.date}
                   </p>
@@ -92,6 +130,7 @@ function About() {
                   your specific needs. I leverage my experience in building
                   intuitive web interfaces that drive results.
                 </p>
+               
               </div>
             </div>
           )}
@@ -128,7 +167,7 @@ function About() {
         </div>
 
         {/* card3 */}
-        <div className=" flex flex-col items-end w-[300px] ml-16">
+        <div className=" h-[23%] border-t-[1px] border-amber-400 pt-1 lg:h-full flex flex-col items-end lg:w-[300px] lg:ml-16">
           <div
             style={
               {
@@ -136,7 +175,7 @@ function About() {
                 // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
               }
             }
-            className=" h-fit w-[300px] relative border-x-[1px] border-[#30312c] flex flex-col items-center shadow-2xl py-8"
+            className=" hidden  h-fit w-[300px] relative border-x-[1px] border-[#30312c] lg:flex flex-col items-center shadow-2xl py-8"
 
             // className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
           >
@@ -166,17 +205,29 @@ function About() {
             </div>
           </div>
           {/*  */}
-          <div className=" w-[300px] flex flex-col items-end gap-1 pr-2 text-[18px] mt-10">
-            <Button variant="ghost" onClick={() => setCard(1)}>
+          <div className=" w-[300px] flex flex-row justify-end lg:flex-col lg:items-end gap-1 lg:pr-2 text-[18px] lg:mt-10">
+            <Button variant="ghost" onClick={() => setCard(1)} style={{color: card === 1 ? "#997e24" : ""}}>
               Intro
             </Button>
-            <Button variant="ghost" onClick={() => setCard(2)}>
+            <Button variant="ghost" onClick={() => setCard(2)} style={{color: card === 2 ? "#997e24" : ""}}>
               Skills
             </Button>
-            <Button variant="ghost" onClick={() => setCard(3)}>
+            <Button variant="ghost" onClick={() => setCard(3)} style={{color: card === 3 ? "#997e24" : ""}}>
               Experiences
             </Button>
           </div>
+
+          {/* mobile profile */}
+            <div className=" relative h-[120px] w-full flex items-center justify-end ">
+              <div className=" absolute right-0 border border-stone-800 rounded-full p-1  antialiased">
+                <div className="bg-cyan-900 h-[90px] w-[90px] shadow-2xl rounded-full"></div>
+              </div>
+
+              <div className=" w-[250px] h-[60px] text-nowrap rounded-xs border border-stone-700 p-2">
+                <h3 className=" uppercase text-[16px]"> Afolabi Esther</h3>
+                <div>Creative Front-end Developer</div>
+              </div>
+            </div>
         </div>
       </div>
     </div>
