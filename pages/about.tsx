@@ -1,10 +1,20 @@
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuSeparator,
+   DropdownMenuItem ,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ChevronDown } from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
 
 function About() {
   const [card, setCard] = useState(1);
-  const [xCard, setXCard] = useState<typeof expList[0] | undefined>(expList?.[0]);
+  const [xCard, setXCard] = useState<(typeof expList)[0] | undefined>(
+    expList?.[0]
+  );
 
   return (
     <div
@@ -45,7 +55,7 @@ function About() {
               </div>
 
               {/* mobile agile */}
-               <div className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border border-[#997e2490] rounded-xs relative ">
+              <div className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border border-[#997e2490] rounded-xs relative ">
                 <div className="flex justify-center flex-wrap gap-3 opacity-95 absolute top-1/3 right-0 mx-3 bg-[#202020] p-3 rounded-md">
                   {[
                     { tag: "plan", color: "#B12930" },
@@ -101,28 +111,59 @@ function About() {
             <div className=" w-full h-full flex-1 flex-col lg:flex-row  justify-center gap-5 py-5 lg:py-7 font-light ">
               <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
                 {expList?.map((item, i) => {
-                  return <div key={i} onClick={() => setXCard(item)}>{item?.name}</div>;
+                  return (
+                    <div key={i} onClick={() => setXCard(item)}>
+                      {item?.name}
+                    </div>
+                  );
                 })}
               </div>
 
               {/* mobile list dropdown */}
               <div className="h-fit flex lg:hidden gap-4 mb-4">
-                <div className="h-8 w-8 border"></div>
-               <div>
-                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
-                  <p className="text-[16px] text-stone-400">
-                    {xCard?.date}
-                  </p>
+                <div className="h-8 w-8 ">
+                  <DropdownMenu >
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className=" rounded border-stone-500"
+                      >
+                        <ChevronDown />
+                      </Button>
+                    </DropdownMenuTrigger>
+
+                    <DropdownMenuContent className="w-56 ml-3 p-3 bg-[#242424] text-[#f5f5f5] border-[1px] border-stone-500 rounded z-[999999]">
+                      {expList?.map((item, i) => {
+                        return (
+                          <div
+                            key={i}
+                            onClick={() => {
+                              setXCard(item);
+                            }}
+                          >
+                            <DropdownMenuItem>{item.name}</DropdownMenuItem>
+                            <DropdownMenuSeparator className="border-[1px] border-stone-900" />
+                          </div>
+                        );
+                      })}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+                <div>
+                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">
+                    {xCard?.name}
+                  </h3>
+                  <p className="text-[16px] text-stone-400">{xCard?.date}</p>
                 </div>
               </div>
 
               {/*  */}
               <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
                 <div className=" hidden lg:block">
-                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">{xCard?.name}</h3>
-                  <p className="text-[16px] text-stone-400">
-                    {xCard?.date}
-                  </p>
+                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">
+                    {xCard?.name}
+                  </h3>
+                  <p className="text-[16px] text-stone-400">{xCard?.date}</p>
                 </div>
                 <p>
                   As a driven and detail-oriented Frontend Developer, I am
@@ -130,7 +171,6 @@ function About() {
                   your specific needs. I leverage my experience in building
                   intuitive web interfaces that drive results.
                 </p>
-               
               </div>
             </div>
           )}
@@ -169,12 +209,10 @@ function About() {
         {/* card3 */}
         <div className=" h-[23%] border-t-[1px] border-amber-400 pt-1 lg:h-full flex flex-col items-end lg:w-[300px] lg:ml-16">
           <div
-            style={
-              {
-                backgroundColor: "rgba(30, 115, 190, .05)",
-                // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
-              }
-            }
+            style={{
+              backgroundColor: "rgba(30, 115, 190, .05)",
+              // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
+            }}
             className=" hidden  h-fit w-[300px] relative border-x-[1px] border-[#30312c] lg:flex flex-col items-center shadow-2xl py-8"
 
             // className=" h-full w-[300px] bg-[#111111] border border-[#1d1c1c] flex flex-col items-center shadow-2xl py-8 rounded-sm "
@@ -206,28 +244,40 @@ function About() {
           </div>
           {/*  */}
           <div className=" w-[300px] flex flex-row justify-end lg:flex-col lg:items-end gap-1 lg:pr-2 text-[18px] lg:mt-10">
-            <Button variant="ghost" onClick={() => setCard(1)} style={{color: card === 1 ? "#997e24" : ""}}>
+            <Button
+              variant="ghost"
+              onClick={() => setCard(1)}
+              style={{ color: card === 1 ? "#997e24" : "" }}
+            >
               Intro
             </Button>
-            <Button variant="ghost" onClick={() => setCard(2)} style={{color: card === 2 ? "#997e24" : ""}}>
+            <Button
+              variant="ghost"
+              onClick={() => setCard(2)}
+              style={{ color: card === 2 ? "#997e24" : "" }}
+            >
               Skills
             </Button>
-            <Button variant="ghost" onClick={() => setCard(3)} style={{color: card === 3 ? "#997e24" : ""}}>
+            <Button
+              variant="ghost"
+              onClick={() => setCard(3)}
+              style={{ color: card === 3 ? "#997e24" : "" }}
+            >
               Experiences
             </Button>
           </div>
 
           {/* mobile profile */}
-            <div className=" relative h-[120px] w-full flex items-center justify-end ">
-              <div className=" absolute right-0 border border-stone-800 rounded-full p-1  antialiased">
-                <div className="bg-cyan-900 h-[90px] w-[90px] shadow-2xl rounded-full"></div>
-              </div>
-
-              <div className=" w-[250px] h-[60px] text-nowrap rounded-xs border border-stone-700 p-2">
-                <h3 className=" uppercase text-[16px]"> Afolabi Esther</h3>
-                <div>Creative Front-end Developer</div>
-              </div>
+          <div className=" relative h-[120px] w-full flex items-center justify-end ">
+            <div className=" absolute right-0 border border-stone-800 rounded-full p-1  antialiased">
+              <div className="bg-cyan-900 h-[90px] w-[90px] shadow-2xl rounded-full"></div>
             </div>
+
+            <div className=" w-[250px] h-[60px] text-nowrap rounded-xs border border-stone-700 p-2">
+              <h3 className=" uppercase text-[16px]"> Afolabi Esther</h3>
+              <div>Creative Front-end Developer</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -235,115 +285,6 @@ function About() {
 }
 
 export default About;
-
-//  {/* ----------- content */}
-//  <div className="relative flex-1">
-//
-
-//  {/*  */}
-//  <div className=" mt-20">
-//    <h3
-//      className={`text-[30px] leading-10 opacity-40  ${mont.variable} font-[family-name:var(--font-mont)] `}
-//    >
-//      A little bit{" "}
-//    </h3>
-//    <h4
-//      className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-10  text-[40px] tracking-widest  `}
-//    >
-//      about me
-//    </h4>
-//  </div>
-
-//  {/*  */}
-//  <div
-//   style={{
-//    backgroundColor: "rgba(26, 178, 135, 0.08)",
-//    borderBottom: "1px solid rgba(255,255,255, .04)",
-//    boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
-//  }}
-//  className="w-[50%] h-[65%] mt-10 rounded-md"></div>
-// </div>
-
-// const navStyle = "text-[12px] h-8 bg-transparent";
-
-// const Vision = () => {
-//   return (
-//     <div className="w-full h-full flex flex-wrap justify-between ">
-//       {[
-//         "Cr-cycle Real Estate CRM",
-//         "Le_Cadance E-commerce",
-//         "Mutual Video Application",
-//         "Subscription Application",
-//       ]?.map((item, i) => {
-//         return (
-//           <div
-//             key={i}
-//             className=" w-[48%] h-[45%] rounded flex flex-col gap-2 "
-//           >
-//             <div
-//               key={i}
-//               className=" w-full h-[80%] rounded "
-//               style={{
-//                 background: "rgba(9, 15, 21, .3)",
-//                 boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-//                 border: "1px solid rgba(255, 255, 255, .06)",
-//                 padding: "15px",
-//                 borderRadius: "10px",
-//                 fontSize: "11px",
-//                 color: "rgba(255,255,255,.8)",
-//                 fontWeight: 600,
-//               }}
-//             ></div>
-//             <div
-//               style={{
-//                 backgroundColor: "rgba(96, 71, 10, 0.05)",
-//                 borderBottom: "1px solid rgba(255,255,255, .04)",
-//                 boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-//               }}
-//               className="h-10 flex items-center px-2"
-//             >
-//               {item}
-//             </div>
-//           </div>
-//         );
-//       })}
-//     </div>
-//   );
-// };
-
-// const Skills = () => {
-//   return (
-//     <div
-//       className="
-//         h-full w-full border"
-//     >
-//       {" "}
-//       skills
-//     </div>
-//   );
-// };
-
-// const Services = () => {
-//   return (
-//     <div
-//       className="
-//         h-full w-full border"
-//     >
-//       Services
-//     </div>
-//   );
-// };
-
-// const Contact = () => {
-//   return (
-//     <div
-//       className="
-//         h-full w-full border"
-//     >
-//       Contact
-//     </div>
-//   );
-// };
 
 const expList = [
   {
@@ -356,4 +297,4 @@ const expList = [
     date: "October 2022 - February 2024",
     info: "",
   },
-]
+];

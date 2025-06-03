@@ -1,31 +1,17 @@
 "use client";
 import {
-  AlignJustifyIcon,
-  CreditCard,
   GalleryVerticalEnd,
   Github,
   Home,
-  Keyboard,
   Linkedin,
-  MessageCircleMore,
-  Plus,
+  Mail,
   Search,
-  Settings,
   SheetIcon,
+  Twitter,
   User,
-  Users,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
 import { useRouter } from "next/router";
 import {
   Sheet,
@@ -40,6 +26,7 @@ import {
 import { Button } from "./ui/button";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
+import { oswald } from "@/resources/utils";
 
 function CustomNavigation() {
   const router = useRouter();
@@ -48,85 +35,14 @@ function CustomNavigation() {
   // const date = new Date().getFullYear();
 
   return (
-    <div className="absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[55px] lg:h-[60px] tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end ">
-      <div className=" absolute top-0 left-0 w-[100px] h-[80px] flex justify-center items-center lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
+    <div className={` absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px]  tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end `}>
+      <div className=" absolute top-0 left-0 w-[100px] h-[70px] flex justify-center items-center lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
         pcodecore
       </div>
 
-      {/* l-screen */}
+      {/* l-screen logo */}
       <div className=" absolute top-0 left-0 w-[170px] h-[90px] hidden lg:flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
         platinum <br /> codecore
-      </div>
-
-      <div className="block lg:hidden">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className=" hover:bg-amber-300 opacity-60 rounded-xs"
-            >
-              <AlignJustifyIcon />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-[#313021] text-[#ff]">
-            <DropdownMenuLabel>Navigation</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <User />
-                <span>Profile</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCard />
-                <span>Billing</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings />
-                <span>Settings</span>
-                {/* <DropdownMenuShortcut>⌘S</DropdownMenuShortcut> */}
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Keyboard />
-                <span>Keyboard shortcuts</span>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Users />
-                <span>Team</span>
-              </DropdownMenuItem>
-              {/* <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <UserPlus />
-              <span>Invite users</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>
-                  <Mail />
-                  <span>Email</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <MessageSquare />
-                  <span>Message</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <PlusCircle />
-                  <span>More...</span>
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub> */}
-              <DropdownMenuItem>
-                <Plus />
-                <span>New Team</span>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
 
       {/* l-screen nav */}
@@ -164,15 +80,15 @@ function CustomNavigation() {
         {/* <div>&copy; {date} Platinum_Hestia</div> */}
       </div>
 
-      {/* sheet */}
-      <div className=" absolute top-0 right-0 w-[50px] h-[60px] flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs antialiased">
+      {/* l-screen sheet */}
+      <div className=" hidden lg:flex absolute top-0 right-0 w-[50px] h-[60px] justify-center items-center rounded-bl-xs bg-cyan-950 uppercase rounded-xs  antialiased">
         <Sheet>
           <SheetTrigger asChild>
             <button>
               <SheetIcon />{" "}
             </button>
           </SheetTrigger>
-          <SheetContent className="pt-16 w-[300px] ">
+          <SheetContent className="pt-16 w-[300px] z-[9999999999] ">
             <SheetHeader className="">
               <SheetTitle>Edit profile</SheetTitle>
               <SheetDescription>
@@ -197,6 +113,66 @@ function CustomNavigation() {
               <SheetClose asChild>
                 <Button type="submit">Save changes</Button>
               </SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      </div>
+
+      {/* mobile sheet */}
+      <div className=" absolute top-0 right-0 w-[60px] h-[60px] flex lg:hidden justify-center items-center rounded-bl-xs bg-[#24242480] uppercase rounded-xs  antialiased">
+        <Sheet>
+          <SheetTrigger asChild>
+            <button>
+              <SheetIcon color="#997e24" />{" "}
+            </button>
+          </SheetTrigger>
+          <SheetContent className={`${oswald.className} !font-[family-name:var(--font-oswald)] pt-10 w-[300px] z-[9999999999] border-stone-800`}>
+            <SheetHeader className="">
+              {/* <SheetTitle>Navigation</SheetTitle> */}
+              <SheetDescription>Explore my world!</SheetDescription>
+            </SheetHeader>
+            <div className="flex flex-col px-4">
+              {items?.map((link, i) => {
+                return (
+                  <SheetClose key={i} asChild>
+                    <Link
+                      href={link.url}
+                      className="flex items-center gap-3 py-3 px-1 rounded hover:bg-[#24242490]"
+                    >
+                      <link.icon color="#997e24" />
+                      <div>{link.title}</div>
+                    </Link>
+                  </SheetClose>
+                );
+              })}
+            </div>
+            <SheetFooter>
+              <div className=" flex items-center justify-end gap-3">
+                <Github color="#555"/>
+                <Linkedin color="#555"/>
+                {/* <MessageCircleMore/> */}
+                <Twitter color="#555"/>
+                <Mail color="#555"/>
+              </div>
+              <div className="relative h-[100px] flex justify-end items-center">
+                <div className="absolute top-0 left-0 z-[999] bg-[#997e24] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"></div>
+                <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
+                  <h4 className={` uppercase text-[14px]`}>Afolabi Esther</h4>
+                  <p className="text-[12px] text-right text-stone-500">
+                    {" "}
+                    Front-end Developer
+                  </p>
+                </div>
+              </div>
+
+              <SheetDescription>
+                <div className="text-[10px] ">
+                  @{new Date().getFullYear()}. Platinum_Hestia
+                </div>
+              </SheetDescription>
+              {/* <SheetClose asChild>
+                <Button type="submit">Save changes</Button>
+              </SheetClose> */}
             </SheetFooter>
           </SheetContent>
         </Sheet>
@@ -230,136 +206,5 @@ const items = [
   },
 ];
 
-// const activeStyle = {
-//   backgroundColor: "rgba(0,0,0,0.1)",
-//   borderBottom: "1px solid rgba(255,255,255,0.07)",
-//   // boxShadow: "0 10px 40px rgba(9, 15, 21, 0.60)",
-//   // padding: "10px 8px",
-//   color: "rgba(255,255,255,.8)",
-// };
 
-export const MobileNavigation = () => {
-  return (
-    <div className="w-full h-[65px] p-2 block sm:hidden  ">
-      <div
-        style={{
-          fontWeight: "bold",
-          fontSize: "11px",
-          color: "rgba(255,255,255,.8)",
-          backgroundColor: "rgba(30, 115, 190, 0.07)",
-          borderBottom: "1px solid rgba(255,255,255, .04)",
-          borderTop: "1px solid rgba(255,255,255, .04)",
-          boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
-        }}
-        className="w-full h-full rounded pl-5  flex items-center justify-between "
-      >
-        {items.map((item) => (
-          <div key={item.title}>
-            <Link href={item.url} className="flex items-center  ">
-              <item.icon />
-            </Link>
-            {/* </SidebarMenuButton> */}
-          </div>
-        ))}
 
-        {/* socials */}
-        <div
-          style={{
-            backgroundColor: "rgba(130, 36, 227, 0.04)",
-            borderBottom: "1px solid rgba(255,255,255, .04)",
-            boxShadow: "0 0 30px rgba(9, 15, 21, .7)",
-          }}
-          className="h-full w-12 flex items-center justify-center "
-        >
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              {/* <Button variant="outline"> */}
-              <MessageCircleMore />
-              {/* </Button> */}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56">
-              <DropdownMenuLabel>Socials</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <Linkedin />
-                  <span>LinkedIn</span>
-                  {/* <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut> */}
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Github />
-                  <span>GitHub</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Settings />
-                  <span>Settings</span>
-                  {/* <DropdownMenuShortcut>⌘S</DropdownMenuShortcut> */}
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Keyboard />
-                  <span>Keyboard shortcuts</span>
-                  {/* <DropdownMenuShortcut>⌘K</DropdownMenuShortcut> */}
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <Users />
-                  <span>Team</span>
-                </DropdownMenuItem>
-                {/* <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <UserPlus />
-              <span>Invite users</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>
-                  <Mail />
-                  <span>Email</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <MessageSquare />
-                  <span>Message</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <PlusCircle />
-                  <span>More...</span>
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub> */}
-                <DropdownMenuItem>
-                  <Plus />
-                  <span>New Team</span>
-                  {/* <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut> */}
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-            </DropdownMenuContent>
-          </DropdownMenu>
-          {/*  */}
-        </div>
-
-        {/* <div>@{date}. Platinum_Hestia</div> */}
-      </div>
-    </div>
-  );
-};
-
-//  {/* {items.map((item) => (
-//             <div key={item.title}>
-//               {/* <SidebarMenuButton asChild> */}
-//               <Link
-//                 href={item.url}
-//                 style={isActive(`${item?.url}`) ? activeStyle : {}}
-//                 className="flex items-center gap-2 px-2 py-1 text-stone-400"
-//               >
-//                 <item.icon
-//                   className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
-//                 />
-//                 <span style={isActive(`${item?.url}`) ? {display: "block"} : {display: "none"}}>{item.title}</span>
-//               </Link>
-//             </div>
-//           ))} */}

@@ -11,22 +11,50 @@ import {
   ChevronRight,
   PlayCircle,
 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // import { IProjectProps} from "@/resources/data";
 import { mont } from "@/resources/utils";
-import { projects } from "@/resources/data";
+import { projects as initialProjects } from "@/resources/data";
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
+  const [projectList, setProjectList] = useState(initialProjects);
+  const [popped, setPopped] = useState<typeof initialProjects>([]);
   // const [selected, setSelected] = useState<IProjectProps>(projects[1]);
 
+  useEffect(() => {
+    if (projectList.length > 0) {
+      const newList = [...projectList];
+      const removed = newList.pop();
+      setProjectList(newList);
+      if (removed) setPopped([removed]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden">
-      {/* <SideList selected={selected} setSelected={(v) => setSelected(v)} /> */}
+    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden ">
+      {/* ========= side-list */}
+      <div className="hidden lg:block h-full w-[250px] mt-28">
+        <div className="h-[500px] relative flex pt-4 pl-5">
+          <div className=" absolute top-0 -left-3 bottom-0  w-[50px] border border-stone-800 "></div>
+          <div className=" flex flex-col gap-3 bg-[#242424] p-3 rounded-md h-full w-full overflow-y-auto">
+            {projectList?.map((item, i) => (
+              <div
+                key={i}
+                className=" w-[180px] px-2 py-3 bg-[#997e24] rounded-xs text-[16px]"
+              >
+                {item?.title}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* ============ large screens */}
       <div className="hidden lg:block flex-1 h-full relative mt-28 z-[99999999] ">
         {/* each */}
-        {projects?.map((item, i) => {
+        {popped?.map((item, i) => {
           return (
             <div
               key={i}
@@ -56,7 +84,7 @@ function Projects() {
                           Featured
                         </h6>
                         <h3
-                          className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
+                          className={`  leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
                         >
                           {item?.title}
                         </h3>
@@ -162,38 +190,35 @@ function Projects() {
       </div>
 
       {/* mobile */}
-      <div className="block lg:hidden h-[70%]  p-2 pt-10 z-[99999999999] ">
+      <div className="block lg:hidden h-[70%]  p-2 pt-10 z-[99999] ">
         {/* each */}
-        {projects?.map((item, i) => {
+        {projectList?.map((item, i) => {
           return (
             <div key={i} className={`   w-full   `}>
               {!isOpen && (
                 <div className="w-full h-full shrink-0 relative flex flex-col gap-4 ">
-                 
-
                   {/*img  */}
-                    <div
-                      className=" w-full h-[250px] "
-                      style={{
-                        background: "rgba(9, 15, 21, .3)",
-                        backgroundImage: `url(${item?.img})`,
-                        backgroundRepeat: "no-repeat",
-                        backgroundSize: "cover",
-                        backgroundPosition: "top right",
-                        boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                        border: "1px solid rgba(255, 255, 255, .06)",
-                        padding: "15px",
-                        borderTopRightRadius: "10px",
-                        borderBottomRightRadius: "10px",
-                        fontSize: "11px",
-                        color: "rgba(255,255,255,.8)",
-                        fontWeight: 600,
-                      }}
-                    ></div>
-                 
+                  <div
+                    className=" w-full h-[250px] "
+                    style={{
+                      background: "rgba(9, 15, 21, .3)",
+                      backgroundImage: `url(${item?.img})`,
+                      backgroundRepeat: "no-repeat",
+                      backgroundSize: "cover",
+                      backgroundPosition: "top right",
+                      boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                      border: "1px solid rgba(255, 255, 255, .06)",
+                      padding: "15px",
+                      borderTopRightRadius: "10px",
+                      borderBottomRightRadius: "10px",
+                      fontSize: "11px",
+                      color: "rgba(255,255,255,.8)",
+                      fontWeight: 600,
+                    }}
+                  ></div>
 
                   {/* info */}
-                   <div className=" w-full pt-2 px-5 flex flex-col justify-between">
+                  <div className=" w-full pt-2 px-5 flex flex-col justify-between">
                     <div className=" flex justify-end">
                       <h6 className="text-[30px] opacity-40 font-light">
                         0{item.id}
@@ -280,18 +305,36 @@ function Projects() {
       </div>
 
       {/* nav  */}
-      <div className=" sticky bottom-0 bg-[#131212] h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
+      <div className=" sticky bottom-0 bg-[#131212] z-[9999999999999] h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
         <div className=" flex justify-end lg:flex-col items-center gap-0.5 lg:mt-auto ">
-          <div className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]">
-            <ChevronLeft className=" text-[#997e24]" />
-          </div>
-          <div className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]">
-            <ChevronRight className=" text-[#997e24] " />
-          </div>
+          <button
+            onClick={() => {
+              if (projectList.length > 0) {
+                const newList = [...projectList];
+                const removed = newList.pop();
+                setProjectList(newList);
+                if (removed) setPopped([...popped, removed]);
+              }
+            }}
+            className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+          >
+            <ChevronRight className=" text-[#997e24]" />
+          </button>
+          <button
+            onClick={() => {
+              if (popped.length > 0) {
+                const newPopped = [...popped];
+                const restored = newPopped.pop();
+                setPopped(newPopped);
+                if (restored) setProjectList([...projectList, restored]);
+              }
+            }}
+            className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+          >
+            <ChevronLeft className=" text-[#997e24] " />
+          </button>
         </div>
       </div>
-
-      <div className=" hidden lg:block absolute top-24 -left-3 h-[500px] w-[50px] border border-[#997e2490] "></div>
     </div>
   );
 }
