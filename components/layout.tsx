@@ -19,7 +19,7 @@ function Layout({ children }: LayoutProps) {
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      className="min-w-[375px] max-w-[1440px] mx-auto overflow-y-hidden overflow-x-hidden relative"
+      className="min-w-[375px] max-w-[1440px] mx-auto h-full overflow-x-hidden relative"
     >
       <main
         className={` ${oswald.className} font-[family-name:var(--font-oswald)] bg-[#00000088] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
