@@ -9,19 +9,21 @@ import {
   ChevronDownCircle,
   ChevronLeft,
   ChevronRight,
+  Link,
   PlayCircle,
 } from "lucide-react";
 import React, { useState } from "react";
 // import { IProjectProps} from "@/resources/data";
 import { projects as initialProjects } from "@/resources/data";
 import { AnimatePresence, motion } from "framer-motion";
+import { Separator } from "@/components/ui/separator";
 
 type Project = (typeof initialProjects)[number];
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
   const projectList = initialProjects;
-  const [selected, setSelected] = useState<Project>(projectList[1]);
+  const [selected, setSelected] = useState<Project>(projectList[0]);
 
   return (
     <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden ">
@@ -71,15 +73,25 @@ function Projects() {
                       : selected?.desc}
                   </p>
                   {/* demo btn */}
-                  <div className=" mt-5 flex gap-5 items-center px-2 opacity-80">
+                  <div className=" mt-5 flex gap-4 items-center px-2 opacity-80">
                     {/* more */}
-                    <div
+                    {/* <div
                       onClick={() => setIsOpen(true)}
                       className=" animate-pulse"
                     >
                       {" "}
                       <ChevronDownCircle className="  text-[#997e24]" />
-                    </div>
+                    </div> */}
+                    <a
+                      href={selected?.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className=" flex items-center gap-2"
+                    >
+                      {" "}
+                      <Link className="  text-[#997e24] h-5 w-5" />
+                      <p>Live</p>
+                    </a>
 
                     {/* demo */}
                     <div
@@ -97,6 +109,10 @@ function Projects() {
                     </button> */}
                       <div> Demo</div>
                     </div>
+                  </div>
+                  <Separator/>
+                  <div className="bg-[#242424] w-full h-[50px] p-3 rounded-sm">
+                    {selected?.stack}
                   </div>
                 </div>
               </div>

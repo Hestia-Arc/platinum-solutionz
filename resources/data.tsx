@@ -20,11 +20,11 @@ export const projects: IProjectProps[] = [
   {
     id: 1,
     title: "Reydesk",
-    img: "/Cadence-Store.png",
+    img: "/reydesk-shot.png",
     link: "https://reydesk.com",
-    desc: "An help-desk application. ",
+    desc: "An help-desk management system. ",
     stack: [
-      "Nodejs, Express, PostgreSQL, Reactjs, Typescript, TailwindCSS, ReduxToolkits, Framer-motion, Firebase",
+      "React, Typescript, TailwindCSS,MUI, ReduxToolkits, Framer-motion",
     ],
     src: "",
   },
@@ -33,9 +33,9 @@ export const projects: IProjectProps[] = [
     title: "LeCadence store",
     img: "/Cadence-Store.png",
     link: "https://cadence-store.vercel.app/",
-    desc: "A PERN e-commerce application ...(in development mode). ",
+    desc: "A PERN e-commerce platform ...(in development mode). ",
     stack: [
-      "Nodejs, Express, PostgreSQL, Reactjs, Typescript, TailwindCSS, ReduxToolkits, Framer-motion, Firebase",
+      "Reactjs, Typescript, TailwindCSS, ReduxToolkits, Supabase, Framer-motion,",
     ],
     src: "https://github.com/Hestia-Arc/cadence-store.git",
   },
@@ -56,17 +56,17 @@ export const projects: IProjectProps[] = [
     p1: "This is a group project from Shecode Africa X FedEx academy cohort 1. I was in the backend development track and gained a lot of valuable experience working on a MERN full-stack application for the first time.",
     p2: "While I handled the backend operations, I also worked closely with the frontend developer to manage state and integrate the API, since I have experience in frontend development.  ",
   },
-  {
-    id: 4,
-    title: "  Cy_Cycle Real Estate CRM",
-    img: "/Splitify-dashboard.png",
-    link: "https://cadence-store.vercel.app/",
-    desc: "A PERN e-commerce application ...(in development mode). ",
-    stack: [
-      "Nodejs, Express, PostgreSQL, Reactjs, Typescript, TailwindCSS, ReduxToolkits, Framer-motion, Firebase",
-    ],
-    src: "https://github.com/Hestia-Arc/cadence-store.git",
-  },
+  // {
+  //   id: 4,
+  //   title: "  Cy_Cycle Real Estate CRM",
+  //   img: "/Splitify-dashboard.png",
+  //   link: "https://cadence-store.vercel.app/",
+  //   desc: "A PERN e-commerce application ...(in development mode). ",
+  //   stack: [
+  //     "Nodejs, Express, PostgreSQL, Reactjs, Typescript, TailwindCSS, ReduxToolkits, Framer-motion, Firebase",
+  //   ],
+  //   src: "https://github.com/Hestia-Arc/cadence-store.git",
+  // },
 
 //   {
 //     id: 1,
