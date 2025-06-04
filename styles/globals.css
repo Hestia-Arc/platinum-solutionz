@@ -196,3 +196,12 @@ body {
   background: #f1f1f1 !important; /* Color of the scrollbar track */
   border-radius: 8px !important; /* Rounded corners for the track */
 }
+.fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, white 10%, white 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, white 10%, white 75%, transparent 100%);
+}
+
+/* .fade-mask {
+  mask-image: linear-gradient(to bottom, white 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, white 80%, transparent 100%);
+} */

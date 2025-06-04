@@ -11,38 +11,31 @@ import {
   ChevronRight,
   PlayCircle,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 // import { IProjectProps} from "@/resources/data";
-import { mont } from "@/resources/utils";
 import { projects as initialProjects } from "@/resources/data";
+import { AnimatePresence, motion } from "framer-motion";
+
+type Project = (typeof initialProjects)[number];
 
 function Projects() {
   const [isOpen, setIsOpen] = useState(false);
-  const [projectList, setProjectList] = useState(initialProjects);
-  const [popped, setPopped] = useState<typeof initialProjects>([]);
-  // const [selected, setSelected] = useState<IProjectProps>(projects[1]);
-
-  useEffect(() => {
-    if (projectList.length > 0) {
-      const newList = [...projectList];
-      const removed = newList.pop();
-      setProjectList(newList);
-      if (removed) setPopped([removed]);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const projectList = initialProjects;
+  const [selected, setSelected] = useState<Project>(projectList[1]);
 
   return (
     <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden ">
       {/* ========= side-list */}
-      <div className="hidden lg:block h-full w-[250px] mt-28">
-        <div className="h-[500px] relative flex pt-4 pl-5">
-          <div className=" absolute top-0 -left-3 bottom-0  w-[50px] border border-stone-800 "></div>
+      <div className="hidden lg:block h-full w-[235px] mt-28">
+        <div className="h-[500px] relative flex pl-5">
+          <div className=" absolute top-0 -left-2.5 bottom-0  w-[50px] border border-stone-800 "></div>
           <div className=" flex flex-col gap-3 bg-[#242424] p-3 rounded-md h-full w-full overflow-y-auto">
             {projectList?.map((item, i) => (
               <div
                 key={i}
-                className=" w-[180px] px-2 py-3 bg-[#997e24] rounded-xs text-[16px]"
+                className={` w-[180px] px-2 py-3 ${
+                  selected?.id === item?.id ? "bg-[#997e24]" : ""
+                } rounded-xs text-[16px]`}
               >
                 {item?.title}
               </div>
@@ -52,231 +45,236 @@ function Projects() {
       </div>
 
       {/* ============ large screens */}
-      <div className="hidden lg:block flex-1 h-full relative mt-28 z-[99999999] ">
-        {/* each */}
-        {popped?.map((item, i) => {
-          return (
-            <div
-              key={i}
-              className={` absolute top-0 ${
-                i === 0
-                  ? "right-10"
-                  : i === 1
-                  ? "right-20"
-                  : i === 2
-                  ? "right-30"
-                  : i === 3
-                  ? "right-40"
-                  : ""
-              }  w-[74%] h-[300px] lg:h-[500px] lg:ml-10  `}
-            >
-              {!isOpen && (
-                <div className="w-full h-full shrink-0 relative flex  ">
-                  <div className=" w-[500px] bg-[#181616] pt-2 pb-8 px-6 flex flex-col justify-between">
-                    <div className=" flex justify-end">
-                      <h6 className="text-[40px] opacity-20 font-light">
-                        0{item.id}
-                      </h6>
+      <div className="hidden lg:block pl-14 pr-5 flex-1 h-full mt-28 z-[99999999] ">
+        <div className={` w-full h-[300px] lg:h-[500px]  `}>
+          {!isOpen && (
+            <div className="w-full h-full shrink-0 relative flex  ">
+              <div className=" w-[600px] bg-[#181616] pt-2 pb-8 px-6 flex flex-col justify-between">
+                <div className=" flex justify-end">
+                  <h6 className="text-[40px] opacity-20 font-light">
+                    0{selected.id}
+                  </h6>
+                </div>
+                <div className=" w-full">
+                  <div>
+                    <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                    <h3
+                      className={`  leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
+                    >
+                      {selected?.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-[16px] mt-3 opacity-70">
+                    {selected?.desc?.length > 30
+                      ? selected?.desc?.slice(0, 30) + "..."
+                      : selected?.desc}
+                  </p>
+                  {/* demo btn */}
+                  <div className=" mt-5 flex gap-5 items-center px-2 opacity-80">
+                    {/* more */}
+                    <div
+                      onClick={() => setIsOpen(true)}
+                      className=" animate-pulse"
+                    >
+                      {" "}
+                      <ChevronDownCircle className="  text-[#997e24]" />
                     </div>
-                    <div className=" w-full">
-                      <div>
-                        <h6 className=" text-[14px] text-[#997e24]">
-                          Featured
-                        </h6>
-                        <h3
-                          className={`  leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
-                        >
-                          {item?.title}
-                        </h3>
-                      </div>
 
-                      <p className="text-[16px] mt-3 opacity-70">
-                        {item?.desc?.length > 30
-                          ? item?.desc?.slice(0, 30) + "..."
-                          : item?.desc}
-                      </p>
-                      {/* demo btn */}
-                      <div className=" mt-5 flex gap-5 items-center px-2 opacity-80">
-                        {/* more */}
-                        <div
-                          onClick={() => setIsOpen(true)}
-                          className=" animate-pulse"
-                        >
-                          {" "}
-                          <ChevronDownCircle className="  text-[#997e24]" />
-                        </div>
-
-                        {/* demo */}
-                        <div
-                          // onClick={() => setIsOpen(true)}
-                          // style={{
-                          //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                          //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                          //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                          // }}
-                          className="h-10 flex items-center gap-1 px-2"
-                        >
-                          <PlayCircle className="  text-[#997e24]" />
-                          {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+                    {/* demo */}
+                    <div
+                      // onClick={() => setIsOpen(true)}
+                      // style={{
+                      //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+                      //   borderBottom: "1px solid rgba(255,255,255, .04)",
+                      //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+                      // }}
+                      className="h-10 flex items-center gap-1 px-2"
+                    >
+                      <PlayCircle className="  text-[#997e24]" />
+                      {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
-                          <div> Demo</div>
-                        </div>
-                      </div>
+                      <div> Demo</div>
                     </div>
                   </div>
-
-                  {/*  */}
-                  <div
-                    className=" bg-[#181616] w-full h-full p-2 pl-0"
-                    style={{
-                      background: "rgba(9, 15, 21, .9)",
-                      boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                      border: "1px solid rgba(255, 255, 255, .06)",
-                      borderTopRightRadius: "10px",
-                      borderBottomRightRadius: "10px",
-                    }}
-                  >
-                    <div
-                      className=" w-full h-full "
-                      style={{
-                        background: "rgba(9, 15, 21, .3)",
-                        backgroundImage: `url(${item?.img})`,
-                        backgroundRepeat: "no-repeat",
-                        backgroundSize: "cover",
-                        backgroundPosition: "top right",
-                        boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                        border: "1px solid rgba(255, 255, 255, .06)",
-                        padding: "15px",
-                        borderTopRightRadius: "10px",
-                        borderBottomRightRadius: "10px",
-                        fontSize: "11px",
-                        color: "rgba(255,255,255,.8)",
-                        fontWeight: 600,
-                      }}
-                    ></div>
-                  </div>
                 </div>
-              )}
+              </div>
 
-              {/* item details */}
-              {isOpen && (
-                <div className="w-full h-full ">
-                  <Breadcrumb>
-                    <BreadcrumbList>
-                      <BreadcrumbItem>
-                        <BreadcrumbLink
-                          // href="/"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          Back
-                        </BreadcrumbLink>
-                      </BreadcrumbItem>
-                      {/* <BreadcrumbSeparator />
+              {/*  */}
+              <div
+                className=" bg-[#181616] w-full h-full p-2 pl-0"
+                style={{
+                  background: "rgba(9, 15, 21, .9)",
+                  boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                  border: "1px solid rgba(255, 255, 255, .06)",
+                  borderTopRightRadius: "10px",
+                  borderBottomRightRadius: "10px",
+                }}
+              >
+                <div
+                  className=" w-full h-full "
+                  style={{
+                    background: "rgba(9, 15, 21, .3)",
+                    backgroundImage: `url(${selected?.img})`,
+                    backgroundRepeat: "no-repeat",
+                    backgroundSize: "cover",
+                    backgroundPosition: "top right",
+                    boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                    border: "1px solid rgba(255, 255, 255, .06)",
+                    padding: "15px",
+                    borderTopRightRadius: "10px",
+                    borderBottomRightRadius: "10px",
+                    fontSize: "11px",
+                    color: "rgba(255,255,255,.8)",
+                    fontWeight: 600,
+                  }}
+                ></div>
+              </div>
+            </div>
+          )}
+
+          {/* item details */}
+          {isOpen && (
+            <div className="w-full h-full ">
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink
+                      // href="/"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Back
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  {/* <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink>Enterprise</BreadcrumbLink>
                   </BreadcrumbItem> */}
-                      <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        <BreadcrumbLink>CRM</BreadcrumbLink>
-                      </BreadcrumbItem>
-                    </BreadcrumbList>
-                  </Breadcrumb>
-                </div>
-              )}
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink>CRM</BreadcrumbLink>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
             </div>
-          );
-        })}
+          )}
+        </div>
       </div>
 
       {/* mobile */}
-      <div className="block lg:hidden h-[70%]  p-2 pt-10 z-[99999] ">
-        {/* each */}
-        {projectList?.map((item, i) => {
-          return (
-            <div key={i} className={`   w-full   `}>
-              {!isOpen && (
-                <div className="w-full h-full shrink-0 relative flex flex-col gap-4 ">
-                  {/*img  */}
-                  <div
-                    className=" w-full h-[250px] "
-                    style={{
-                      background: "rgba(9, 15, 21, .3)",
-                      backgroundImage: `url(${item?.img})`,
-                      backgroundRepeat: "no-repeat",
-                      backgroundSize: "cover",
-                      backgroundPosition: "top right",
-                      boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                      border: "1px solid rgba(255, 255, 255, .06)",
-                      padding: "15px",
-                      borderTopRightRadius: "10px",
-                      borderBottomRightRadius: "10px",
-                      fontSize: "11px",
-                      color: "rgba(255,255,255,.8)",
-                      fontWeight: 600,
-                    }}
-                  ></div>
+      <div className="block h-[100%] lg:hidden  p-2 pt-10 z-[99999] ">
+        <div className="w-full h-full relative flex flex-col ">
+          {/*img  */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selected.id}
+              className="w-full h-[250px]"
+              initial={{ opacity: 0.8, scale: 1 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.5, scale: 1 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              style={{
+                background: "rgba(9, 15, 21, .3)",
+                backgroundImage: `url(${selected?.img})`,
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundPosition: "top right",
+                boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+                border: "1px solid rgba(255, 255, 255, .06)",
+                padding: "15px",
+                borderTopRightRadius: "10px",
+                borderBottomRightRadius: "10px",
+                fontSize: "11px",
+                color: "rgba(255,255,255,.8)",
+                fontWeight: 600,
+              }}
+            ></motion.div>
+          </AnimatePresence>
 
-                  {/* info */}
-                  <div className=" w-full pt-2 px-5 flex flex-col justify-between">
-                    <div className=" flex justify-end">
-                      <h6 className="text-[30px] opacity-40 font-light">
-                        0{item.id}
-                      </h6>
+          {/* info */}
+          <div className="h-[48%] pt-3 px-3 flex flex-col ">
+            <AnimatePresence mode="wait">
+              {!isOpen && (
+                <motion.div
+                  key={selected?.id}
+                  className=" w-full flex flex-col justify-between"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -40 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                >
+                  <div className=" flex justify-end relative pr-8">
+                    <h6 className="text-[30px] opacity-40 font-light">
+                      0{selected.id}
+                    </h6>
+                    <div className="absolute right-0 top-0.5 text-[20px] opacity-40 font-light">
+                      | 0{projectList?.length}
                     </div>
-                    <div className=" w-full">
-                      <div>
-                        <h6 className=" text-[14px] text-[#997e24]">
-                          Featured
-                        </h6>
-                        <h3
-                          className={` ${mont.variable} font-[family-name:var(--font-mont)] leading-12 text-[30px] uppercase tracking-wider h-fit  `}
-                        >
-                          {item?.title}
-                        </h3>
+                  </div>
+                  <div className=" w-full">
+                    <div>
+                      <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                      <h3
+                        className={` leading-12 text-[30px] uppercase tracking-wider h-fit  `}
+                      >
+                        {selected?.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-[16px] opacity-70">
+                      {selected?.desc?.length > 30
+                        ? selected?.desc?.slice(0, 30) + "..."
+                        : selected?.desc}
+                    </p>
+                    {/* demo btn */}
+                    <div className=" mt-3 flex gap-3 items-center px-2 opacity-80">
+                      {/* more */}
+                      <div
+                        onClick={() => setIsOpen(true)}
+                        className=" animate-pulse"
+                      >
+                        {" "}
+                        <ChevronDownCircle className="  text-[#997e24] h-8 w-8" />
                       </div>
 
-                      <p className="text-[16px] opacity-70">
-                        {item?.desc?.length > 30
-                          ? item?.desc?.slice(0, 30) + "..."
-                          : item?.desc}
-                      </p>
-                      {/* demo btn */}
-                      <div className=" mt-3 flex gap-5 items-center px-2 opacity-80">
-                        {/* more */}
-                        <div
-                          onClick={() => setIsOpen(true)}
-                          className=" animate-pulse"
-                        >
-                          {" "}
-                          <ChevronDownCircle className="  text-[#997e24]" />
-                        </div>
-
-                        {/* demo */}
-                        <div
-                          // onClick={() => setIsOpen(true)}
-                          // style={{
-                          //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                          //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                          //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                          // }}
-                          className="h-10 flex items-center gap-1 px-2"
-                        >
-                          <PlayCircle className="  text-[#997e24]" />
-                          {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+                      {/* demo */}
+                      <div
+                        // onClick={() => setIsOpen(true)}
+                        // style={{
+                        //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+                        //   borderBottom: "1px solid rgba(255,255,255, .04)",
+                        //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+                        // }}
+                        className="h-10 flex items-center gap-1 px-2"
+                      >
+                        <PlayCircle className="  text-[#997e24] h-8 w-8" />
+                        {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
-                          <div> Demo</div>
-                        </div>
+                        <div> Demo</div>
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               )}
+            </AnimatePresence>
 
-              {/* item details */}
+            {/* item details */}
+            <AnimatePresence>
               {isOpen && (
-                <div className="w-full h-full ">
+                <motion.div
+                  key="details"
+                  className="w-full pb-18 "
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 40 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  onAnimationComplete={(definition) => {
+                    // Only close after exit animation
+                    if (definition === "exit") setIsOpen(false);
+                  }}
+                >
                   <Breadcrumb>
                     <BreadcrumbList>
                       <BreadcrumbItem>
@@ -293,27 +291,39 @@ function Projects() {
                   </BreadcrumbItem> */}
                       <BreadcrumbSeparator />
                       <BreadcrumbItem>
-                        <BreadcrumbLink>CRM</BreadcrumbLink>
+                        <BreadcrumbLink>{selected?.title}</BreadcrumbLink>
                       </BreadcrumbItem>
                     </BreadcrumbList>
                   </Breadcrumb>
-                </div>
+
+                  <div className=" mt-1 pt-3 h-full overflow-y-scroll fade-mask">
+                    <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                    <p className="text-[18px] opacity-80 mt-2">
+                      {selected?.desc}
+                    </p>
+                  </div>
+                </motion.div>
               )}
-            </div>
-          );
-        })}
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
 
       {/* nav  */}
       <div className=" sticky bottom-0 bg-[#131212] z-[9999999999999] h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
-        <div className=" flex justify-end lg:flex-col items-center gap-0.5 lg:mt-auto ">
+        <div className=" flex flex-row-reverse items-end lg:justify-end lg:flex-col gap-0.5 lg:mt-auto ">
           <button
             onClick={() => {
+              const selectedIndex = projectList.findIndex(
+                (item) => item.id === selected?.id
+              );
+              // if (selectedIndex < projectList.length - 1) {
+              //   setSelected(projectList[selectedIndex + 1]);
+              // }
               if (projectList.length > 0) {
-                const newList = [...projectList];
-                const removed = newList.pop();
-                setProjectList(newList);
-                if (removed) setPopped([...popped, removed]);
+                setSelected(
+                  projectList[(selectedIndex + 1) % projectList.length]
+                );
               }
             }}
             className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
@@ -322,11 +332,14 @@ function Projects() {
           </button>
           <button
             onClick={() => {
-              if (popped.length > 0) {
-                const newPopped = [...popped];
-                const restored = newPopped.pop();
-                setPopped(newPopped);
-                if (restored) setProjectList([...projectList, restored]);
+              const selectedIndex = projectList.findIndex(
+                (item) => item.id === selected?.id
+              );
+              if (projectList.length > 0) {
+                // Go to previous, or loop to last if at the start
+                const prevIndex =
+                  (selectedIndex - 1 + projectList.length) % projectList.length;
+                setSelected(projectList[prevIndex]);
               }
             }}
             className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
