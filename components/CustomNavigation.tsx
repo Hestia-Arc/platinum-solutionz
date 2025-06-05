@@ -8,7 +8,6 @@ import {
   Mail,
   // Search,
   SheetIcon,
-  Twitter,
   User,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,7 +24,7 @@ import {
   SheetTrigger,
 } from "./ui/sheet";
 
-import { didact, oswald, primaryColor } from "@/resources/utils";
+import { didact, oswald, primaryColor, Twitter_X } from "@/resources/utils";
 
 function CustomNavigation() {
   const router = useRouter();
@@ -37,18 +36,18 @@ function CustomNavigation() {
     <div
       className={`${didact.className} font-[family-name:var(--font-didact)] absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px]  tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end `}
     >
-      <div className=" absolute top-0 left-0 w-[100px] h-[70px] flex justify-center items-center lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
+      <div className=" absolute top-0 left-0 w-[120px] h-[70px] flex justify-center items-center gap-1 lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
         <Code2 />
         <h3>
           <div
             style={{
               color: primaryColor,
             }}
-            className={` !${didact.className} !font-[family-name:var(--font-didact)] font-semibold text-[18px] tracking-normal `}
+            className={` !${didact.className} !font-[family-name:var(--font-didact)] font-semibold text-[15px] tracking-normal `}
           >
             platinum
           </div>
-          <div className="font-light text-[15px] tracking-widest opacity-85 -mt-2">
+          <div className="font-light text-[12px] tracking-wider opacity-85 -mt-2">
             solutionz
           </div>
         </h3>
@@ -117,12 +116,15 @@ function CustomNavigation() {
               <SheetIcon />{" "}
             </button>
           </SheetTrigger>
-          <SheetContent className={`${didact.className} font-[family-name:var(--font-didact)] pt-16 w-[300px] z-[9999999999] border-stone-800`}>
+          <SheetContent
+            className={`${didact.className} font-[family-name:var(--font-didact)] pt-16 w-[300px] z-[9999999999] border-stone-800`}
+          >
             <SheetHeader className=" flex flex-col ">
               <SheetTitle>Welcome!</SheetTitle>
               <SheetDescription className=" ">
-                Let&apos;s work together. <br /> <br /> I am dedicated to building
-                functional web solutions that deliver on your specific needs.
+                Let&apos;s work together. <br /> <br /> I am dedicated to
+                building functional web solutions that deliver on your specific
+                needs.
               </SheetDescription>
             </SheetHeader>
 
@@ -130,10 +132,20 @@ function CustomNavigation() {
               <div className=" flex flex-col items-end gap-3">
                 {socials?.map((item, i) => {
                   return (
-                    <a href="#" key={i} className="w-[55%] flex items-center gap-3 ">
+                    <a
+                      href={
+                        item
+                          ? item.tag === "Mail"
+                            ? `mailto:${item.link}`
+                            : item.link
+                          : "#"
+                      }
+                      key={i}
+                      className="w-[55%] flex items-center gap-3 "
+                    >
                       {item && <item.icon color="#555" />}
                       <div className="text-[12px]">
-                        Follow on {item && item.tag}
+                       {item ? item.tag === "Mail" ? "Mail me" : `Follow on ${item.tag}` : ""}
                       </div>
                     </a>
                   );
@@ -145,8 +157,14 @@ function CustomNavigation() {
                   className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
                 ></div>
                 <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
-                  <h4 className={`${didact.className} font-[family-name:var(--font-didact)] uppercase text-[14px]`}>Afolabi Esther</h4>
-                  <p className={`${didact.className} font-[family-name:var(--font-didact)] text-[12px] text-right text-stone-500`}>
+                  <h4
+                    className={`${didact.className} font-[family-name:var(--font-didact)] uppercase text-[14px]`}
+                  >
+                    Afolabi Esther
+                  </h4>
+                  <p
+                    className={`${didact.className} font-[family-name:var(--font-didact)] text-[12px] text-right text-stone-500`}
+                  >
                     {" "}
                     Front-end Developer
                   </p>
@@ -175,11 +193,15 @@ function CustomNavigation() {
             </button>
           </SheetTrigger>
           <SheetContent
-            className={`${didact.className} !font-[family-name:var(--font-didact)] pt-10 w-[300px] z-[9999999999] border-stone-800`}
+            className={`${didact.className} font-[family-name:var(--font-didact)] pt-10 w-[300px] z-[9999999999] border-stone-800`}
           >
             <SheetHeader className="">
-              {/* <SheetTitle>Navigation</SheetTitle> */}
-              <SheetDescription>Explore my world!</SheetDescription>
+              {/* <SheetTitle>Welcome!</SheetTitle> */}
+              <SheetDescription className=" ">
+                Let&apos;s work together. <br /> <br /> I am dedicated to
+                building functional web solutions that deliver on your specific
+                needs.
+              </SheetDescription>
             </SheetHeader>
             <div className="flex flex-col px-4">
               {items?.map((link, i) => {
@@ -189,7 +211,7 @@ function CustomNavigation() {
                       href={link.url}
                       className="flex items-center gap-3 py-3 px-1 rounded hover:bg-[#24242490]"
                     >
-                      <link.icon color="#997e24" />
+                      <link.icon color={primaryColor} />
                       <div>{link.title}</div>
                     </Link>
                   </SheetClose>
@@ -197,14 +219,23 @@ function CustomNavigation() {
               })}
             </div>
             <SheetFooter>
-              <div className=" flex items-center justify-end gap-3">
-                 {socials?.map((item, i) => {
+              <div className="-mb-2 pr-0.5 flex items-center justify-end gap-2 ">
+                {socials?.map((item, i) => {
                   return (
-                    <a href="#" key={i} className="w-[55%] flex items-center gap-3 ">
-                      {item && <item.icon color="#555" />}
-                      <div className="text-[12px]">
-                        Follow on {item && item.tag}
-                      </div>
+                    <a
+                      href={
+                        item
+                          ? item.tag === "Mail"
+                            ? `mailto:${item.link}`
+                            : item.link
+                          : "#"
+                      }
+                      key={i}
+                      className=" flex items-center gap-3"
+                    >
+                      {item && (
+                        <item.icon color={primaryColor} className="h-5 w-5" />
+                      )}
                     </a>
                   );
                 })}
@@ -265,10 +296,14 @@ const items = [
 ];
 
 const socials = [
-  { tag: "Github", icon: Github },
-  { tag: "LinkedIn", icon: Linkedin },
-  { tag: "Twitter", icon: Twitter },
-  { tag: "Mail", icon: Mail },
+  { tag: "Github", icon: Github, link: "https://github.com/Hestia-Arc" },
+  {
+    tag: "LinkedIn",
+    icon: Linkedin,
+    link: "https://www.linkedin.com/in/hestiaarc00",
+  },
+  { tag: "Twitter", icon: Twitter_X, link: "https://twitter.com/arc_hestia00" },
+  { tag: "Mail", icon: Mail, link: "starafolab@gmail.com" },
   ,
   ,
   ,

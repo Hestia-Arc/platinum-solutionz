@@ -79,7 +79,7 @@ html {
   scroll-behavior: smooth;
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow-y: hidden;
 }
 body {
   color: var(--foreground);
@@ -87,7 +87,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow-y: hidden;
 }
 
 /*
@@ -96,7 +96,7 @@ body {
 
 .dark {
   --background: hsl(20 14.3% 4.1%);
-  --foreground: hsl(60 9.1% 97.8%);
+  /* --foreground: hsl(60 9.1% 97.8%); */
   --card: hsl(20 14.3% 4.1%);
   --card-foreground: hsl(60 9.1% 97.8%);
   --popover: hsl(20 14.3% 4.1%);

@@ -3,14 +3,13 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuSeparator,
-   DropdownMenuItem ,
+  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { didact, oswald, primaryColor } from "@/resources/utils";
 import { ChevronDown } from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
-
 
 function About() {
   const [card, setCard] = useState(1);
@@ -31,10 +30,9 @@ function About() {
             <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center font-light py-2 lg:py-7">
               {/* card agile left */}
               <div
-              style={
-                {borderColor: primaryColor + 90}
-              }
-              className={`hidden lg:flex flex-col justify-center h-full w-[250px] mr-20 border  rounded-xs relative `}>
+                style={{ borderColor: primaryColor + 90 }}
+                className={`hidden lg:flex flex-col justify-center h-full w-[250px] mr-20 border  rounded-xs relative `}
+              >
                 <div className="flex flex-col gap-3 opacity-95 absolute slide-out-to-top-1/2 -right-8 bg-[#202020] p-3 rounded-md">
                   {[
                     { tag: "plan", color: "#B12930" },
@@ -107,15 +105,13 @@ function About() {
 
           {/* skills */}
           {card === 2 && (
-            <div className=" w-full flex-1 flex items-center gap-5 font-light lg:py-7">
+            <div className=" w-full flex-1 flex flex-col lg:flex-row items-center gap-5 font-light lg:py-7">
               <div
-               style={
-                {backgroundColor: primaryColor + 98}
-              }
-              className="flex-1 rounded-xs h-full w-[150px]"></div>
-                            <div className="flex-1 bg-[#24242495] rounded-xs h-full w-[150px]"></div>
-              <div className="flex-1 bg-[#24242495] rounded-xs h-full w-[150px]"></div>
-
+                style={{ backgroundColor: primaryColor + 98 }}
+                className="flex-1 rounded-xs h-full w-full lg:w-[150px]"
+              ></div>
+              <div className="flex-1 bg-[#24242495] rounded-xs h-full w-full lg:w-[150px]"></div>
+              <div className="flex-1 bg-[#24242495] rounded-xs h-full w-full lg:w-[150px]"></div>
             </div>
           )}
 
@@ -125,11 +121,13 @@ function About() {
               <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
                 {expList?.map((item, i) => {
                   return (
-                    <div key={i}
-                     style={
-                {color: item?.name === xCard?.name ? primaryColor : ""}
-              }
-                    onClick={() => setXCard(item)}>
+                    <div
+                      key={i}
+                      style={{
+                        color: item?.name === xCard?.name ? primaryColor : "",
+                      }}
+                      onClick={() => setXCard(item)}
+                    >
                       {item?.name}
                     </div>
                   );
@@ -139,7 +137,7 @@ function About() {
               {/* mobile list dropdown */}
               <div className="h-fit flex lg:hidden gap-4 mb-4">
                 <div className="h-8 w-8 ">
-                  <DropdownMenu >
+                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="outline"
@@ -159,7 +157,7 @@ function About() {
                             }}
                           >
                             <DropdownMenuItem>{item.name}</DropdownMenuItem>
-                            <DropdownMenuSeparator className="border-[1px] border-stone-900" />
+                            {expList?.length - 1 !== i && ( <DropdownMenuSeparator className="border-[1px] border-stone-900" />)}
                           </div>
                         );
                       })}
@@ -167,7 +165,7 @@ function About() {
                   </DropdownMenu>
                 </div>
                 <div>
-                  <h3 className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">
+                  <h3 style={{ color: primaryColor }} className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">
                     {xCard?.name}
                   </h3>
                   <p className="text-[16px] text-stone-400">{xCard?.date}</p>
@@ -176,12 +174,13 @@ function About() {
 
               {/*  */}
               <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
-                <div className={`${oswald.className} font-[family-name:var(--font-oswald)] hidden lg:block`}>
+                <div
+                  className={`${oswald.className} font-[family-name:var(--font-oswald)] hidden lg:block`}
+                >
                   <h3
-                   style={
-                {color: primaryColor }
-              }
-                  className="text-[18px] lg:text-[40px] font-semibold  ">
+                    style={{ color: primaryColor }}
+                    className="text-[18px] lg:text-[40px] font-semibold  "
+                  >
                     {xCard?.name}
                   </h3>
                   <p className="text-[16px] text-stone-400">{xCard?.date}</p>
@@ -229,10 +228,9 @@ function About() {
 
         {/* card3 */}
         <div
-         style={
-                {borderColor: primaryColor + 99}
-              }
-        className=" h-[23%] border-t-[1px] pt-1 lg:h-full flex flex-col items-end lg:w-[300px] lg:ml-16">
+          style={{ borderColor: primaryColor + 99 }}
+          className=" h-[23%] border-t-[1px] pt-1 lg:h-full flex flex-col items-end lg:w-[300px] lg:ml-16"
+        >
           <div
             style={{
               backgroundColor: "rgba(30, 115, 190, .05)",
@@ -246,7 +244,9 @@ function About() {
               <h6 className=" text-[16px] opacity-65">
                 {card === 1 ? "A little" : "My"}
               </h6>
-              <h4 className={`${oswald.className} font-[family-name:var(--font-oswald)] text-[22px] text-[#997e24]`}>
+              <h4
+                className={`${oswald.className} font-[family-name:var(--font-oswald)] text-[22px] text-[#997e24]`}
+              >
                 {card === 1 && "ABOUT ME"}
                 {card === 2 && "SKILLS"}
                 {card === 3 && "EXPERIENCES"}
@@ -262,8 +262,17 @@ function About() {
               </div>
 
               <div className=" text-center">
-                <h3 className={` ${didact.className} font-[family-name:var(--font-didact)] uppercase text-[26px]`}> Afolabi Esther</h3>
-                <div className={`${didact.className} font-[family-name:var(--font-didact)]`}>Creative Front-end Developer</div>
+                <h3
+                  className={` ${didact.className} font-[family-name:var(--font-didact)] uppercase text-[26px]`}
+                >
+                  {" "}
+                  Afolabi Esther
+                </h3>
+                <div
+                  className={`${didact.className} font-[family-name:var(--font-didact)]`}
+                >
+                  Creative Front-end Developer
+                </div>
               </div>
             </div>
           </div>
