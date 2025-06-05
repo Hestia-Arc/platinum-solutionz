@@ -9,7 +9,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>Esther&apos;s </title>
+        <title>Esther&apos;s Portfolio </title>
         <meta name="description" content="Your description" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

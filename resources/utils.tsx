@@ -40,3 +40,7 @@ export const didact = Didact_Gothic({
   variable: "--font-didact",
   weight: ["400"],
 });
+
+
+// colors
+export const primaryColor = "#6B8748"; //#937e24

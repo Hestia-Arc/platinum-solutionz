@@ -24,7 +24,7 @@ export const projects: IProjectProps[] = [
     link: "https://reydesk.com",
     desc: "An help-desk management system. ",
     stack: [
-      "React, Typescript, TailwindCSS,MUI, ReduxToolkits, Framer-motion",
+      "React, Typescript, MUI, TailwindCSS, ReduxToolkits, Socket.io, Axios, Framer-motion",
     ],
     src: "",
   },

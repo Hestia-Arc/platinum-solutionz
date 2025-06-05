@@ -16,13 +16,13 @@ export default function Home() {
         {/* text */}
         <div className=" min-w-[300px] flex flex-col  ">
           <h2
-            className={` text-[#997e24] text-[38px] lg:text-[56px] uppercase font-normal leading-tight tracking-widest `}
+            className={`${oswald.className} font-[family-name:var(--font-oswald)] text-[#6B8748] text-[38px] lg:text-[56px] uppercase font-normal leading-tight tracking-wider `}
           >
             Hello, I&apos;m Esther
             {/* Simplify complex needs <br /> with high-performance applications */}
           </h2>
           <h2
-            className={` text-[#f2f2f2] text-[22px] lg:text-[36px] uppercase font-normal leading-tight tracking-widest `}
+            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] text-[22px] lg:text-[36px] uppercase font-light leading-tight tracking-wider `}
           >
             Front-end developer
           </h2>

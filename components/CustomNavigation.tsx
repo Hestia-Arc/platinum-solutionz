@@ -1,11 +1,12 @@
 "use client";
 import {
+  Code2,
   GalleryVerticalEnd,
   Github,
   Home,
   Linkedin,
   Mail,
-  Search,
+  // Search,
   SheetIcon,
   Twitter,
   User,
@@ -23,10 +24,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "./ui/sheet";
-import { Button } from "./ui/button";
-import { Label } from "./ui/label";
-import { Input } from "./ui/input";
-import { oswald } from "@/resources/utils";
+
+import { didact, oswald, primaryColor } from "@/resources/utils";
 
 function CustomNavigation() {
   const router = useRouter();
@@ -35,14 +34,44 @@ function CustomNavigation() {
   // const date = new Date().getFullYear();
 
   return (
-    <div className={` absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px]  tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end `}>
+    <div
+      className={`${didact.className} font-[family-name:var(--font-didact)] absolute top-0 left-0 right-0 w-full bg-[#131212] z-[9999] h-[60px]  tracking-wide pr-[52px] lg:pr-24 flex items-center justify-end `}
+    >
       <div className=" absolute top-0 left-0 w-[100px] h-[70px] flex justify-center items-center lg:hidden rounded-bl-xs bg-cyan-950 uppercase antialiased">
-        pcodecore
+        <Code2 />
+        <h3>
+          <div
+            style={{
+              color: primaryColor,
+            }}
+            className={` !${didact.className} !font-[family-name:var(--font-didact)] font-semibold text-[18px] tracking-normal `}
+          >
+            platinum
+          </div>
+          <div className="font-light text-[15px] tracking-widest opacity-85 -mt-2">
+            solutionz
+          </div>
+        </h3>
       </div>
 
       {/* l-screen logo */}
-      <div className=" absolute top-0 left-0 w-[170px] h-[90px] hidden lg:flex justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
-        platinum <br /> codecore
+      <div className=" absolute top-0 left-0 w-[170px] h-[90px] hidden lg:flex gap-2 justify-center items-center rounded-bl-xs bg-cyan-950 uppercase antialiased">
+        <Code2 />
+        <h3>
+          <div
+            style={{
+              color: primaryColor,
+            }}
+            className={` ${didact.className} font-[family-name:var(--font-didact)] font-extrabold text-[18px] tracking-normal `}
+          >
+            platinum
+          </div>
+          <div
+            className={`${oswald.className} font-[family-name:var(--font-oswald)] font-light text-[15px] tracking-widest opacity-85 -mt-2`}
+          >
+            solutionz
+          </div>
+        </h3>
       </div>
 
       {/* l-screen nav */}
@@ -88,31 +117,50 @@ function CustomNavigation() {
               <SheetIcon />{" "}
             </button>
           </SheetTrigger>
-          <SheetContent className="pt-16 w-[300px] z-[9999999999] ">
-            <SheetHeader className="">
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>
-                Make changes to your profile here. Click save when you are done.
+          <SheetContent className={`${didact.className} font-[family-name:var(--font-didact)] pt-16 w-[300px] z-[9999999999] border-stone-800`}>
+            <SheetHeader className=" flex flex-col ">
+              <SheetTitle>Welcome!</SheetTitle>
+              <SheetDescription className=" ">
+                Let&apos;s work together. <br /> <br /> I am dedicated to building
+                functional web solutions that deliver on your specific needs.
               </SheetDescription>
             </SheetHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right">
-                  Name
-                </Label>
-                <Input id="name" value="Pedro Duarte" className="col-span-3" />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="username" className="text-right">
-                  Username
-                </Label>
-                <Input id="username" value="@peduarte" className="col-span-3" />
-              </div>
-            </div>
+
             <SheetFooter>
-              <SheetClose asChild>
+              <div className=" flex flex-col items-end gap-3">
+                {socials?.map((item, i) => {
+                  return (
+                    <a href="#" key={i} className="w-[55%] flex items-center gap-3 ">
+                      {item && <item.icon color="#555" />}
+                      <div className="text-[12px]">
+                        Follow on {item && item.tag}
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+              <div className="relative mt-5 h-[100px] flex justify-end items-center">
+                <div
+                  style={{ backgroundColor: primaryColor }}
+                  className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
+                ></div>
+                <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
+                  <h4 className={`${didact.className} font-[family-name:var(--font-didact)] uppercase text-[14px]`}>Afolabi Esther</h4>
+                  <p className={`${didact.className} font-[family-name:var(--font-didact)] text-[12px] text-right text-stone-500`}>
+                    {" "}
+                    Front-end Developer
+                  </p>
+                </div>
+              </div>
+
+              <SheetDescription>
+                <div className="text-[10px] ">
+                  @{new Date().getFullYear()}. Platinum_Hestia
+                </div>
+              </SheetDescription>
+              {/* <SheetClose asChild>
                 <Button type="submit">Save changes</Button>
-              </SheetClose>
+              </SheetClose> */}
             </SheetFooter>
           </SheetContent>
         </Sheet>
@@ -123,10 +171,12 @@ function CustomNavigation() {
         <Sheet>
           <SheetTrigger asChild>
             <button>
-              <SheetIcon color="#997e24" />{" "}
+              <SheetIcon color={primaryColor} />{" "}
             </button>
           </SheetTrigger>
-          <SheetContent className={`${oswald.className} !font-[family-name:var(--font-oswald)] pt-10 w-[300px] z-[9999999999] border-stone-800`}>
+          <SheetContent
+            className={`${didact.className} !font-[family-name:var(--font-didact)] pt-10 w-[300px] z-[9999999999] border-stone-800`}
+          >
             <SheetHeader className="">
               {/* <SheetTitle>Navigation</SheetTitle> */}
               <SheetDescription>Explore my world!</SheetDescription>
@@ -148,14 +198,22 @@ function CustomNavigation() {
             </div>
             <SheetFooter>
               <div className=" flex items-center justify-end gap-3">
-                <Github color="#555"/>
-                <Linkedin color="#555"/>
-                {/* <MessageCircleMore/> */}
-                <Twitter color="#555"/>
-                <Mail color="#555"/>
+                 {socials?.map((item, i) => {
+                  return (
+                    <a href="#" key={i} className="w-[55%] flex items-center gap-3 ">
+                      {item && <item.icon color="#555" />}
+                      <div className="text-[12px]">
+                        Follow on {item && item.tag}
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
               <div className="relative h-[100px] flex justify-end items-center">
-                <div className="absolute top-0 left-0 z-[999] bg-[#997e24] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"></div>
+                <div
+                  style={{ backgroundColor: primaryColor }}
+                  className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
+                ></div>
                 <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
                   <h4 className={` uppercase text-[14px]`}>Afolabi Esther</h4>
                   <p className="text-[12px] text-right text-stone-500">
@@ -199,12 +257,19 @@ const items = [
     url: "/projects",
     icon: GalleryVerticalEnd,
   },
-  {
-    title: "Resources",
-    url: "/resources",
-    icon: Search,
-  },
+  // {
+  //   title: "Resources",
+  //   url: "/resources",
+  //   icon: Search,
+  // },
 ];
 
-
-
+const socials = [
+  { tag: "Github", icon: Github },
+  { tag: "LinkedIn", icon: Linkedin },
+  { tag: "Twitter", icon: Twitter },
+  { tag: "Mail", icon: Mail },
+  ,
+  ,
+  ,
+];

@@ -6,7 +6,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import {
-  ChevronDownCircle,
   ChevronLeft,
   ChevronRight,
   Link,
@@ -17,6 +16,7 @@ import React, { useState } from "react";
 import { projects as initialProjects } from "@/resources/data";
 import { AnimatePresence, motion } from "framer-motion";
 import { Separator } from "@/components/ui/separator";
+import { primaryColor } from "@/resources/utils";
 
 type Project = (typeof initialProjects)[number];
 
@@ -35,9 +35,10 @@ function Projects() {
             {projectList?.map((item, i) => (
               <div
                 key={i}
-                className={` w-[180px] px-2 py-3 ${
-                  selected?.id === item?.id ? "bg-[#997e24]" : ""
-                } rounded-xs text-[16px]`}
+              style={{
+                backgroundColor: selected?.id === item?.id ? primaryColor : ""
+              }}
+                className={` w-[180px] px-2 py-3 rounded-xs text-[16px]`}
               >
                 {item?.title}
               </div>
@@ -51,7 +52,7 @@ function Projects() {
         <div className={` w-full h-[300px] lg:h-[500px]  `}>
           {!isOpen && (
             <div className="w-full h-full shrink-0 relative flex  ">
-              <div className=" w-[600px] bg-[#181616] pt-2 pb-8 px-6 flex flex-col justify-between">
+              <div className=" w-[600px] bg-[#181616] py-5 px-6 flex flex-col justify-between">
                 <div className=" flex justify-end">
                   <h6 className="text-[40px] opacity-20 font-light">
                     0{selected.id}
@@ -61,13 +62,13 @@ function Projects() {
                   <div>
                     <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
                     <h3
-                      className={`  leading-16 text-[20px] uppercase lg:text-[48px] tracking-wider h-fit  `}
+                      className={`  leading-16 text-[20px] uppercase lg:text-[48px] tracking-wide h-fit  `}
                     >
                       {selected?.title}
                     </h3>
                   </div>
 
-                  <p className="text-[16px] mt-3 opacity-70">
+                  <p className="text-[16px] mt-3 opacity-90">
                     {selected?.desc?.length > 30
                       ? selected?.desc?.slice(0, 30) + "..."
                       : selected?.desc}
@@ -86,10 +87,10 @@ function Projects() {
                       href={selected?.link}
                       target="_blank"
                       rel="noreferrer"
-                      className=" flex items-center gap-2"
+                      className=" flex items-center gap-1 "
                     >
                       {" "}
-                      <Link className="  text-[#997e24] h-5 w-5" />
+                      <Link color={primaryColor} className="  h-4 w-4" />
                       <p>Live</p>
                     </a>
 
@@ -103,15 +104,15 @@ function Projects() {
                       // }}
                       className="h-10 flex items-center gap-1 px-2"
                     >
-                      <PlayCircle className="  text-[#997e24]" />
+                      <PlayCircle color={primaryColor} className=" h-4 w-4" />
                       {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
                       <div> Demo</div>
                     </div>
                   </div>
-                  <Separator/>
-                  <div className="bg-[#242424] w-full h-[50px] p-3 rounded-sm">
+                  <Separator className=" bg-stone-600"/>
+                  <div className="bg-[#242424] w-full min-h-[50px] opacity-90 mt-2 p-3 rounded-sm">
                     {selected?.stack}
                   </div>
                 </div>
@@ -185,7 +186,7 @@ function Projects() {
           <AnimatePresence mode="wait">
             <motion.div
               key={selected.id}
-              className="w-full h-[250px]"
+              className="w-full h-[220px]"
               initial={{ opacity: 0.8, scale: 1 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0.5, scale: 1 }}
@@ -238,7 +239,7 @@ function Projects() {
                       </h3>
                     </div>
 
-                    <p className="text-[16px] opacity-70">
+                    <p className="text-[16px] opacity-90">
                       {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
                         : selected?.desc}
@@ -246,13 +247,23 @@ function Projects() {
                     {/* demo btn */}
                     <div className=" mt-3 flex gap-3 items-center px-2 opacity-80">
                       {/* more */}
-                      <div
+                      {/* <div
                         onClick={() => setIsOpen(true)}
                         className=" animate-pulse"
                       >
                         {" "}
-                        <ChevronDownCircle className="  text-[#997e24] h-8 w-8" />
-                      </div>
+                        <ChevronDownCircle className="  text-[#997e24] h-6 w-6" />
+                      </div> */}
+                       <a
+                      href={selected?.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className=" flex items-center gap-1 "
+                    >
+                      {" "}
+                      <Link className="  text-[#997e24] h-5 w-5" />
+                      <p>Live</p>
+                    </a>
 
                       {/* demo */}
                       <div
@@ -264,13 +275,17 @@ function Projects() {
                         // }}
                         className="h-10 flex items-center gap-1 px-2"
                       >
-                        <PlayCircle className="  text-[#997e24] h-8 w-8" />
+                        <PlayCircle className="  text-[#997e24] h-6 w-6" />
                         {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
                         <div> Demo</div>
                       </div>
                     </div>
+                     <Separator className=" bg-stone-600"/>
+                  <div className="bg-[#24242490] w-full min-h-[50px] opacity-90 mt-2 p-3 rounded-sm">
+                    {selected?.stack}
+                  </div>
                   </div>
                 </motion.div>
               )}
@@ -326,7 +341,7 @@ function Projects() {
       </div>
 
       {/* nav  */}
-      <div className=" sticky bottom-0 bg-[#131212] z-[9999999999999] h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
+      <div className=" sticky bottom-0 bg-[#131212] z-[9999999999999] lg:z-0 h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
         <div className=" flex flex-row-reverse items-end lg:justify-end lg:flex-col gap-0.5 lg:mt-auto ">
           <button
             onClick={() => {
@@ -344,7 +359,9 @@ function Projects() {
             }}
             className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
-            <ChevronRight className=" text-[#997e24]" />
+            <ChevronRight style={{
+              color: primaryColor
+            }} />
           </button>
           <button
             onClick={() => {
@@ -360,7 +377,11 @@ function Projects() {
             }}
             className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
-            <ChevronLeft className=" text-[#997e24] " />
+            <ChevronLeft
+            style={{
+              color: primaryColor
+            }}
+             />
           </button>
         </div>
       </div>
