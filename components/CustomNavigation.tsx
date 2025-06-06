@@ -245,7 +245,7 @@ function CustomNavigation() {
                   className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
                 ></div>
                 <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
-                  <h4 className={` uppercase text-[14px]`}>Afolabi Esther</h4>
+                  <h4 className={` uppercase text-[14px] text-[#f5f5f5]`}>Afolabi Esther</h4>
                   <p className="text-[12px] text-right text-stone-500">
                     {" "}
                     Front-end Developer
