@@ -211,7 +211,7 @@ function CustomNavigation() {
                       className="flex items-center gap-3 py-3 px-1 rounded hover:bg-[#24242490]"
                     >
                       <link.icon color={primaryColor} />
-                      <div>{link.title}</div>
+                      <div className="text-[#f5f5f5]">{link.title}</div>
                     </Link>
                   </SheetClose>
                 );

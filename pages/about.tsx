@@ -19,7 +19,7 @@ function About() {
 
   return (
     <div
-      className={` ${didact.className} font-[family-name:var(--font-didact)] flex-1 relative z-[999] flex justify-center p-3 lg:p-0 lg:pt-14 lg:pb-2 lg:pr-5 overflow-y-scroll `}
+      className={` ${didact.className} font-[family-name:var(--font-didact)] flex-1 relative z-[999] flex justify-center p-3 lg:p-0 lg:pt-14 lg:pb-2 lg:pr-5 overflow-y-hidden `}
     >
       {/* inner */}
       <div className="w-full h-full relative flex flex-col lg:flex-row lg:justify-end lg:gap-28 ">
@@ -88,15 +88,15 @@ function About() {
               </div>
 
               {/*  */}
-              <div className=" flex-1 lg:h-fit flex flex-col items-center  gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
-                <p className="text-[16px]">
+              <div className=" flex-1 lg:h-fit flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
+                <p className="text-[16px] lg:text-[18px]">
                   As a driven and detail-oriented Frontend Developer, I am
                   dedicated to building functional web solutions that deliver on
                   your specific needs. I leverage my experience in building
                   intuitive web interfaces that drive results.
                 </p>
 
-                <p>
+                <p className="text-[16px] lg:text-[18px]">
                   Adept in building modern, responsive and functional UIs using
                   React, MUI, tailored to specific user needs, ensuring an
                   accessible and seamless experience across all devices.

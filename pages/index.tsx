@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export default function Home() {
   return (
     <div
-      className={` ${oswald.className} font-[family-name:var(--font-oswald)] flex-1 relative p-4 lg:py-10 lg:px-40 flex `}
+      className={` ${oswald.className} font-[family-name:var(--font-oswald)] flex-1 relative p-4 lg:py-10 lg:px-40 flex overflow-y-hidden `}
     >
       <div className="relative h-full w-full flex items-center ">
         {/* text */}
@@ -27,13 +27,11 @@ export default function Home() {
             Front-end developer
           </h2>
           <p
-            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[56%] mt-5 text-[14px] lg:text-[16px] tracking-wide leading-5`}
+            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[56%] mt-5 text-[15px] lg:text-[16px] tracking-wide leading-5`}
           >
             I specialize in developing applications that bridge the gap between
             complex human needs and technological solutions. By focusing on
-            performance and user experience, I create tools that are both
-            powerful and intuitive, making complex tasks simpler and more
-            efficient.
+            performance and user experience.
           </p>
           <Button variant="outline" className="w-fit px-6 uppercase border-cyan-800 bg-transparent text-[12px] font-light rounded-xs mt-10">
             get in touch

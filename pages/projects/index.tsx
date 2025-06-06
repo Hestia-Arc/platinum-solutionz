@@ -26,7 +26,7 @@ function Projects() {
   const [selected, setSelected] = useState<Project>(projectList[0]);
 
   return (
-    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-scroll ">
+    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden ">
       {/* ========= side-list */}
       <div className="hidden lg:block h-full w-[235px] mt-28">
         <div className="h-[500px] relative flex pl-5">
