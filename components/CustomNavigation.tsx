@@ -96,7 +96,7 @@ function CustomNavigation() {
                     {/* <item.icon
     className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
   /> */}
-                    <span>{item.title}</span>
+                    <span >{item.title}</span>
                   </Link>
                 </div>
               )}

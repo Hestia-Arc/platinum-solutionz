@@ -46,7 +46,7 @@ export const projects: IProjectProps[] = [
     title: "Splitify",
     img: "/Splitify-dashboard.png",
     link: "https://splitify-frontend.onrender.com",
-    desc: "A MERN stack expense splitting application. It has a landing page and a dashboard. ",
+    desc: "A MERN stack expense splitting application with a landing page and a dashboard. ",
     stack: [
       "React.js, TailwindCSS, ReduxToolkits, Node.js, Express, MongoDB, Axios",
     ],

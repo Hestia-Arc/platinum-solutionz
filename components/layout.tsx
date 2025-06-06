@@ -20,7 +20,7 @@ function Layout({ children }: LayoutProps) {
       className="min-w-[320px] max-w-[1440px] mx-auto h-screen overflow-hidden relative"
     >
       <div
-        className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000088] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
+        className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000070] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         // className={` ${oswald.className} font-[family-name:var(--font-oswald)] bg-[#00000088] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         style={{
           backgroundImage: `url(/pixel-lines.png)`,

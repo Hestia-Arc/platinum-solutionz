@@ -69,9 +69,10 @@ function Projects() {
                   </div>
 
                   <p className="text-[16px] mt-3 opacity-90">
-                    {selected?.desc?.length > 30
-                      ? selected?.desc?.slice(0, 30) + "..."
-                      : selected?.desc}
+                     {selected?.desc}
+                      {/* {selected?.desc?.length > 30
+                        ? selected?.desc?.slice(0, 30) + "..."
+                        : selected?.desc} */}
                   </p>
                   {/* demo btn */}
                   <div className=" mt-5 flex gap-4 items-center px-2 opacity-80">
@@ -240,9 +241,10 @@ function Projects() {
                     </div>
 
                     <p className="text-[16px] opacity-90">
-                      {selected?.desc?.length > 30
+                      {selected?.desc}
+                      {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
-                        : selected?.desc}
+                        : selected?.desc} */}
                     </p>
                     {/* demo btn */}
                     <div className=" mt-3 flex gap-3 items-center px-2 opacity-80">
@@ -342,7 +344,53 @@ function Projects() {
       </div>
 
       {/* nav  */}
-      <div className=" fixed bottom-0 right-0 left-0 bg-[#131212] z-[9999999999999] lg:z-0 h-[50px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
+      <div className="  bg-[#131212] h-full w-[50px] hidden lg:flex flex-col justify-end pb-10">
+        <div className=" flex justify-end flex-col gap-0.5 mt-auto ">
+          <button
+            onClick={() => {
+              const selectedIndex = projectList.findIndex(
+                (item) => item.id === selected?.id
+              );
+              // if (selectedIndex < projectList.length - 1) {
+              //   setSelected(projectList[selectedIndex + 1]);
+              // }
+              if (projectList.length > 0) {
+                setSelected(
+                  projectList[(selectedIndex + 1) % projectList.length]
+                );
+              }
+            }}
+            className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+          >
+            <ChevronRight style={{
+              color: primaryColor
+            }} />
+          </button>
+          <button
+            onClick={() => {
+              const selectedIndex = projectList.findIndex(
+                (item) => item.id === selected?.id
+              );
+              if (projectList.length > 0) {
+                // Go to previous, or loop to last if at the start
+                const prevIndex =
+                  (selectedIndex - 1 + projectList.length) % projectList.length;
+                setSelected(projectList[prevIndex]);
+              }
+            }}
+            className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+          >
+            <ChevronLeft
+            style={{
+              color: primaryColor
+            }}
+             />
+          </button>
+        </div>
+      </div>
+
+      {/* mobile nav */}
+      <div className=" fixed bottom-0 right-0 left-0 lg:hidden bg-[#131212] z-[9999999999999] lg:z-0 h-[50px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
         <div className=" flex flex-row-reverse items-end lg:justify-end lg:flex-col gap-0.5 lg:mt-auto ">
           <button
             onClick={() => {

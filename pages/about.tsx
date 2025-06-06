@@ -59,9 +59,10 @@ function About() {
               </div>
 
               {/* mobile agile */}
-              <div 
-              style={{borderColor: primaryColor}}
-              className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border rounded-xs relative ">
+              <div
+                style={{ borderColor: primaryColor }}
+                className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border rounded-xs relative "
+              >
                 <div className="flex justify-center flex-wrap gap-3 opacity-95 absolute top-1/3 right-0 mx-3 bg-[#202020] p-3 rounded-md">
                   {[
                     { tag: "plan", color: "#B12930" },
@@ -88,7 +89,7 @@ function About() {
               </div>
 
               {/*  */}
-              <div className=" flex-1 lg:h-fit flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
+              <div className=" flex-1 lg:h-full flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
                 <p className="text-[16px] lg:text-[18px]">
                   As a driven and detail-oriented Frontend Developer, I am
                   dedicated to building functional web solutions that deliver on
@@ -204,33 +205,6 @@ function About() {
 
           {/* services */}
           {/* {card === 1 && ( )} */}
-
-          {/* ---------- card agile bottom */}
-          {/* <div className="flex -gap-1 py-3 opacity-35">
-            {[
-              { tag: "plan", color: "#B12930" },
-              { tag: "Analysis", color: "#283E6B" },
-              { tag: "design", color: "#0094DB" },
-              { tag: "implement", color: "#0B9E8A" },
-              { tag: "testing", color: "#EBB717" },
-              { tag: "maintenance", color: "#EF8201" },
-            ].map((item, i) => {
-              return (
-                <div
-                  key={i}
-                  style={{
-                    // border: `2px solid ${item?.color}`,
-                    backgroundColor: item?.color,
-                    clipPath:
-                      "polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%)",
-                  }}
-                  className={`h-[40px] w-[130px] rounded-md flex items-center justify-center p-1 px-2 uppercase text-[11px] `}
-                >
-                  {item.tag}
-                </div>
-              );
-            })}
-          </div> */}
         </div>
 
         {/* card3 */}
@@ -288,21 +262,33 @@ function About() {
             <Button
               variant="ghost"
               onClick={() => setCard(1)}
-              style={{ color: card === 1 ? primaryColor : "" }}
+              className={`${
+                card === 1
+                  ? `text-[${primaryColor}] hover:text-[#f5f5f5]`
+                  : "text-[#f5f5f5] hover:text-[#f5f5f5]"
+              } `}
             >
               Intro
             </Button>
             <Button
               variant="ghost"
               onClick={() => setCard(2)}
-              style={{ color: card === 2 ? primaryColor : "" }}
+              className={`${
+                card === 2
+                  ? `text-[${primaryColor}] hover:text-[#f5f5f5]`
+                  : "text-[#f5f5f5] hover:text-[#f5f5f5]"
+              } `}
             >
               Skills
             </Button>
             <Button
               variant="ghost"
               onClick={() => setCard(3)}
-              style={{ color: card === 3 ? primaryColor : "" }}
+             className={`${
+                card === 3
+                  ? `text-[${primaryColor}] hover:text-[#f5f5f5]`
+                  : "text-[#f5f5f5] hover:text-[#f5f5f5]"
+              } `}
             >
               Experiences
             </Button>
@@ -312,29 +298,29 @@ function About() {
         {/* mobile card3 */}
         <div
           style={{ borderColor: primaryColor + 99 }}
-          className=" fixed bottom-0 right-0 left-0 border-t-[1px] pt-1 h-[55px] mx-3 flex justify-end"
+          className=" fixed bottom-0 right-0 left-0 border-t-[1px] pt-1 h-[55px] mx-3 lg:hidden flex justify-end"
         >
-            <Button
-              variant="ghost"
-              onClick={() => setCard(1)}
-              style={{ color: card === 1 ? primaryColor : "" }}
-            >
-              Intro
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setCard(2)}
-              style={{ color: card === 2 ? primaryColor : "" }}
-            >
-              Skills
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setCard(3)}
-              style={{ color: card === 3 ? primaryColor : "" }}
-            >
-              Experiences
-            </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setCard(1)}
+            style={{ color: card === 1 ? primaryColor : "" }}
+          >
+            Intro
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setCard(2)}
+            style={{ color: card === 2 ? primaryColor : "" }}
+          >
+            Skills
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setCard(3)}
+            style={{ color: card === 3 ? primaryColor : "" }}
+          >
+            Experiences
+          </Button>
         </div>
       </div>
     </div>
