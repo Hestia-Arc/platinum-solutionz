@@ -30,7 +30,6 @@ function CustomNavigation() {
   const router = useRouter();
   // const isActive = (href: string) => router.pathname === href;
   const isActive = (href: string) => router.asPath === href;
-  // const date = new Date().getFullYear();
 
   return (
     <div

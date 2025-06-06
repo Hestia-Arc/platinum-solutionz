@@ -17,10 +17,10 @@ function Layout({ children }: LayoutProps) {
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      className="min-w-[375px] max-w-[1440px] mx-auto h-full overflow-hidden relative"
+      className="min-w-[320px] max-w-[1440px] mx-auto h-screen overflow-hidden relative"
     >
-      <main
-        className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000088] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
+      <div
+        className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000088] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         // className={` ${oswald.className} font-[family-name:var(--font-oswald)] bg-[#00000088] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         style={{
           backgroundImage: `url(/pixel-lines.png)`,
@@ -31,7 +31,7 @@ function Layout({ children }: LayoutProps) {
       >
         <CustomNavigation />
         {children}
-      </main>
+      </div>
       {/* floats */}
       <div className="shape-square">
         <svg

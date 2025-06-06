@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export default function Home() {
   return (
     <div
-      className={` ${oswald.className} font-[family-name:var(--font-oswald)] h-screen relative p-4 lg:py-10 lg:px-40 flex `}
+      className={` ${oswald.className} font-[family-name:var(--font-oswald)] flex-1 relative p-4 lg:py-10 lg:px-40 flex `}
     >
       <div className="relative h-full w-full flex items-center ">
         {/* text */}

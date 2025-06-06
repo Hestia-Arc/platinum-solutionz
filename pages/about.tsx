@@ -19,15 +19,15 @@ function About() {
 
   return (
     <div
-      className={` ${didact.className} font-[family-name:var(--font-didact)] h-screen relative z-[999] flex justify-center p-3 lg:p-0 lg:pt-14 lg:pb-2 lg:pr-5 overflow-y-hidden `}
+      className={` ${didact.className} font-[family-name:var(--font-didact)] flex-1 relative z-[999] flex justify-center p-3 lg:p-0 lg:pt-14 lg:pb-2 lg:pr-5 overflow-y-scroll `}
     >
       {/* inner */}
-      <div className="w-full h-full flex flex-col lg:flex-row lg:justify-end lg:gap-28 overflow-y-hidden">
+      <div className="w-full h-full relative flex flex-col lg:flex-row lg:justify-end lg:gap-28 ">
         {/* content */}
-        <div className=" h-[77%] lg:h-full lg:flex-1 flex flex-col lg:ml-10 pt-3 ">
+        <div className="h-[88%]  lg:h-full lg:flex-1 flex flex-col lg:ml-10 pt-3  ">
           {/* cards top */}
           {card === 1 && (
-            <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center font-light py-2 lg:py-7">
+            <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center font-light pt-2 lg:py-7">
               {/* card agile left */}
               <div
                 style={{ borderColor: primaryColor + 90 }}
@@ -59,7 +59,9 @@ function About() {
               </div>
 
               {/* mobile agile */}
-              <div className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border border-[#997e2490] rounded-xs relative ">
+              <div 
+              style={{borderColor: primaryColor}}
+              className="flex lg:hidden  justify-center h-[70px] w-full mb-20 border rounded-xs relative ">
                 <div className="flex justify-center flex-wrap gap-3 opacity-95 absolute top-1/3 right-0 mx-3 bg-[#202020] p-3 rounded-md">
                   {[
                     { tag: "plan", color: "#B12930" },
@@ -87,7 +89,7 @@ function About() {
 
               {/*  */}
               <div className=" flex-1 lg:h-fit flex flex-col items-center  gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
-                <p>
+                <p className="text-[16px]">
                   As a driven and detail-oriented Frontend Developer, I am
                   dedicated to building functional web solutions that deliver on
                   your specific needs. I leverage my experience in building
@@ -105,7 +107,7 @@ function About() {
 
           {/* skills */}
           {card === 2 && (
-            <div className=" w-full flex-1 flex flex-col lg:flex-row items-center gap-5 font-light lg:py-7">
+            <div className=" w-full flex-1 flex flex-col lg:flex-row items-center gap-2 lg:gap-5 font-light pt-2 lg:py-7">
               <div
                 style={{ backgroundColor: primaryColor + 98 }}
                 className="flex-1 rounded-xs h-full w-full lg:w-[150px]"
@@ -117,7 +119,7 @@ function About() {
 
           {/* experiences */}
           {card === 3 && (
-            <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-5 py-5 lg:py-7 font-light ">
+            <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-1 lg:gap-5 pt-5 lg:py-7 font-light ">
               <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
                 {expList?.map((item, i) => {
                   return (
@@ -157,7 +159,9 @@ function About() {
                             }}
                           >
                             <DropdownMenuItem>{item.name}</DropdownMenuItem>
-                            {expList?.length - 1 !== i && ( <DropdownMenuSeparator className="border-[1px] border-stone-900" />)}
+                            {expList?.length - 1 !== i && (
+                              <DropdownMenuSeparator className="border-[1px] border-stone-900" />
+                            )}
                           </div>
                         );
                       })}
@@ -165,7 +169,10 @@ function About() {
                   </DropdownMenu>
                 </div>
                 <div>
-                  <h3 style={{ color: primaryColor }} className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  ">
+                  <h3
+                    style={{ color: primaryColor }}
+                    className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  "
+                  >
                     {xCard?.name}
                   </h3>
                   <p className="text-[16px] text-stone-400">{xCard?.date}</p>
@@ -179,13 +186,13 @@ function About() {
                 >
                   <h3
                     style={{ color: primaryColor }}
-                    className="text-[18px] lg:text-[40px] font-semibold  "
+                    className="text-[20px] lg:text-[40px] font-semibold  "
                   >
                     {xCard?.name}
                   </h3>
                   <p className="text-[16px] text-stone-400">{xCard?.date}</p>
                 </div>
-                <p>
+                <p className="text-[16px]">
                   As a driven and detail-oriented Frontend Developer, I am
                   dedicated to building functional web solutions that deliver on
                   your specific needs. I leverage my experience in building
@@ -229,7 +236,7 @@ function About() {
         {/* card3 */}
         <div
           style={{ borderColor: primaryColor + 99 }}
-          className=" h-[23%] border-t-[1px] pt-1 lg:h-full flex flex-col items-end lg:w-[300px] lg:ml-16"
+          className=" border-t-[1px] pt-1 h-full hidden lg:flex flex-col items-end w-[300px] ml-16"
         >
           <div
             style={{
@@ -277,7 +284,7 @@ function About() {
             </div>
           </div>
           {/*  */}
-          <div className=" w-[300px] flex flex-row justify-end lg:flex-col lg:items-end gap-1 lg:pr-2 text-[18px] lg:mt-10">
+          <div className=" hidden w-[300px] lg:flex flex-col items-end gap-1 pr-2 text-[18px] mt-10">
             <Button
               variant="ghost"
               onClick={() => setCard(1)}
@@ -300,18 +307,34 @@ function About() {
               Experiences
             </Button>
           </div>
+        </div>
 
-          {/* mobile profile */}
-          <div className=" relative h-[120px] w-full flex lg:hidden items-center justify-end ">
-            <div className=" absolute right-0 border border-stone-800 rounded-full p-1  antialiased">
-              <div className="bg-cyan-900 h-[90px] w-[90px] shadow-2xl rounded-full"></div>
-            </div>
-
-            <div className=" w-[250px] h-[60px] text-nowrap rounded-xs border border-stone-700 p-2">
-              <h3 className=" uppercase text-[16px]"> Afolabi Esther</h3>
-              <div>Creative Front-end Developer</div>
-            </div>
-          </div>
+        {/* mobile card3 */}
+        <div
+          style={{ borderColor: primaryColor + 99 }}
+          className=" fixed bottom-0 right-0 left-0 border-t-[1px] pt-1 h-[55px] mx-3 flex justify-end"
+        >
+            <Button
+              variant="ghost"
+              onClick={() => setCard(1)}
+              style={{ color: card === 1 ? primaryColor : "" }}
+            >
+              Intro
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setCard(2)}
+              style={{ color: card === 2 ? primaryColor : "" }}
+            >
+              Skills
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setCard(3)}
+              style={{ color: card === 3 ? primaryColor : "" }}
+            >
+              Experiences
+            </Button>
         </div>
       </div>
     </div>

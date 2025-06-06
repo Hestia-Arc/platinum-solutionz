@@ -26,7 +26,7 @@ function Projects() {
   const [selected, setSelected] = useState<Project>(projectList[0]);
 
   return (
-    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-hidden ">
+    <div className=" relative flex-1 flex flex-col justify-between lg:flex-row lg:items-center overflow-y-scroll ">
       {/* ========= side-list */}
       <div className="hidden lg:block h-full w-[235px] mt-28">
         <div className="h-[500px] relative flex pl-5">
@@ -180,8 +180,8 @@ function Projects() {
       </div>
 
       {/* mobile */}
-      <div className="block h-[100%] lg:hidden  p-2 pt-10 z-[99999] ">
-        <div className="w-full h-full relative flex flex-col ">
+      <div className=" h-[90%] lg:hidden flex flex-col p-2 pt-10 z-[99999] ">
+        {/* <div className="w-full h-full relative flex flex-col "> */}
           {/*img  */}
           <AnimatePresence mode="wait">
             <motion.div
@@ -210,7 +210,7 @@ function Projects() {
           </AnimatePresence>
 
           {/* info */}
-          <div className="h-[48%] pt-3 px-3 flex flex-col ">
+          <div className="flex-1 pt-3 px-3 flex flex-col overflow-y-scroll ">
             <AnimatePresence mode="wait">
               {!isOpen && (
                 <motion.div
@@ -259,9 +259,10 @@ function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       className=" flex items-center gap-1 "
+                      
                     >
                       {" "}
-                      <Link className="  text-[#997e24] h-5 w-5" />
+                      <Link color={primaryColor} className="  h-5 w-5" />
                       <p>Live</p>
                     </a>
 
@@ -275,7 +276,7 @@ function Projects() {
                         // }}
                         className="h-10 flex items-center gap-1 px-2"
                       >
-                        <PlayCircle className="  text-[#997e24] h-6 w-6" />
+                        <PlayCircle color={primaryColor} className=" h-6 w-6" />
                         {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
                       <Play className=" text-zinc-500 h-5 w-4" />
                     </button> */}
@@ -337,11 +338,11 @@ function Projects() {
               )}
             </AnimatePresence>
           </div>
-        </div>
+        {/* </div> */}
       </div>
 
       {/* nav  */}
-      <div className=" sticky bottom-0 bg-[#131212] z-[9999999999999] lg:z-0 h-[65px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
+      <div className=" fixed bottom-0 right-0 left-0 bg-[#131212] z-[9999999999999] lg:z-0 h-[50px] lg:h-full w-full lg:w-[50px] flex flex-col justify-end lg:pb-10">
         <div className=" flex flex-row-reverse items-end lg:justify-end lg:flex-col gap-0.5 lg:mt-auto ">
           <button
             onClick={() => {
@@ -357,7 +358,7 @@ function Projects() {
                 );
               }
             }}
-            className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+            className="h-[50px] lg:h-[48px] w-[55px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
             <ChevronRight style={{
               color: primaryColor
@@ -375,7 +376,7 @@ function Projects() {
                 setSelected(projectList[prevIndex]);
               }
             }}
-            className="h-[65px] lg:h-[48px] w-[68px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
+            className="h-[50px] lg:h-[48px] w-[55px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
             <ChevronLeft
             style={{
