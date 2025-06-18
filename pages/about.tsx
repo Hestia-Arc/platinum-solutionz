@@ -7,9 +7,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { didact, oswald, primaryColor } from "@/resources/utils";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown} from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 function About() {
   const [card, setCard] = useState(1);
@@ -91,17 +92,56 @@ function About() {
               {/*  */}
               <div className=" flex-1 lg:h-full flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
                 <p className="text-[16px] lg:text-[18px]">
-                  As a driven and detail-oriented Frontend Developer, I am
-                  dedicated to building functional web solutions that deliver on
-                  your specific needs. I leverage my experience in building
-                  intuitive web interfaces that drive results.
+                  As a driven and detail-oriented Frontend Developer, I&apos;m
+                  adept in building modern, responsive UI and functional web
+                  solutions that deliver on your specific needs. I leverage my
+                  experience in building intuitive web interfaces that drive
+                  results.
                 </p>
 
-                <p className="text-[16px] lg:text-[18px]">
-                  Adept in building modern, responsive and functional UIs using
-                  React, MUI, tailored to specific user needs, ensuring an
-                  accessible and seamless experience across all devices.
-                </p>
+                <div className=" w-full">
+                  <h3
+                    className={`${oswald.className} font-[family-name:var(--font-oswald)] text-[22px] text-[#997e24]`}
+                    // style={{ borderColor: primaryColor }}
+                  >
+                    My stack:
+                  </h3>
+
+                  <div
+                    className="bg-[#55555550] rounded-sm p-4 mt-2 text-[14px] flex justify-between"
+                    // style={{color: primaryColor}}
+                  >
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                      <li>HTML5</li>
+                      <li>CSS</li>
+                      <li>Javascript</li>
+                      <li>Typescript</li>
+                    </ul>
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                      <li>SASS</li>
+                      <li>Bootstrap</li>
+                      <li>Tailwind CSS</li>
+                      <li>Material UI</li>
+                      <li>Chakra UI</li>
+                      <li>Shadcn UI</li>
+                    </ul>
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                      <li>React</li>
+                      <li>Nextjs</li>
+                      <li>Vuejs</li>
+                      <li>Nodejs</li>
+                      <li>MongoDB</li>
+                      <li>Expressjs</li>
+                    </ul>
+                    <ul>
+                      <li>Supabase</li>
+                      <li>Firebase</li>
+                      <li>Git/GitHub</li>
+                      <li>Jest</li>
+                      <li>Socket.io</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -193,12 +233,11 @@ function About() {
                   </h3>
                   <p className="text-[16px] text-stone-400">{xCard?.date}</p>
                 </div>
-                <p className="text-[16px]">
-                  As a driven and detail-oriented Frontend Developer, I am
-                  dedicated to building functional web solutions that deliver on
-                  your specific needs. I leverage my experience in building
-                  intuitive web interfaces that drive results.
-                </p>
+                <ul className="text-[16px] text-stone-400 flex flex-col gap-3">
+                  {xCard?.info.map((item, i) => (
+                    <li key={i} className="flex gap-2"> - <p>{item}</p> </li>
+                  ))}
+                </ul>
               </div>
             </div>
           )}
@@ -257,6 +296,18 @@ function About() {
               </div>
             </div>
           </div>
+          <Link
+            href="/Afolabi_Esther_Resume.pdf"
+            download="Esther's Cv"
+            style={{ width: "100%" }}
+          >
+            <button
+              className="h-[42px] w-full mt-1 rounded uppercase hover:bg-[#6B874850] hover:text-gray-300"
+              style={{ backgroundColor: primaryColor }}
+            >
+              download Resume
+            </button>
+          </Link>{" "}
           {/*  */}
           <div className=" hidden w-[300px] lg:flex flex-col items-end gap-1 pr-2 text-[18px] mt-10">
             <Button
@@ -270,7 +321,7 @@ function About() {
             >
               Intro
             </Button>
-            <Button
+            {/* <Button
               variant="ghost"
               onClick={() => setCard(2)}
               className={`${
@@ -280,11 +331,11 @@ function About() {
               } `}
             >
               Skills
-            </Button>
+            </Button> */}
             <Button
               variant="ghost"
               onClick={() => setCard(3)}
-             className={`${
+              className={`${
                 card === 3
                   ? `text-[${primaryColor}] hover:text-[#f5f5f5]`
                   : "text-[#f5f5f5] hover:text-[#f5f5f5]"
@@ -307,13 +358,13 @@ function About() {
           >
             Intro
           </Button>
-          <Button
+          {/* <Button
             variant="ghost"
             onClick={() => setCard(2)}
             style={{ color: card === 2 ? primaryColor : "" }}
           >
             Skills
-          </Button>
+          </Button> */}
           <Button
             variant="ghost"
             onClick={() => setCard(3)}
@@ -333,11 +384,14 @@ const expList = [
   {
     name: "Netware Innovative Labs",
     date: "April 2024 - Present",
-    info: "",
+    info: [
+      "Contributed to translating high-fidelity Figma designs into functional and accessible user interfaces by collaborating with the Frontend Lead  UI designer using React, TailwindCSS and MUI, ensuring a consistent and enjoyable user interface across the application.",
+      "Collaborated with the Frontend Lead to create reusable components using React & Typescript, cutting development time by 15%",
+    ],
   },
   {
     name: "Huygensoft Limited",
     date: "October 2022 - February 2024",
-    info: "",
+    info: [],
   },
 ];

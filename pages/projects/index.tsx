@@ -5,12 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Link,
-  PlayCircle,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Link } from "lucide-react";
 import React, { useState } from "react";
 // import { IProjectProps} from "@/resources/data";
 import { projects as initialProjects } from "@/resources/data";
@@ -35,9 +30,10 @@ function Projects() {
             {projectList?.map((item, i) => (
               <div
                 key={i}
-              style={{
-                backgroundColor: selected?.id === item?.id ? primaryColor : ""
-              }}
+                style={{
+                  backgroundColor:
+                    selected?.id === item?.id ? primaryColor : "",
+                }}
                 className={` w-[180px] px-2 py-3 rounded-xs text-[16px]`}
               >
                 {item?.title}
@@ -69,13 +65,13 @@ function Projects() {
                   </div>
 
                   <p className="text-[16px] mt-3 opacity-90">
-                     {selected?.desc}
-                      {/* {selected?.desc?.length > 30
+                    {selected?.desc}
+                    {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
                         : selected?.desc} */}
                   </p>
                   {/* demo btn */}
-                  <div className=" mt-5 flex gap-4 items-center px-2 opacity-80">
+                  <div className=" mt-3 h-[35px] flex gap-4 items-center px-2 opacity-80">
                     {/* more */}
                     {/* <div
                       onClick={() => setIsOpen(true)}
@@ -96,23 +92,8 @@ function Projects() {
                     </a>
 
                     {/* demo */}
-                    <div
-                      // onClick={() => setIsOpen(true)}
-                      // style={{
-                      //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                      //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                      //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                      // }}
-                      className="h-10 flex items-center gap-1 px-2"
-                    >
-                      <PlayCircle color={primaryColor} className=" h-4 w-4" />
-                      {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
-                      <Play className=" text-zinc-500 h-5 w-4" />
-                    </button> */}
-                      <div> Demo</div>
-                    </div>
                   </div>
-                  <Separator className=" bg-stone-600"/>
+                  <Separator className=" bg-stone-600" />
                   <div className="bg-[#242424] w-full min-h-[50px] opacity-90 mt-2 p-3 rounded-sm">
                     {selected?.stack}
                   </div>
@@ -183,163 +164,147 @@ function Projects() {
       {/* mobile */}
       <div className=" h-[90%] lg:hidden flex flex-col p-2 pt-10 z-[99999] ">
         {/* <div className="w-full h-full relative flex flex-col "> */}
-          {/*img  */}
+        {/*img  */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selected.id}
+            className="w-full h-[220px]"
+            initial={{ opacity: 0.8, scale: 1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.5, scale: 1 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            style={{
+              background: "rgba(9, 15, 21, .3)",
+              backgroundImage: `url(${selected?.img})`,
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "cover",
+              backgroundPosition: "top right",
+              boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
+              border: "1px solid rgba(255, 255, 255, .06)",
+              padding: "15px",
+              borderTopRightRadius: "10px",
+              borderBottomRightRadius: "10px",
+              fontSize: "11px",
+              color: "rgba(255,255,255,.8)",
+              fontWeight: 600,
+            }}
+          ></motion.div>
+        </AnimatePresence>
+
+        {/* info */}
+        <div className="flex-1 pt-3 px-3 flex flex-col overflow-y-scroll ">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={selected.id}
-              className="w-full h-[220px]"
-              initial={{ opacity: 0.8, scale: 1 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.5, scale: 1 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              style={{
-                background: "rgba(9, 15, 21, .3)",
-                backgroundImage: `url(${selected?.img})`,
-                backgroundRepeat: "no-repeat",
-                backgroundSize: "cover",
-                backgroundPosition: "top right",
-                boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                border: "1px solid rgba(255, 255, 255, .06)",
-                padding: "15px",
-                borderTopRightRadius: "10px",
-                borderBottomRightRadius: "10px",
-                fontSize: "11px",
-                color: "rgba(255,255,255,.8)",
-                fontWeight: 600,
-              }}
-            ></motion.div>
-          </AnimatePresence>
-
-          {/* info */}
-          <div className="flex-1 pt-3 px-3 flex flex-col overflow-y-scroll ">
-            <AnimatePresence mode="wait">
-              {!isOpen && (
-                <motion.div
-                  key={selected?.id}
-                  className=" w-full flex flex-col justify-between"
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -40 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                >
-                  <div className=" flex justify-end relative pr-8">
-                    <h6 className="text-[30px] opacity-40 font-light">
-                      0{selected.id}
-                    </h6>
-                    <div className="absolute right-0 top-0.5 text-[20px] opacity-40 font-light">
-                      | 0{projectList?.length}
-                    </div>
+            {!isOpen && (
+              <motion.div
+                key={selected?.id}
+                className=" w-full flex flex-col justify-between"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -40 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+              >
+                <div className=" flex justify-end relative pr-8">
+                  <h6 className="text-[30px] opacity-40 font-light">
+                    0{selected.id}
+                  </h6>
+                  <div className="absolute right-0 top-0.5 text-[20px] opacity-40 font-light">
+                    | 0{projectList?.length}
                   </div>
-                  <div className=" w-full">
-                    <div>
-                      <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
-                      <h3
-                        className={` leading-12 text-[30px] uppercase tracking-wider h-fit  `}
-                      >
-                        {selected?.title}
-                      </h3>
-                    </div>
+                </div>
+                <div className=" w-full">
+                  <div>
+                    <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                    <h3
+                      className={` leading-12 text-[30px] uppercase tracking-wider h-fit  `}
+                    >
+                      {selected?.title}
+                    </h3>
+                  </div>
 
-                    <p className="text-[16px] opacity-90">
-                      {selected?.desc}
-                      {/* {selected?.desc?.length > 30
+                  <p className="text-[16px] opacity-90">
+                    {selected?.desc}
+                    {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
                         : selected?.desc} */}
-                    </p>
-                    {/* demo btn */}
-                    <div className=" mt-3 flex gap-3 items-center px-2 opacity-80">
-                      {/* more */}
-                      {/* <div
+                  </p>
+                  {/* demo btn */}
+                  <div className=" mt-3 h-[35px] flex gap-3 items-center px-2 opacity-80">
+                    {/* more */}
+                    {/* <div
                         onClick={() => setIsOpen(true)}
                         className=" animate-pulse"
                       >
                         {" "}
                         <ChevronDownCircle className="  text-[#997e24] h-6 w-6" />
                       </div> */}
-                       <a
+                    <a
                       href={selected?.link}
                       target="_blank"
                       rel="noreferrer"
                       className=" flex items-center gap-1 "
-                      
                     >
                       {" "}
                       <Link color={primaryColor} className="  h-5 w-5" />
                       <p>Live</p>
                     </a>
 
-                      {/* demo */}
-                      <div
-                        // onClick={() => setIsOpen(true)}
-                        // style={{
-                        //   backgroundColor: "rgba(96, 71, 10, 0.05)",
-                        //   borderBottom: "1px solid rgba(255,255,255, .04)",
-                        //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
-                        // }}
-                        className="h-10 flex items-center gap-1 px-2"
-                      >
-                        <PlayCircle color={primaryColor} className=" h-6 w-6" />
-                        {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
-                      <Play className=" text-zinc-500 h-5 w-4" />
-                    </button> */}
-                        <div> Demo</div>
-                      </div>
-                    </div>
-                     <Separator className=" bg-stone-600"/>
+                    {/* demo */}
+                  </div>
+                  <Separator className=" bg-stone-600" />
                   <div className="bg-[#24242490] w-full min-h-[50px] opacity-90 mt-2 p-3 rounded-sm">
                     {selected?.stack}
                   </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-            {/* item details */}
-            <AnimatePresence>
-              {isOpen && (
-                <motion.div
-                  key="details"
-                  className="w-full pb-18 "
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 40 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  onAnimationComplete={(definition) => {
-                    // Only close after exit animation
-                    if (definition === "exit") setIsOpen(false);
-                  }}
-                >
-                  <Breadcrumb>
-                    <BreadcrumbList>
-                      <BreadcrumbItem>
-                        <BreadcrumbLink
-                          // href="/"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          Back
-                        </BreadcrumbLink>
-                      </BreadcrumbItem>
-                      {/* <BreadcrumbSeparator />
+          {/* item details */}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                key="details"
+                className="w-full pb-18 "
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 40 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                onAnimationComplete={(definition) => {
+                  // Only close after exit animation
+                  if (definition === "exit") setIsOpen(false);
+                }}
+              >
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink
+                        // href="/"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        Back
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    {/* <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink>Enterprise</BreadcrumbLink>
                   </BreadcrumbItem> */}
-                      <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        <BreadcrumbLink>{selected?.title}</BreadcrumbLink>
-                      </BreadcrumbItem>
-                    </BreadcrumbList>
-                  </Breadcrumb>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbLink>{selected?.title}</BreadcrumbLink>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
 
-                  <div className=" mt-1 pt-3 h-full overflow-y-scroll fade-mask">
-                    <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
-                    <p className="text-[18px] opacity-80 mt-2">
-                      {selected?.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                <div className=" mt-1 pt-3 h-full overflow-y-scroll fade-mask">
+                  <h6 className=" text-[14px] text-[#997e24]">Featured</h6>
+                  <p className="text-[18px] opacity-80 mt-2">
+                    {selected?.desc}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
         {/* </div> */}
       </div>
 
@@ -362,9 +327,11 @@ function Projects() {
             }}
             className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
-            <ChevronRight style={{
-              color: primaryColor
-            }} />
+            <ChevronRight
+              style={{
+                color: primaryColor,
+              }}
+            />
           </button>
           <button
             onClick={() => {
@@ -381,10 +348,10 @@ function Projects() {
             className="h-[48px] w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
             <ChevronLeft
-            style={{
-              color: primaryColor
-            }}
-             />
+              style={{
+                color: primaryColor,
+              }}
+            />
           </button>
         </div>
       </div>
@@ -408,9 +375,11 @@ function Projects() {
             }}
             className="h-[50px] lg:h-[48px] w-[55px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
-            <ChevronRight style={{
-              color: primaryColor
-            }} />
+            <ChevronRight
+              style={{
+                color: primaryColor,
+              }}
+            />
           </button>
           <button
             onClick={() => {
@@ -427,10 +396,10 @@ function Projects() {
             className="h-[50px] lg:h-[48px] w-[55px] lg:w-full flex items-center justify-center bg-[#2b2b2b30] hover:bg-[#2b2b2b70]"
           >
             <ChevronLeft
-            style={{
-              color: primaryColor
-            }}
-             />
+              style={{
+                color: primaryColor,
+              }}
+            />
           </button>
         </div>
       </div>
@@ -513,3 +482,36 @@ export const style = "h-8 lg:h-10 flex items-center px-3  ";
 //           {/* prev/next */}
 //           <div></div>
 //         </div> */}
+// ================================= mobile
+//  <div
+//                         // onClick={() => setIsOpen(true)}
+//                         // style={{
+//                         //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+//                         //   borderBottom: "1px solid rgba(255,255,255, .04)",
+//                         //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+//                         // }}
+//                         className="h-10 flex items-center gap-1 px-2"
+//                       >
+//                         <PlayCircle color={primaryColor} className=" h-6 w-6" />
+//                         {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+//                       <Play className=" text-zinc-500 h-5 w-4" />
+//                     </button> */}
+//                         <div> Demo</div>
+//                       </div>
+
+// ======================== larger screen
+// <div
+//                     // onClick={() => setIsOpen(true)}
+//                     // style={{
+//                     //   backgroundColor: "rgba(96, 71, 10, 0.05)",
+//                     //   borderBottom: "1px solid rgba(255,255,255, .04)",
+//                     //   boxShadow: "0 0 10px rgba(9, 15, 21, .7)",
+//                     // }}
+//                     className="h-10 flex items-center gap-1 px-2"
+//                   >
+//                     <PlayCircle color={primaryColor} className=" h-4 w-4" />
+//                     {/* <button className=" h-8 w-8 mr-2 cursor-pointer flex justify-center items-center rounded-full border border-zinc-500">
+//                     <Play className=" text-zinc-500 h-5 w-4" />
+//                   </button> */}
+//                     <div> Demo</div>
+//                   </div>

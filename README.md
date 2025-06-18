@@ -1,1 +1,1 @@
-Portfolio built with Nextjs 15, Shadcn/ui
+Portfolio built with Nextjs 15 & Shadcn/ui

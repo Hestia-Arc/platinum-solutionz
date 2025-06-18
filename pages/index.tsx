@@ -33,9 +33,11 @@ export default function Home() {
             complex human needs and technological solutions. By focusing on
             performance and user experience.
           </p>
+          <a href="https://wa.me/2348139396434" target="_blank" rel="noopener noreferrer">
           <Button variant="outline" className="w-fit px-6 uppercase border-cyan-800 bg-transparent text-[12px] font-light rounded-xs mt-10">
             get in touch
           </Button>
+          </a>
         </div>
 
         {/* masking */}
