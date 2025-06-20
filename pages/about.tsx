@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { didact, oswald, primaryColor } from "@/resources/utils";
-import { ChevronDown} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -92,7 +92,7 @@ function About() {
               {/*  */}
               <div className=" flex-1 lg:h-full flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
                 <p className="text-[16px] lg:text-[18px]">
-                  As a driven and detail-oriented Frontend Developer, I&apos;m
+                  As a driven and detail-oriented software developer, I&apos;m
                   adept in building modern, responsive UI and functional web
                   solutions that deliver on your specific needs. I leverage my
                   experience in building intuitive web interfaces that drive
@@ -235,7 +235,10 @@ function About() {
                 </div>
                 <ul className="text-[16px] text-stone-400 flex flex-col gap-3">
                   {xCard?.info.map((item, i) => (
-                    <li key={i} className="flex gap-2"> - <p>{item}</p> </li>
+                    <li key={i} className="flex gap-2">
+                      {" "}
+                      - <p>{item}</p>{" "}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -291,7 +294,7 @@ function About() {
                 <div
                   className={`${didact.className} font-[family-name:var(--font-didact)]`}
                 >
-                  Creative Front-end Developer
+                  Creative Software Developer
                 </div>
               </div>
             </div>
@@ -387,11 +390,37 @@ const expList = [
     info: [
       "Contributed to translating high-fidelity Figma designs into functional and accessible user interfaces by collaborating with the Frontend Lead  UI designer using React, TailwindCSS and MUI, ensuring a consistent and enjoyable user interface across the application.",
       "Collaborated with the Frontend Lead to create reusable components using React & Typescript, cutting development time by 15%",
+      "Implemented Redux Toolkit to streamline global state management in the Reydesk help desk application, improving data handling efficiency.",
+      "Integrated external APIs to enable key features and enhance user functionality.",
+      "Participated in weekly team demos to share updates, address challenges, and receive feedbacks, driving continuous improvement and ensuring timely task completion.",
+      "Collaborated effectively with the Frontend Lead using Git and GitHub for version control to enhance teamwork and streamline development workflows.",
     ],
   },
   {
     name: "Huygensoft Limited",
     date: "October 2022 - February 2024",
-    info: [],
+    info: [
+      "Successfully translated high-fidelity Figma designs into functional and accessible user interfaces, improving user satisfaction and engagement.",
+      "Developed landing pages for a SPA store, and other businesses using HTML,CSS, Bootstrap,SASS and JS.",
+      "Built reusable and accessible user interface components with React, Material UI (MUI) & styled components for maintainability and scalability.",
+      "Integrated Redux Toolkit/Context API for efficient global management of data across the code, ensuring proper separation of concerns within the application. ",
+      "Interact with backend APIs from the front end using React-query (Tanstack). ",
+      "Leveraged Git and GitHub for version control to enhance teamwork and streamline development workflows. (add firebase too)",
+      "Engage in weekly demo sessions to iron out issues and present tasks assigned.",
+    ],
+  },
+  {
+    name: "Splitify",
+    date: "June 2024",
+    info: [
+      "This is a group project from Shecode Africa X FedEx academy cohort 1. I led backend development for Splitify, a MERN stack expense splitting application.",
+      "Designed and implemented RESTful APIs to facilitate seamless communication between frontend and backend, enabling all core CRUD (Create, Read, Update, Delete) operations for expense and user management.",
+      "Architected backend services adhering to the MVC (Model-View-Controller) pattern, which enhanced modularity, maintainability, and scalability of the application.",
+      ,
+      "Secured user data and access by developing a JWT-based authentication and authorization system, including password hashing and salting for robust security.",
+      ,
+      "Implemented robust server-side data validation across all API routes to maintain data integrity and enhance security.",
+      "Collaborated closely with the frontend developer to integrate APIs, manage state, troubleshoot issues, and guarantee a cohesive and secure application experience.",
+    ],
   },
 ];

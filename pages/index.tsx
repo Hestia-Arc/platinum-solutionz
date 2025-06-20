@@ -24,14 +24,15 @@ export default function Home() {
           <h2
             className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] text-[22px] lg:text-[36px] uppercase font-light leading-tight tracking-wider `}
           >
-            Front-end developer
+            Software developer
           </h2>
           <p
-            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[56%] mt-5 text-[15px] lg:text-[16px] tracking-wide leading-5`}
+            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[58%] mt-5 text-[15px] lg:text-[16px] tracking-wide leading-5`}
           >
             I specialize in developing applications that bridge the gap between
-            complex human needs and technological solutions. By focusing on
-            performance and user experience.
+            complex human needs and technological solutions. 
+            {/* By focusing on
+            performance and user experience. */}
           </p>
           <a href="https://wa.me/2348139396434" target="_blank" rel="noopener noreferrer">
           <Button variant="outline" className="w-fit px-6 uppercase border-cyan-800 bg-transparent text-[12px] font-light rounded-xs mt-10">
