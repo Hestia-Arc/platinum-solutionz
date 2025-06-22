@@ -6,7 +6,7 @@ import {
   Home,
   Linkedin,
   Mail,
-  // Search,
+  Search,
   SheetIcon,
   User,
 } from "lucide-react";
@@ -287,11 +287,11 @@ const items = [
     url: "/projects",
     icon: GalleryVerticalEnd,
   },
-  // {
-  //   title: "Resources",
-  //   url: "/resources",
-  //   icon: Search,
-  // },
+  {
+    title: "Resources",
+    url: "/resources",
+    icon: Search,
+  },
 ];
 
 const socials = [
@@ -303,7 +303,4 @@ const socials = [
   },
   { tag: "Twitter", icon: Twitter_X, link: "https://twitter.com/arc_hestia00" },
   { tag: "Mail", icon: Mail, link: "starafolab@gmail.com" },
-  ,
-  ,
-  ,
 ];

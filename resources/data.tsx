@@ -121,3 +121,63 @@ export const projects: IProjectProps[] = [
 //   p1: "A responsive website for a consulting firm that conduct research to provide innovative ideas to their clients by analyze market trends, assess operational efficiency, or identify growth opportunities. ",
 
 // },
+
+
+export const resourceData = [
+  {
+    id: 1,
+    title: "Software Design and Architecture",
+    link: "https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/",
+    img: "/RD-1.jpg",
+    tag: "articles"
+  },
+  {
+    id: 2,
+    title: "Client-Side Architecture Basics [Guide]",
+    link: "https://khalilstemmler.com/articles/client-side-architecture/introduction/",
+    img: "/RD-2.jpg",
+    tag: "articles"
+  },
+  {
+    id: 3,
+    title: "How Web Apps Work: AJAX, APIs, and Data Transfer",
+    link: "https://blog.isquaredsoftware.com/2020/11/how-web-apps-work-ajax-apis-data/",
+    img: "/RD-3.jpg",
+    tag: "articles"
+  },
+  {
+    id: 4,
+    title: "Front-end handbook 2019",
+    link: "https://frontendmasters.com/guides/front-end-handbook/2019/",
+    img: "/RD-4.jpg",
+    tag: "articles"
+  },
+   {
+    id: 5,
+    title: "Front-end handbook 2024",
+    link: "https://frontendmasters.com/guides/front-end-handbook/2024/",
+    img: "/RD-5.jpg",
+    tag: "articles"
+  },
+  // {
+  //   id: 6,
+  //   title: "Architecture",
+  //   link: "arch.com",
+  //   img: "",
+  //   tag: "videos"
+  // },
+  // {
+  //   id: 7,
+  //   title: "Architecture",
+  //   link: "arch.com",
+  //   img: "",
+  //   tag: "videos"
+  // },
+  // {
+  //   id: 8,
+  //   title: "Architecture",
+  //   link: "arch.com",
+  //   img: "",
+  //   tag: "books"
+  // }
+]

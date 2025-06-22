@@ -17,7 +17,7 @@ function Layout({ children }: LayoutProps) {
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      className="min-w-[320px] max-w-[1440px] mx-auto h-screen overflow-hidden relative"
+      className="min-w-[320px] max-w-[1440px] mx-auto h-screen 2xl:h-[700px] overflow-hidden relative"
     >
       <div
         className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000070] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
