@@ -12,6 +12,7 @@ import { projects as initialProjects } from "@/resources/data";
 import { AnimatePresence, motion } from "framer-motion";
 import { Separator } from "@/components/ui/separator";
 import { primaryColor } from "@/resources/utils";
+import Image from "next/image";
 
 type Project = (typeof initialProjects)[number];
 
@@ -28,16 +29,17 @@ function Projects() {
           <div className=" absolute top-0 -left-2.5 bottom-0  w-[50px] border border-stone-800 "></div>
           <div className=" flex flex-col gap-3 bg-[#242424] p-3 rounded-md h-full w-full overflow-y-auto">
             {projectList?.map((item, i) => (
-              <div
+              <button
                 key={i}
+                onClick={() => setSelected(item)}
                 style={{
                   backgroundColor:
                     selected?.id === item?.id ? primaryColor : "",
                 }}
-                className={` w-[180px] px-2 py-3 rounded-xs text-[16px]`}
+                className={` w-[180px] px-2 py-3 text-left rounded-xs text-[16px]`}
               >
                 {item?.title}
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -102,7 +104,7 @@ function Projects() {
 
               {/*  */}
               <div
-                className=" bg-[#181616] w-full h-full p-2 pl-0"
+                className=" bg-[#181616] w-full h-full p-2 pl-0 relative"
                 style={{
                   background: "rgba(9, 15, 21, .9)",
                   boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
@@ -111,24 +113,12 @@ function Projects() {
                   borderBottomRightRadius: "10px",
                 }}
               >
-                <div
-                  className=" w-full h-full "
-                  style={{
-                    background: "rgba(9, 15, 21, .3)",
-                    backgroundImage: `url(${selected?.img})`,
-                    backgroundRepeat: "no-repeat",
-                    backgroundSize: "cover",
-                    backgroundPosition: "top right",
-                    boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
-                    border: "1px solid rgba(255, 255, 255, .06)",
-                    padding: "15px",
-                    borderTopRightRadius: "10px",
-                    borderBottomRightRadius: "10px",
-                    fontSize: "11px",
-                    color: "rgba(255,255,255,.8)",
-                    fontWeight: 600,
-                  }}
-                ></div>
+                <Image
+                  src={selected?.img}
+                  alt={selected?.title}
+                  fill
+                  style={{ objectFit: "cover", objectPosition: "top right" }}
+                />
               </div>
             </div>
           )}
@@ -168,17 +158,13 @@ function Projects() {
         <AnimatePresence mode="wait">
           <motion.div
             key={selected.id}
-            className="w-full h-[220px]"
+            className="w-full h-[220px] relative"
             initial={{ opacity: 0.8, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.5, scale: 1 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
             style={{
-              background: "rgba(9, 15, 21, .3)",
-              backgroundImage: `url(${selected?.img})`,
-              backgroundRepeat: "no-repeat",
-              backgroundSize: "cover",
-              backgroundPosition: "top right",
+              background: "rgba(9, 15, 21, .8)",
               boxShadow: "0 0 20px rgba(9, 15, 21, .7)",
               border: "1px solid rgba(255, 255, 255, .06)",
               padding: "15px",
@@ -188,7 +174,14 @@ function Projects() {
               color: "rgba(255,255,255,.8)",
               fontWeight: 600,
             }}
-          ></motion.div>
+          >
+            <Image
+              src={selected?.img}
+              alt={selected?.title}
+              fill
+              style={{ objectFit: "cover", objectPosition: "top right" }}
+            />
+          </motion.div>
         </AnimatePresence>
 
         {/* info */}

@@ -25,6 +25,7 @@ import {
 } from "./ui/sheet";
 
 import { didact, oswald, primaryColor, Twitter_X } from "@/resources/utils";
+import Image from "next/image";
 
 function CustomNavigation() {
   const router = useRouter();
@@ -96,7 +97,7 @@ function CustomNavigation() {
                     {/* <item.icon
     className={isActive(`${item?.url}`) ? "text-cyan-700" : ""}
   /> */}
-                    <span >{item.title}</span>
+                    <span>{item.title}</span>
                   </Link>
                 </div>
               )}
@@ -144,7 +145,11 @@ function CustomNavigation() {
                     >
                       {item && <item.icon color="#555" />}
                       <div className="text-[12px]">
-                       {item ? item.tag === "Mail" ? "Mail me" : `Follow on ${item.tag}` : ""}
+                        {item
+                          ? item.tag === "Mail"
+                            ? "Mail me"
+                            : `Follow on ${item.tag}`
+                          : ""}
                       </div>
                     </a>
                   );
@@ -154,7 +159,15 @@ function CustomNavigation() {
                 <div
                   style={{ backgroundColor: primaryColor }}
                   className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
-                ></div>
+                >
+                  <Image
+                    src={"/dev_picture.jpg"}
+                    alt="Dev's Picture"
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="bg-cyan-900 rounded-full"
+                  />
+                </div>
                 <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
                   <h4
                     className={`${didact.className} font-[family-name:var(--font-didact)] uppercase text-[14px]`}
@@ -243,9 +256,17 @@ function CustomNavigation() {
                 <div
                   style={{ backgroundColor: primaryColor }}
                   className="absolute top-0 left-0 z-[999] border-[1px] border-stone-700 rounded-full h-[100px] w-[100px]"
-                ></div>
+                > <Image
+                                    src={"/dev_picture.jpg"}
+                                    alt="Dev's Picture"
+                                    fill
+                                    style={{ objectFit: "cover" }}
+                                    className="bg-cyan-900 rounded-full"
+                                  /></div>
                 <div className="h-[70px] w-[65%] p-2 text-[18px] flex flex-col justify-center items-end  border-t-[1px] border-b-[1px] border-stone-700 ">
-                  <h4 className={` uppercase text-[14px] text-[#f5f5f5]`}>Afolabi Esther</h4>
+                  <h4 className={` uppercase text-[14px] text-[#f5f5f5]`}>
+                    Afolabi Esther
+                  </h4>
                   <p className="text-[12px] text-right text-stone-500">
                     {" "}
                     Front-end Developer

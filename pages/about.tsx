@@ -7,10 +7,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { didact, oswald, primaryColor } from "@/resources/utils";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 function About() {
   const [card, setCard] = useState(1);
@@ -90,7 +91,7 @@ function About() {
               </div>
 
               {/*  */}
-              <div className=" flex-1 lg:h-full flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-6 rounded overflow-y-scroll">
+              <div className=" flex-1 lg:h-full flex flex-col items-center gap-4 lg:gap-10 text-[20px]  font-light bg-[#24242495] p-4 lg:p-6 rounded overflow-y-scroll">
                 <p className="text-[16px] lg:text-[18px]">
                   As a driven and detail-oriented software developer, I&apos;m
                   adept in building modern, responsive UI and functional web
@@ -107,17 +108,14 @@ function About() {
                     My stack:
                   </h3>
 
-                  <div
-                    className="bg-[#55555550] rounded-sm p-4 mt-2 text-[14px] flex justify-between"
-                    // style={{color: primaryColor}}
-                  >
-                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                  <div className="lg:bg-[#55555550] rounded-sm p-0 lg:p-4 mt-2 text-[14px] grid grid-cols-4 gap-x-2">
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 ">
                       <li>HTML5</li>
                       <li>CSS</li>
                       <li>Javascript</li>
                       <li>Typescript</li>
                     </ul>
-                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 ">
                       <li>SASS</li>
                       <li>Bootstrap</li>
                       <li>Tailwind CSS</li>
@@ -125,7 +123,7 @@ function About() {
                       <li>Chakra UI</li>
                       <li>Shadcn UI</li>
                     </ul>
-                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 pr-4">
+                    <ul className="flex flex-col gap-1 border-r-[1px] border-stone-600 ">
                       <li>React</li>
                       <li>Nextjs</li>
                       <li>Vuejs</li>
@@ -280,8 +278,14 @@ function About() {
 
             {/* top */}
             <div className=" flex flex-col items-center">
-              <div className=" border border-stone-800 rounded-full p-1  antialiased">
-                <div className="bg-cyan-900 h-[150px] w-[150px] shadow-2xl rounded-full"></div>
+              <div className=" rounded-full  h-[150px] w-[150px] relative antialiased">
+                <Image
+                  src={"/dev_picture.jpg"}
+                  alt="Dev's Picture"
+                  fill
+                  style={{ objectFit: "cover" }}
+                  className="bg-cyan-900 rounded-full"
+                />
               </div>
 
               <div className=" text-center">
@@ -323,6 +327,7 @@ function About() {
               } `}
             >
               Intro
+              {card === 1 && <ArrowRight />}
             </Button>
             {/* <Button
               variant="ghost"
@@ -345,6 +350,7 @@ function About() {
               } `}
             >
               Experiences
+              {card === 3 && <ArrowRight />}
             </Button>
           </div>
         </div>

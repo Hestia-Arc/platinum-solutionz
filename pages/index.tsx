@@ -27,9 +27,9 @@ export default function Home() {
             Software developer
           </h2>
           <p
-            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[58%] mt-5 text-[15px] lg:text-[16px] tracking-wide leading-5`}
+            className={`${didact.className} font-[family-name:var(--font-didact)] text-[#f2f2f2] w-full lg:w-[55%] mt-5 text-[15px] lg:text-[16px] tracking-wide leading-5`}
           >
-            I specialize in developing applications that bridge the gap between
+            I specialize in developing websites and web applications that bridge the gap between
             complex human needs and technological solutions. 
             {/* By focusing on
             performance and user experience. */}
