@@ -113,12 +113,17 @@ function Projects() {
                   borderBottomRightRadius: "10px",
                 }}
               >
+                {selected?.img !== "" ? 
                 <Image
                   src={selected?.img}
                   alt={selected?.title}
                   fill
                   style={{ objectFit: "cover", objectPosition: "top right" }}
-                />
+                /> : <div>
+                  <p className=" italic" > Coming soon... </p>
+                   </div>
+
+}
               </div>
             </div>
           )}

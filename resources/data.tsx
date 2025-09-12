@@ -30,10 +30,22 @@ export const projects: IProjectProps[] = [
   },
   {
     id: 2,
+    title: "Cr-Cycle AI-Powered CRM",
+    img: "",
+    link: "https://cr-cycle-crm.vercel.app/",
+    desc: "An ai-powered real estate crm.(in development mode). ",
+    stack: [
+      "Nextjs, Typescript, Tanstack Query, Shadcn/UI, TailwindCSS, Zod, Nestjs, Neon, Prisma,",
+    ],
+    src: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
+  },
+  
+  {
+    id: 3,
     title: "LeCadence store",
     img: "/Cadence-Store.png",
     link: "https://cadence-store.vercel.app/",
-    desc: "A PERN e-commerce platform ...(in development mode). ",
+    desc: "A PERN e-commerce platform ... ",
     stack: [
       "Reactjs, Typescript, TailwindCSS, ReduxToolkits, Supabase, Framer-motion,",
     ],
