@@ -38,7 +38,7 @@ function Projects() {
                   backgroundColor:
                     selected?.id === item?.id ? primaryColor : "",
                 }}
-                className={` w-[180px] px-2 py-3 text-left rounded-xs text-[16px]`}
+                className={` w-[180px] px-2 py-3 text-left rounded-xs text-[16px] cursor-pointer transition-all duration-300 ease-in-out`}
               >
                 {item?.title}
               </button>

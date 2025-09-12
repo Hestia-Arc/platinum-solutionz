@@ -54,7 +54,7 @@ export const projects: IProjectProps[] = [
   
 
   {
-    id: 3,
+    id: 4,
     title: "Splitify",
     img: "/Splitify-dashboard.png",
     link: "https://splitify-frontend.onrender.com",
