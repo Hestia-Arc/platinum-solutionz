@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -119,8 +121,8 @@ function Projects() {
                   alt={selected?.title}
                   fill
                   style={{ objectFit: "cover", objectPosition: "top right" }}
-                /> : <div>
-                  <p className=" italic" > Coming soon... </p>
+                /> : <div className="w-full h-full flex justify-center items-center">
+                  <p className=" italic text-[24px]" > Coming soon... </p>
                    </div>
 
 }
