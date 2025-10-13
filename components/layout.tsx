@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import CustomNavigation from "./CustomNavigation";
+import CustomNavigation from "../app/(main)/_components/header";
 import { didact } from "@/resources/utils";
 
 interface LayoutProps {

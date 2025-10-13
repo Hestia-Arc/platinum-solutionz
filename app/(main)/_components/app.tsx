@@ -1,14 +1,39 @@
-import Layout from "@/components/layout";
+import MainLayout from "@/app/(main)/_components/main-layout";
+import SimpleLayout from "@/app/(portfolio)/_components/no-nav-layout";
 import "@/styles/globals.css";
 import "@/styles/layout.css";
+import "@/pages/projects/style.css";
 import type { AppProps } from "next/app";
-import Head from "next/head";
-import Script from "next/script";
+import { useRouter } from "next/router";
 
 export default function App({ Component, pageProps }: AppProps) {
+  const router = useRouter();
+  const path = router.pathname;
+
+  const simpleLayoutPaths = ["/projects", "/experience"];
+
+  const mainLayoutPaths = ["/", "/about", "/resources"];
+  interface LayoutProps {
+    children: React.ReactNode;
+  }
+
+  type LayoutComponent = React.ComponentType<LayoutProps>;
+
+  const getLayout = (path: string): LayoutComponent => {
+    if (simpleLayoutPaths.includes(path)) {
+      return SimpleLayout;
+    }
+    if (mainLayoutPaths.includes(path)) {
+      return MainLayout;
+    }
+    return MainLayout;
+  };
+
+  const Layout = getLayout(path);
+
   return (
     <>
-      <Head>
+      {/* <Head>
         <title>Esther&apos;s Portfolio </title>
         <meta name="description" content="Your description" />
         <link rel="icon" href="/favicon.ico" />
@@ -21,7 +46,7 @@ export default function App({ Component, pageProps }: AppProps) {
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-W2JL8NJS');
       `}
-      </Script>
+      </Script> */}
       <Layout>
         <Component {...pageProps} />
       </Layout>
