@@ -25,7 +25,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         className=" h-full"
       >
         <Header />
-        <main className=" h-full flex-1 py-16 ml-48">{children}</main>
+        <main className=" h-full flex-1 py-16 md:ml-48">{children}</main>
       </div>
     </div>
   );

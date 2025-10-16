@@ -21,57 +21,111 @@ import Image from "next/image";
 function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [sideMenuOpen, setSideMenuOpen] = useState(false);
 
   return (
     <div
-      style={{
-        width: "12%",
-        paddingLeft: "14px",
-      }}
-      className={` fixed top-0 left-0 py-16 tracking-wide flex flex-col transition-all duration-500 `}
+      className={` w-full md:h-full md:w-[14%] fixed top-0 left-0 border md:pl-[14px] md:py-12 tracking-wide transition-all duration-500 `}
     >
-      {/* l-screen logo */}
-      <div className=" flex flex-col-reverse items-center gap-4">
-        <button onClick={() => setIsOpen(!isOpen)}>
-          <Menu />
-        </button>
-        <Image src="/Platinum-logo.png" width={120} height={130} alt="logo" />
-      </div>
+      <div className="relative flex flex-row md:flex-col bg-white rounded-[2px]">
+        {/* l-screen logo */}
+        <div className=" h-[60px] overflow-hidden md:h-full flex md:flex-col-reverse items-center md:gap-2">
+          <button
+            className=" px-2 md:px-3"
+            onClick={() => setSideMenuOpen(!sideMenuOpen)}
+          >
+            <Menu className="text-cyan-700 w-10" />
+          </button>
 
-      {/* l-screen nav */}
-      <div
-        style={{
-          fontSize: "14px",
-          color: "rgba(255,255,255,.8)",
-        }}
-        className=" hidden pl-4 lg:flex flex-col  gap-4 mt-12 mb-6 pb-10 border-b-[1px] "
-      >
-        {items.map((item) => {
-          return (
-            <Link
-              key={item.title}
-              href={item.url}
-              className={`capitalize cbase-text ${
-                pathname === item.url ? "text-cyan-700" : ""
-              }`}
+          {/* mobile */}
+          <Image
+            src="/Platinum-mb-logo.png"
+            width={50}
+            height={50}
+            alt="logo"
+            className=" ml-[-12px] md:hidden"
+          />
+
+          {/* lg */}
+          <Image
+            src="/Platinum-logo.png"
+            width={150}
+            height={150}
+            alt="logo"
+            className="hidden md:block"
+          />
+        </div>
+
+        {/* l-screen nav */}
+        <div
+          style={{
+            fontSize: "14px",
+            color: "rgba(255,255,255,.8)",
+          }}
+          className=" hidden lg:flex flex-col gap-4 mt-6 mb-5"
+        >
+          {items.map((item) => {
+            return (
+              <Link
+                key={item.title}
+                href={item.url}
+                className={` h-[40px] capitalize px-4 flex items-center gap-1 font-oswald text-[16px] ${
+                  pathname === item.url
+                    ? "text-white bg-cyan-700"
+                    : "text-cyan-700"
+                }`}
+              >
+                <item.icon className="h-4 w-4" />
+                <span className=" mt-[2px]">{item.title}</span>
+              </Link>
+            );
+          })}
+
+          {/* <div>&copy; {date} Platinum_Hestia</div> */}
+        </div>
+
+        {/* mb nav */}
+        {sideMenuOpen && (
+          <div className="absolute top-[80%] h-screen pr-10">
+            <div
+              style={{
+                fontSize: "14px",
+                color: "rgba(255,255,255,.8)",
+              }}
+              className=" h-full w-full bg-white md:hidden lg:flex flex-col gap-4 pt-6 "
             >
-              <span>{item.title}</span>
-            </Link>
-          );
-        })}
+              {items.map((item) => {
+                return (
+                  <Link
+                    key={item.title}
+                    href={item.url}
+                    className={` h-[40px] capitalize px-4 flex items-center gap-1 font-oswald text-[16px] ${
+                      pathname === item.url
+                        ? "text-white bg-cyan-700"
+                        : "text-cyan-700"
+                    }`}
+                  >
+                    <item.icon className="h-4 w-4" />
+                    <span className=" mt-[2px]">{item.title}</span>
+                  </Link>
+                );
+              })}
 
-        {/* <div>&copy; {date} Platinum_Hestia</div> */}
-      </div>
+              {/* <div>&copy; {date} Platinum_Hestia</div> */}
+            </div>
+          </div>
+        )}
 
-      <div
-        style={{
-          flexDirection: isOpen ? "row" : "column",
-        }}
-        className="hidden gap-3 px-4  h-[45px] bg-cyan-950 uppercase rounded-lg "
-      >
-        {/* l-screen sheet */}
-        <div className="  antialiased">
-          {/* <Sheet>
+        {/* -- */}
+        <div
+          style={{
+            flexDirection: isOpen ? "row" : "column",
+          }}
+          className="hidden gap-3 px-4  h-[45px] bg-cyan-950 uppercase rounded-lg "
+        >
+          {/* l-screen sheet */}
+          <div className="  antialiased">
+            {/* <Sheet>
             <SheetTrigger asChild>
               <button>
                 <PencilRuler className=" h-4 w-4" />{" "}
@@ -155,20 +209,20 @@ function Header() {
               </SheetFooter>
             </SheetContent>
           </Sheet> */}
-        </div>
-        <button>
-          <Home className=" h-5 w-5" />
-        </button>
-        {/* <button>
+          </div>
+          <button>
+            <Home className=" h-5 w-5" />
+          </button>
+          {/* <button>
           <User className=" h-5 w-5" />
         </button>
         <button>
           <User className=" h-5 w-5" />
         </button> */}
-      </div>
+        </div>
 
-      {/* mobile sheet */}
-      {/* <div className=" absolute top-0 right-0 w-[60px] h-[60px] flex lg:hidden justify-center items-center rounded-bl-xs bg-[#24242480] uppercase rounded-xs  antialiased">
+        {/* mobile sheet */}
+        {/* <div className=" absolute top-0 right-0 w-[60px] h-[60px] flex lg:hidden justify-center items-center rounded-bl-xs bg-[#24242480] uppercase rounded-xs  antialiased">
         <Sheet>
           <SheetTrigger asChild>
             <button>
@@ -259,6 +313,7 @@ function Header() {
           </SheetContent>
         </Sheet>
       </div> */}
+      </div>
     </div>
   );
 }
