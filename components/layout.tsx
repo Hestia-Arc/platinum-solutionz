@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import CustomNavigation from "../app/(main)/_components/header";
-import { didact } from "@/resources/utils";
 
 interface LayoutProps {
   children: ReactNode;
@@ -20,7 +19,7 @@ function Layout({ children }: LayoutProps) {
       className="min-w-[320px] max-w-[1440px] mx-auto h-screen 2xl:h-[700px] overflow-hidden relative"
     >
       <div
-        className={` ${didact.className} font-[family-name:var(--font-didact)] bg-[#00000050] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
+        className={` bg-[#00000050] h-full 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         // className={` ${oswald.className} font-[family-name:var(--font-oswald)] bg-[#00000088] h-screen 2xl:h-[700px] relative flex flex-col pt-10 overflow-y-hidden overflow-x-hidden antialiased`}
         style={{
           backgroundImage: `url(/pixel-lines.png)`,
