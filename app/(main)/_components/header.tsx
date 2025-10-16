@@ -20,7 +20,6 @@ import Image from "next/image";
 
 function Header() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
   const [sideMenuOpen, setSideMenuOpen] = useState(false);
 
   return (
@@ -84,6 +83,11 @@ function Header() {
           {/* <div>&copy; {date} Platinum_Hestia</div> */}
         </div>
 
+        {/* mb btn */}
+        <div className=" md:hidden">
+          <button className="">Mail me</button>
+        </div>
+
         {/* mb nav */}
         {sideMenuOpen && (
           <div className="absolute top-[80%] h-screen pr-10">
@@ -118,9 +122,11 @@ function Header() {
 
         {/* -- */}
         <div
-          style={{
-            flexDirection: isOpen ? "row" : "column",
-          }}
+          style={
+            {
+              // flexDirection: isOpen ? "row" : "column",
+            }
+          }
           className="hidden gap-3 px-4  h-[45px] bg-cyan-950 uppercase rounded-lg "
         >
           {/* l-screen sheet */}

@@ -13,7 +13,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         fontSize: "12px",
         color: "rgba(255,255,255,.8)",
       }}
-      className="h-full w-full"
+      className="h-screen w-full overflow-hidden"
     >
       <div
         style={{
@@ -22,10 +22,10 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
-        className=" h-full"
+        className=" h-screen overflow-hidden"
       >
         <Header />
-        <main className=" h-full flex-1 py-16 md:ml-48">{children}</main>
+        <main className=" h-full md:flex-1 py-16 md:ml-48">{children}</main>
       </div>
     </div>
   );

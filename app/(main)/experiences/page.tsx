@@ -9,15 +9,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { primaryColor } from "@/resources/utils";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 // import { Award, User } from "lucide-react";
 import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 
 function Experiences() {
-  const [card, setCard] = useState(1);
+  // const [card, setCard] = useState(1);
   const [xCard, setXCard] = useState<(typeof expList)[0] | undefined>(
     expList?.[0]
   );
@@ -95,89 +93,86 @@ function Experiences() {
                   </div>
                 </div> */}
       {/* experiences */}
-      {card === 3 && (
-        <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-1 lg:gap-5 pt-5 lg:py-7 font-light ">
-          <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
-            {expList?.map((item, i) => {
-              return (
-                <div
-                  key={i}
-                  style={{
-                    color: item?.name === xCard?.name ? primaryColor : "",
-                  }}
-                  onClick={() => setXCard(item)}
-                >
-                  {item?.name}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* mobile list dropdown */}
-          <div className="h-fit flex lg:hidden gap-4 mb-4">
-            <div className="h-8 w-8 ">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className=" rounded border-stone-500"
-                  >
-                    <ChevronDown />
-                  </Button>
-                </DropdownMenuTrigger>
-
-                <DropdownMenuContent className="w-56 ml-3 p-3 bg-[#242424] text-[#f5f5f5] border-[1px] border-stone-500 rounded z-[999999]">
-                  {expList?.map((item, i) => {
-                    return (
-                      <div
-                        key={i}
-                        onClick={() => {
-                          setXCard(item);
-                        }}
-                      >
-                        <DropdownMenuItem>{item.name}</DropdownMenuItem>
-                        {expList?.length - 1 !== i && (
-                          <DropdownMenuSeparator className="border-[1px] border-stone-900" />
-                        )}
-                      </div>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-            <div>
-              <h3
-                style={{ color: primaryColor }}
-                className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  "
+      {/* {card === 3 && ( */}
+      <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-1 lg:gap-5 pt-5 lg:py-7 font-light ">
+        <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
+          {expList?.map((item, i) => {
+            return (
+              <div
+                key={i}
+                style={{
+                  color: item?.name === xCard?.name ? primaryColor : "",
+                }}
+                onClick={() => setXCard(item)}
               >
-                {xCard?.name}
-              </h3>
-              <p className="text-[16px] text-stone-400">{xCard?.date}</p>
-            </div>
-          </div>
+                {item?.name}
+              </div>
+            );
+          })}
+        </div>
 
-          {/*  */}
-          <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
-            <div className={`hidden lg:block`}>
-              <h3
-                style={{ color: primaryColor }}
-                className="text-[20px] lg:text-[40px] font-semibold  "
-              >
-                {xCard?.name}
-              </h3>
-              <p className="text-[16px] text-stone-400">{xCard?.date}</p>
-            </div>
-            <ul className="text-[16px] text-stone-400 flex flex-col gap-3">
-              {xCard?.info.map((item, i) => (
-                <li key={i} className="flex gap-2">
-                  {" "}
-                  - <p>{item}</p>{" "}
-                </li>
-              ))}
-            </ul>
+        {/* mobile list dropdown */}
+        <div className="h-fit flex lg:hidden gap-4 mb-4">
+          <div className="h-8 w-8 ">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className=" rounded border-stone-500">
+                  <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent className="w-56 ml-3 p-3 bg-[#242424] text-[#f5f5f5] border-[1px] border-stone-500 rounded z-[999999]">
+                {expList?.map((item, i) => {
+                  return (
+                    <div
+                      key={i}
+                      onClick={() => {
+                        setXCard(item);
+                      }}
+                    >
+                      <DropdownMenuItem>{item.name}</DropdownMenuItem>
+                      {expList?.length - 1 !== i && (
+                        <DropdownMenuSeparator className="border-[1px] border-stone-900" />
+                      )}
+                    </div>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          <div>
+            <h3
+              style={{ color: primaryColor }}
+              className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  "
+            >
+              {xCard?.name}
+            </h3>
+            <p className="text-[16px] text-stone-400">{xCard?.date}</p>
           </div>
         </div>
-      )}
+
+        {/*  */}
+        <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
+          <div className={`hidden lg:block`}>
+            <h3
+              style={{ color: primaryColor }}
+              className="text-[20px] lg:text-[40px] font-semibold  "
+            >
+              {xCard?.name}
+            </h3>
+            <p className="text-[16px] text-stone-400">{xCard?.date}</p>
+          </div>
+          <ul className="text-[16px] text-stone-400 flex flex-col gap-3">
+            {xCard?.info.map((item, i) => (
+              <li key={i} className="flex gap-2">
+                {" "}
+                - <p>{item}</p>{" "}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {/* )} */}
       {/* <div className=" rounded-full  h-[150px] w-[150px] relative antialiased">
                 <Image
                   src={"/dev_picture.jpg"}

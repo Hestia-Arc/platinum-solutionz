@@ -2,10 +2,10 @@ import React from "react";
 
 function page() {
   return (
-    <div className="w-full h-full flex gap-12 pl-10 pr-16">
+    <div className="w-full h-full flex flex-col md:flex-row gap-4 md:gap-12 md:pl-10 md:pr-16">
       <div className="flex-1 flex flex-col justify-between">
         <div className="pr-10">
-          <h3 className=" font-marcellus tracking-tighter uppercase text-[48px] mb-5">
+          <h3 className=" font-marcellus tracking-tighter uppercase text-[28px] md:text-[48px] mb-5">
             Meet Me...
           </h3>
           <div className="pl-2">
