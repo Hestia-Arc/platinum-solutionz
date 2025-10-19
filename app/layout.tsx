@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import React from "react";
 import "../styles/globals.css";
+import Header from "./(main)/_components/header";
 
 const title = "Platinum Solutnz | Software Developer";
 const description = "Esther's Portfolio";
@@ -47,9 +48,10 @@ function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body
-        className={` bg-[#00000050] min-w-[320px] max-w-[1440px] mx-auto h-screen 2xl:h-[700px] overflow-hidden relative antialiased`}
+        className={` bg-p-dark-600 min-w-[320px] max-w-[1440px] mx-auto overflow-hidden h-screen 2xl:h-[700px] flex flex-col antialiased`}
       >
-        {children}
+        <main className=" h-[88vh]">{children}</main>
+        <Header />
       </body>
     </html>
   );

@@ -103,7 +103,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
         <div className="embla__container gap-3">
           {slides.map((item, index) => (
             <div
-              className="embla__slide h-[250px] w-[300px] md:h-[430px]"
+              className="embla__slide h-[250px] w-[300px] md:h-[500px]"
               key={index}
             >
               {/* <div
@@ -120,7 +120,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               <Image
                 // width={100}
                 // height={100}
-                className="embla__slide__img  object-fill object-top rounded-md"
+                className="embla__slide__img  object-fill object-top rounded-xs"
                 fill
                 // objectFit="cover"
                 src={item}
@@ -133,7 +133,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
       </div>
 
       <div className="embla__controls">
-        <div className="embla__dots">
+        <div className="embla__dots hidden">
           {scrollSnaps.map((_, index) => (
             <DotButton
               key={index}
@@ -145,10 +145,10 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
           ))}
         </div>
 
-        <div className="embla__buttons pr-4 w-[110px]">
+        {/* <div className="embla__buttons pr-4 w-[110px]">
           <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
           <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
-        </div>
+        </div> */}
       </div>
     </section>
   );

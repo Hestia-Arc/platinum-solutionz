@@ -3,17 +3,10 @@
 import { Link } from "lucide-react";
 import React, { useState } from "react";
 import { projects as initialProjects } from "@/resources/data";
-import { Separator } from "@/components/ui/separator";
 import { primaryColor } from "@/resources/utils";
 import EmblaCarousel from "./_components/embla-carousel";
 import { EmblaOptionsType } from "embla-carousel";
-// import { Button } from "@/components/ui/button";
-// import {
-//   DropdownMenu,
-//   DropdownMenuTrigger,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-// } from "@radix-ui/react-dropdown-menu";
+import UiLine from "@/components/ui-line";
 
 // import styles from "./style.module.css";
 // import Autoplay from "embla-carousel-autoplay";
@@ -44,66 +37,67 @@ function Projects() {
 
   return (
     <div
-      className={` w-full h-full flex flex-col md:flex-row md:pr-12 md:pl-10 cbase-text `}
+      className={` w-full h-full bg-p-dark-600 flex flex-col md:flex-row px-3 md:px-24 cbase-text `}
     >
-      {/* left */}
-      <div className="flex flex-col-reverse justify-between md:flex-row gap-8 w-full h-full">
-        {/* carousel */}
-        <div className="w-full h-[280px] md:h-full md:w-[55%]">
-          <EmblaCarousel
-            slides={SLIDES}
-            options={OPTIONS}
-            setContent={(v) => setSelected(projectList[v])}
-          />
-        </div>
-
-        <div className="w-full md:w-[38%] md:pr-6 flex flex-col md:justify-end">
-          <div className=" w-full">
+      <div className="flex flex-col-reverse justify-between md:flex-row w-full h-full">
+        <div className="w-full md:w-1/2 flex flex-col pr-14">
+          <div className=" w-full h-full py-16 flex flex-col justify-between">
             <div>
-              <h6 className=" w-fit px-2 py-1 text-[12px] text-[#997e24] uppercase font-oswald bg-[#242425] rounded">
+              <h6 className=" w-fit text-[12px] text-primary uppercase font-oswald ">
                 {selected?.type}
               </h6>
-              <h3
-                className={`font-marcellus leading-8 md:leading-12 text-[28px] uppercase lg:text-[46px] tracking-wide h-fit mt-1 md:mt-3 `}
-              >
-                {selected?.title}
-              </h3>
-            </div>
+              <div className="flex items-end w-[60%]  mb-7 ">
+                <h3
+                  className={`font-oswald leading-8 md:leading-12 text-[24px] capitalize lg:text-[40px] tracking-wide h-fit`}
+                >
+                  {selected?.title}
+                </h3>
 
-            <p className=" mt-1 md:mt-3 opacity-90">
-              {selected?.desc}
-              {/* {selected?.desc?.length > 30
+                <a
+                  href={selected?.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="-mt-2 "
+                >
+                  {" "}
+                  <Link color={primaryColor} className="  h-4 w-4" />
+                </a>
+              </div>
+
+              <p className=" mt-1 md:mt-3 opacity-90">
+                {selected?.desc}
+                {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
                         : selected?.desc} */}
-            </p>
-            {/* demo btn */}
-            <div className=" mt-3 md:mt-5 h-[35px] flex gap-4 items-center px-2 opacity-80">
-              {/* more */}
-              {/* <div
+              </p>
+              {/* demo btn */}
+              {/* <div className=" mt-3 md:mt-5 h-[35px] flex gap-4 items-center px-2 opacity-80">
+                <div
                       onClick={() => setIsOpen(true)}
                       className=" animate-pulse"
                     >
                       {" "}
                       <ChevronDownCircle className="  text-[#997e24]" />
-                    </div> */}
-              <a
-                href={selected?.link}
-                target="_blank"
-                rel="noreferrer"
-                className=" flex items-center gap-1 "
-              >
-                {" "}
-                <Link color={primaryColor} className="  h-4 w-4" />
-                <p>Live</p>
-              </a>
+                    </div>
 
-              {/* demo */}
+              </div> */}
             </div>
-            <Separator className=" bg-white/20 mt-4 mb-2" />
-            <div className="bg-[#242424]/50 w-full min-h-[50px] opacity-90 p-3 rounded-sm">
-              {selected?.stack}
+            <div>
+              <div className="w-1/2 cbase-text !text-[15px] min-h-[50px]">
+                <UiLine />
+                {selected?.stack}
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* carousel */}
+        <div className="w-full h-[50%] md:h-full md:w-1/2">
+          <EmblaCarousel
+            slides={SLIDES}
+            options={OPTIONS}
+            setContent={(v) => setSelected(projectList[v])}
+          />
         </div>
       </div>
 

@@ -1,30 +1,92 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuSeparator,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { primaryColor } from "@/resources/utils";
-import { ChevronDown } from "lucide-react";
-// import { Award, User } from "lucide-react";
 import { useState } from "react";
-import { Separator } from "@/components/ui/separator";
 
 function Experiences() {
-  // const [card, setCard] = useState(1);
   const [xCard, setXCard] = useState<(typeof expList)[0] | undefined>(
     expList?.[0]
   );
 
   return (
-    <div
-      className={` w-full h-full relative z-[999] flex flex-col gap-4 md:px-16 overflow-y-hidden `}
-    >
-      <div className="flex-1"></div>
+    <div className={` w-full h-full flex pl-24 bg-p-dark-600`}>
+      <div className="w-1/2 pr-20">
+        <div className=" my-14 ">
+          <div>
+            <div className="flex items-center gap-3 ">
+              <h6 className=" w-fit text-[12px] text-primary capitalize font-oswald ">
+                {xCard?.role}
+              </h6>
+              <p className="text-[14px] font-oswald text-p-dark-500">
+                | {xCard?.date}
+              </p>
+            </div>
+
+            <h3 className=" font-oswald text-p-white-200 font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mb-5">
+              {xCard?.name}
+            </h3>
+          </div>
+
+          <div className="pl-1">
+            <ul className="cbase-text flex flex-col gap-3">
+              {xCard?.info.map((item, i) => (
+                <li key={i} className="flex gap-2">
+                  {" "}
+                  - <p>{item}</p>{" "}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* bg */}
+      <div
+        style={{
+          backgroundImage: `url(/mountain-bg.jpg)`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+        }}
+        className=" w-1/2 inset-0 pl-20 flex items-center justify-end "
+      >
+        <div>
+          <div className="pr-[50px]">
+            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]">
+              Work
+            </h3>
+            <h3 className=" text-right font-oswald font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mt-[-14px] mb-5">
+              Experience
+            </h3>
+            {/* <p className="cbase-text">
+              Collaborated with the Frontend Lead to create reusable components
+              using React & Typescript, cutting development time by 15%
+            </p> */}
+          </div>
+
+          <div className=" bg-primary/88 pr-[50px] h-fit min-w-[200px] py-14 rounded-[2px]">
+            <div className="">
+              {expList?.map((item, i) => {
+                return (
+                  <button
+                    key={i}
+                    className={`h-[52px]  font-oswald flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
+                      item?.name === xCard?.name
+                        ? "bg-p-white-200 text-primary"
+                        : ""
+                    } `}
+                    onClick={() => setXCard(item)}
+                  >
+                    {item?.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ======================================= */}
+      {/* <div className="flex-1"></div>
       <Separator />
       <div className="w-full h-[100px] flex gap-3">
         {[
@@ -48,7 +110,7 @@ function Experiences() {
             </div>
           );
         })}
-      </div>{" "}
+      </div>{" "} */}
       {/* <p className="text-[16px] lg:text-[18px]">
                  
                 </p> */}
@@ -94,98 +156,16 @@ function Experiences() {
                 </div> */}
       {/* experiences */}
       {/* {card === 3 && ( */}
-      <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-1 lg:gap-5 pt-5 lg:py-7 font-light ">
+      {/* <div className=" w-full h-full flex-1 flex flex-col lg:flex-row  justify-center gap-1 lg:gap-5 pt-5 lg:py-7 font-light ">
         <div className="hidden w-[200px] lg:flex flex-col gap-4 pr-8 border-r-[1px] border-stone-600 h-full text-[18px]">
-          {expList?.map((item, i) => {
-            return (
-              <div
-                key={i}
-                style={{
-                  color: item?.name === xCard?.name ? primaryColor : "",
-                }}
-                onClick={() => setXCard(item)}
-              >
-                {item?.name}
-              </div>
-            );
-          })}
+         
         </div>
 
-        {/* mobile list dropdown */}
-        <div className="h-fit flex lg:hidden gap-4 mb-4">
-          <div className="h-8 w-8 ">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className=" rounded border-stone-500">
-                  <ChevronDown />
-                </Button>
-              </DropdownMenuTrigger>
+    
 
-              <DropdownMenuContent className="w-56 ml-3 p-3 bg-[#242424] text-[#f5f5f5] border-[1px] border-stone-500 rounded z-[999999]">
-                {expList?.map((item, i) => {
-                  return (
-                    <div
-                      key={i}
-                      onClick={() => {
-                        setXCard(item);
-                      }}
-                    >
-                      <DropdownMenuItem>{item.name}</DropdownMenuItem>
-                      {expList?.length - 1 !== i && (
-                        <DropdownMenuSeparator className="border-[1px] border-stone-900" />
-                      )}
-                    </div>
-                  );
-                })}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-          <div>
-            <h3
-              style={{ color: primaryColor }}
-              className="text-[18px] lg:text-[40px] text-[#997e24] font-semibold  "
-            >
-              {xCard?.name}
-            </h3>
-            <p className="text-[16px] text-stone-400">{xCard?.date}</p>
-          </div>
-        </div>
+        
+      </div> */}
 
-        {/*  */}
-        <div className=" flex-1 flex flex-col  gap-8 bg-[#24242495] p-4 rounded text-[20px] font-light overflow-y-scroll">
-          <div className={`hidden lg:block`}>
-            <h3
-              style={{ color: primaryColor }}
-              className="text-[20px] lg:text-[40px] font-semibold  "
-            >
-              {xCard?.name}
-            </h3>
-            <p className="text-[16px] text-stone-400">{xCard?.date}</p>
-          </div>
-          <ul className="text-[16px] text-stone-400 flex flex-col gap-3">
-            {xCard?.info.map((item, i) => (
-              <li key={i} className="flex gap-2">
-                {" "}
-                - <p>{item}</p>{" "}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      {/* )} */}
-      {/* <div className=" rounded-full  h-[150px] w-[150px] relative antialiased">
-                <Image
-                  src={"/dev_picture.jpg"}
-                  alt="Dev's Picture"
-                  fill
-                  style={{ objectFit: "cover" }}
-                  className="bg-cyan-900 rounded-full"
-                />
-              </div> */}
-      {/* <div className=" text-center">
-                <h3 className={` uppercase text-[26px]`}> Afolabi Esther</h3>
-                <div className={``}>Creative Software Developer</div>
-              </div> */}
       {/*            
           <Link
             href="/Afolabi_Esther_Resume.pdf"
@@ -209,6 +189,7 @@ const expList = [
   {
     name: "Netware Innovative Labs",
     date: "April 2024 - Present",
+    role: "Frontend Developer",
     info: [
       "Contributed to translating high-fidelity Figma designs into functional and accessible user interfaces by collaborating with the Frontend Lead  UI designer using React, TailwindCSS and MUI, ensuring a consistent and enjoyable user interface across the application.",
       "Collaborated with the Frontend Lead to create reusable components using React & Typescript, cutting development time by 15%",
@@ -221,6 +202,7 @@ const expList = [
   {
     name: "Huygensoft Limited",
     date: "October 2022 - February 2024",
+    role: "Frontend Developer",
     info: [
       "Successfully translated high-fidelity Figma designs into functional and accessible user interfaces, improving user satisfaction and engagement.",
       "Developed landing pages for a SPA store, and other businesses using HTML,CSS, Bootstrap,SASS and JS.",
@@ -234,6 +216,7 @@ const expList = [
   {
     name: "Splitify",
     date: "June 2024",
+    role: "Backend Developer",
     info: [
       "This is a group project from Shecode Africa X FedEx academy cohort 1. I led backend development for Splitify, a MERN stack expense splitting application.",
       "Designed and implemented RESTful APIs to facilitate seamless communication between frontend and backend, enabling all core CRUD (Create, Read, Update, Delete) operations for expense and user management.",

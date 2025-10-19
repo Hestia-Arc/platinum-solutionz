@@ -1,13 +1,16 @@
 "use client";
 
 import {
+  LayoutDashboard,
   GalleryVerticalEnd,
+  ChartGantt,
+  HandPlatter,
+  LibraryBig,
   // Github,
   Home,
   Menu,
   // Linkedin,
   // Mail,
-  Search,
   User,
 } from "lucide-react";
 import Link from "next/link";
@@ -20,58 +23,56 @@ import Image from "next/image";
 
 function Header() {
   const pathname = usePathname();
-  const [sideMenuOpen, setSideMenuOpen] = useState(false);
+  const [sideMenuOpen, setSideMenuOpen] = useState(true);
 
   return (
     <div
-      className={` w-full md:h-full md:w-[14%] fixed top-0 left-0 border md:pl-[14px] md:py-12 tracking-wide transition-all duration-500 `}
+      className={`z-[999] w-full h-[12vh] text-[15px] px-5 md:px-24 border-t-[1px] border-p-dark-500/20 flex bg-p-dark-600 `}
     >
-      <div className="relative flex flex-row md:flex-col bg-white rounded-[2px]">
+      <div className="relative h-full w-full flex justify-between ">
         {/* l-screen logo */}
-        <div className=" h-[60px] overflow-hidden md:h-full flex md:flex-col-reverse items-center md:gap-2">
+        <div className="hidden h-[60px] pt-4 ">
           <button
-            className=" px-2 md:px-3"
+            className="hidden px-2 md:px-3"
             onClick={() => setSideMenuOpen(!sideMenuOpen)}
           >
             <Menu className="text-cyan-700 w-10" />
           </button>
 
-          {/* mobile */}
           <Image
             src="/Platinum-mb-logo.png"
             width={50}
             height={50}
             alt="logo"
-            className=" ml-[-12px] md:hidden"
+            className=" "
           />
 
           {/* lg */}
-          <Image
+          {/* <Image
             src="/Platinum-logo.png"
             width={150}
             height={150}
             alt="logo"
             className="hidden md:block"
-          />
+          /> */}
         </div>
 
         {/* l-screen nav */}
         <div
           style={{
-            fontSize: "14px",
             color: "rgba(255,255,255,.8)",
           }}
-          className=" hidden lg:flex flex-col gap-4 mt-6 mb-5"
+          className=" flex gap-3"
         >
           {items.map((item) => {
             return (
               <Link
                 key={item.title}
                 href={item.url}
-                className={` h-[40px] capitalize px-4 flex items-center gap-1 font-oswald text-[16px] ${
+                className={` h-[52px] capitalize px-4 pt-4 pb-1 flex items-center gap-1 font-oswald text-[15px] ${
                   pathname === item.url
-                    ? "text-white bg-cyan-700"
-                    : "text-cyan-700"
+                    ? "text-white bg-cyan-700 rounded-b-xs"
+                    : "text-p-white-100"
                 }`}
               >
                 <item.icon className="h-4 w-4" />
@@ -83,17 +84,43 @@ function Header() {
           {/* <div>&copy; {date} Platinum_Hestia</div> */}
         </div>
 
+        <div className="h-[52px] pt-4 flex items-center gap-1 text-primary ">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 28 28"
+            strokeWidth="1.5"
+            stroke="currentColor"
+            class="size-8"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"
+            />
+          </svg>
+
+          <div className="flex flex-col">
+            <div className="text-[11px]">Got a project?</div>
+            <a href="mailto:starafolab@gmail.com" className="text-p-white-100 ">
+              starafolab@gmail.com
+            </a>
+          </div>
+        </div>
+
         {/* mb btn */}
-        <div className=" md:hidden">
-          <button className="">Mail me</button>
+        <div className=" pr-3 hidden">
+          <button className=" text-cyan-800 font-oswald text-[16px]">
+            Starafolab@gmail.com
+          </button>
         </div>
 
         {/* mb nav */}
         {sideMenuOpen && (
-          <div className="absolute top-[80%] h-screen pr-10">
+          <div className="absolute top-[100%] z-[99999] h-screen">
             <div
               style={{
-                fontSize: "14px",
+                fontSize: "16px",
                 color: "rgba(255,255,255,.8)",
               }}
               className=" h-full w-full bg-white md:hidden lg:flex flex-col gap-4 pt-6 "
@@ -330,7 +357,7 @@ const items = [
   {
     title: "Home",
     url: "/",
-    icon: Home,
+    icon: LayoutDashboard,
   },
   {
     title: "About",
@@ -340,7 +367,7 @@ const items = [
   {
     title: "Experiences",
     url: "/experiences",
-    icon: User,
+    icon: ChartGantt,
   },
   {
     title: "Portfolio",
@@ -350,12 +377,12 @@ const items = [
   {
     title: "Services",
     url: "/services",
-    icon: Search,
+    icon: HandPlatter,
   },
   {
     title: "Resources",
     url: "/resources",
-    icon: Search,
+    icon: LibraryBig,
   },
 ];
 
