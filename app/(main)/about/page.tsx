@@ -3,7 +3,7 @@ import { GithubIcon, LinkedinIcon, X } from "lucide-react";
 import React from "react";
 
 const serviceStyle =
-  "h-[25%] flex justify-center items-center border-b-[1px] border-p-dark-700";
+  "h-[55px] md:h-[25%] flex justify-center items-center border-b-[1px] border-p-dark-700";
 
 const socialList = [
   { label: "Github", icon: GithubIcon, link: "" },
@@ -37,7 +37,7 @@ function page() {
   return (
     <div className="w-full h-full bg-p-dark-600 flex flex-col">
       {/* t */}
-      <div className="relative px-10 md:px-24 flex-1 ">
+      <div className="relative h-fit px-5 py-8 md:px-24 md:flex-1 ">
         <div
           style={{
             backgroundImage: `url(/mountain-bg.jpg)`,
@@ -51,10 +51,10 @@ function page() {
         </div>
         <div className="absolute inset-0 bg-p-dark-400/12" />
         {/* c-bg */}
-        <div className="relative h-full flex justify-between">
-          <div className="w-1/2 relative text-p-white-200 ">
-            <div className="absolute top-10 left-0 mr-20">
-              <div className=" bg-primary/88 px-[50px] py-14 rounded-[2px]">
+        <div className="relative h-full flex flex-col md:flex-row">
+          <div className="w-full md:w-1/2 relative text-p-white-200 ">
+            <div className="md:absolute md:top-10 md:left-0 md:mr-20">
+              <div className=" bg-primary/88 px-6 py-6 md:px-[50px] md:py-14 rounded-[2px]">
                 <h3 className=" font-oswald font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mb-5">
                   About...
                 </h3>
@@ -81,8 +81,8 @@ function page() {
             </div>
           </div>
 
-          <div className="h-full w-1/2 flex justify-center items-center">
-            <div className="hidden  items-center gap-2 h-full rounded-md w-[180px]">
+          <div className=" mt-5 md:mt-0 h-[120px] border-t-[1px] border-p-dark-400/50 md:border-none md:h-full w-full md:w-1/2 flex justify-center items-center">
+            <div className="flex items-center gap-2 h-full rounded-md w-[180px]">
               <h3 className="text-[52px] font-oswald text-center">3+</h3>
               <p className=" uppercase font-oswald text-[14px] tracking-wider">
                 Years Of <br />
@@ -94,8 +94,8 @@ function page() {
       </div>
 
       {/* d */}
-      <div className="w-full h-[300px] px-10 md:px-24 flex gap-1 justify-end">
-        <div className="w-[350px] py-9 ">
+      <div className="w-full pt-10 pb-20 md:pt-0 md:h-[300px] px-0 md:px-24 flex flex-col md:flex-row gap-1 md:justify-end">
+        <div className="w-[350px] px-5 py-9 ">
           <UiLine />
           <h4 className=" font-oswald text-[24px]">Skills</h4>
 
@@ -114,7 +114,7 @@ function page() {
             ))}
           </div>
         </div>
-        <div className="w-[250px] bg-[#242524]/50 cbase-text text-p-white-100/60">
+        <div className="w-full md:w-[250px] bg-[#242524]/50 cbase-text text-p-white-100/60">
           <div className={`${serviceStyle}`}>Frontend development</div>
           <div className={`${serviceStyle}`}>Backend development</div>
           <div className={`${serviceStyle}`}>Mobile development</div>

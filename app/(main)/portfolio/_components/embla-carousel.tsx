@@ -5,7 +5,10 @@ import {
   EmblaOptionsType,
 } from "embla-carousel";
 import { DotButton, useDotButton } from "./embla-dot-btn";
-import { PrevButton, NextButton, usePrevNextButtons } from "./embla-arrow-btns";
+import {
+  //  PrevButton, NextButton,
+  usePrevNextButtons,
+} from "./embla-arrow-btns";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 
@@ -35,10 +38,10 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
   }, [selectedIndex, setContent]);
 
   const {
-    prevBtnDisabled,
-    nextBtnDisabled,
-    onPrevButtonClick,
-    onNextButtonClick,
+    // prevBtnDisabled,
+    // nextBtnDisabled,
+    // onPrevButtonClick,
+    // onNextButtonClick,
   } = usePrevNextButtons(emblaApi);
 
   const setTweenFactor = useCallback((emblaApi: EmblaCarouselType) => {
@@ -98,12 +101,12 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
   }, [emblaApi, tweenOpacity, setTweenFactor]);
 
   return (
-    <section className={`  embla h-full w-full`}>
+    <section className={`embla h-full w-full`}>
       <div className="embla__viewport" ref={emblaRef}>
         <div className="embla__container gap-3">
           {slides.map((item, index) => (
             <div
-              className="embla__slide h-[250px] w-[300px] md:h-[500px]"
+              className="embla__slide h-[280px] w-[300px] md:h-[500px]"
               key={index}
             >
               {/* <div

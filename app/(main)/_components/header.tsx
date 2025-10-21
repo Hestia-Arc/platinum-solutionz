@@ -23,11 +23,11 @@ import Image from "next/image";
 
 function Header() {
   const pathname = usePathname();
-  const [sideMenuOpen, setSideMenuOpen] = useState(true);
+  const [sideMenuOpen, setSideMenuOpen] = useState(false);
 
   return (
     <div
-      className={`z-[999] w-full h-[12vh] text-[15px] px-5 md:px-24 border-t-[1px] border-p-dark-500/20 flex bg-p-dark-600 `}
+      className={`z-[999] w-full h-[65px] overflow-x-hidden text-[15px] px-5 md:px-24 border-t-[1px] border-p-dark-500/20 flex bg-p-dark-600 `}
     >
       <div className="relative h-full w-full flex justify-between ">
         {/* l-screen logo */}
@@ -91,7 +91,7 @@ function Header() {
             viewBox="0 0 28 28"
             strokeWidth="1.5"
             stroke="currentColor"
-            class="size-8"
+            className="size-8"
           >
             <path
               strokeLinecap="round"

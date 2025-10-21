@@ -48,10 +48,14 @@ function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body
-        className={` bg-p-dark-600 min-w-[320px] max-w-[1440px] mx-auto overflow-hidden h-screen 2xl:h-[700px] flex flex-col antialiased`}
+        className={`h-screen flex  min-w-[320px] max-w-[1440px] mx-auto 2xl:h-[700px] antialiased`}
       >
-        <main className=" h-[88vh]">{children}</main>
-        <Header />
+        <div className=" h-screen w-full bg-p-dark-600 flex flex-col">
+          <main className=" h-full w-full overflow-y-auto">{children}</main>
+          <div className="fixed bottom-0 right-0 left-0">
+            <Header />
+          </div>
+        </div>
       </body>
     </html>
   );
