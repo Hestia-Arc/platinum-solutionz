@@ -49,7 +49,7 @@ function Experiences() {
           backgroundSize: "cover",
           backgroundPosition: "center center",
         }}
-        className="w-full h-[500px] sm:h-full md:w-1/2 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
+        className="w-full h-[500px] sm:h-full md:w-1/2 text-p-white-100 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
       >
         <div>
           <div className="pr-[50px] ">
