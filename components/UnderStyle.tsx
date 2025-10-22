@@ -1,6 +1,5 @@
 import React from "react";
 import localFont from 'next/font/local'
-import { mont } from "@/resources/utils";
 
 export const myFont = localFont({ src: '../resources/my-font.ttf' })
 
@@ -27,7 +26,7 @@ function UnderStyle() {
           // color: "rgba(255,255,255,.8)",
           fontWeight: 600,
         }}        
-        className={`${mont.variable} font-[family-name:var(--font-mont)] leading-10  text-[30px] tracking-widest  absolute bottom-[-46%] right-[2%]  px-3 py-2 text-cyan-600 `}
+        className={` leading-10  text-[30px] tracking-widest  absolute bottom-[-46%] right-[2%]  px-3 py-2 text-cyan-600 `}
       >
         Frontend Developer
       </div>

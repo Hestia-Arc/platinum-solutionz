@@ -1,3 +1,5 @@
+"use client";
+
 import { resourceData } from "@/resources/data";
 import { primaryColor } from "@/resources/utils";
 import { Link as Linkup } from "lucide-react";
@@ -21,7 +23,7 @@ function Resources() {
   };
 
   return (
-    <div className="flex pt-10 lg:pt-16 pb-3 px-4 lg:px-12 z-[9999999] overflow-y-scroll">
+    <div className="flex h-full w-full md:px-12 z-[9999999] overflow-y-scroll">
       <div className="flex lg:flex-row flex-col gap-2 w-full  ">
         {" "}
         {/* list */}
