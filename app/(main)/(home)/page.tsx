@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div
-      className={` relative h-full w-full bg-p-dark-600 flex flex-col px-3 md:px-24`}
+      className={` relative h-full w-full bg-[#323232] flex flex-col px-3 md:px-24`}
     >
       <div
         style={{
@@ -26,11 +26,11 @@ export default function Home() {
       >
         {" "}
       </div>
-      <div className="absolute inset-0 bg-p-dark-600/98" />
+      <div className="absolute inset-0 bg-[#323232]/98" />
       {/* c-bg */}
       <div className="absolute top-0 bottom-0 left-10 md:left-24 bg-primary/60 w-[2px]"></div>
 
-      <div className="flex flex-col">
+      <div className="relative flex flex-col">
         {/* t */}
         <div className="relative pt-16 md:pt-20 flex justify-end">
           <div className="absolute top-0 bottom-0 right-0 bg-primary/20 w-[80px] md:w-[100px]"></div>
@@ -43,7 +43,7 @@ export default function Home() {
 
         {/* b */}
         <div className="mt-20 flex w-fit p-2 sm:ml-[-20px] z-[99]">
-          <div className="bg-p-dark-600/98 w-[30px] h-full"></div>
+          <div className="bg-[#323232]/98 w-[30px] h-full"></div>
           <div className=" ml-[-30px] md:ml-[-40px]">
             <div className=" flex gap-[4px]">
               <h2
