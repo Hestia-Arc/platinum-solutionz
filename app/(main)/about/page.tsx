@@ -7,9 +7,13 @@ const serviceStyle =
   "h-[55px] md:h-[25%] flex justify-center items-center border-b-[1px] border-p-dark-700";
 
 const socialList = [
-  { label: "Github", icon: GithubIcon, link: "" },
-  { label: "LinkedIn", icon: LinkedinIcon, link: "" },
-  { label: "X", icon: X, link: "" },
+  { label: "Github", icon: GithubIcon, link: "https://github.com/Hestia-Arc" },
+  {
+    label: "LinkedIn",
+    icon: LinkedinIcon,
+    link: "https://www.linkedin.com/in/hestiaarc00",
+  },
+  { label: "X", icon: X, link: "https://twitter.com/arc_hestia00" },
 ];
 
 type SocialInfo = {
@@ -25,7 +29,7 @@ const SocialCard = ({ info }: { info: SocialInfo }) => {
     <div className="flex flex-col gap-1 items-center">
       <a
         href={link}
-        className="h-[50px] w-[50px] bg-p-white-100 rounded-full flex justify-center items-center"
+        className="h-[50px] w-[50px] bg-p-white-100 hover:bg-p-white-100/80 rounded-full flex justify-center items-center"
       >
         {Icon ? <Icon className=" text-p-dark-700" /> : null}
       </a>
