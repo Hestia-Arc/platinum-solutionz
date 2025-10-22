@@ -49,7 +49,7 @@ function Experiences() {
           backgroundSize: "cover",
           backgroundPosition: "center center",
         }}
-        className="w-full h-fit md:w-1/2 inset-0 pl-10 md:pl-20 flex items-center justify-end "
+        className="w-full h-[500px] sm:h-full md:w-1/2 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
       >
         <div>
           <div className="pr-[50px] ">
@@ -167,20 +167,6 @@ function Experiences() {
 
         
       </div> */}
-
-      {/*            
-          <Link
-            href="/Afolabi_Esther_Resume.pdf"
-            download="Esther's Cv"
-            style={{ width: "100%" }}
-          >
-            <button
-              className="h-[42px] w-full mt-1 rounded uppercase hover:bg-[#6B874850] hover:text-gray-300"
-              style={{ backgroundColor: primaryColor }}
-            >
-              download Resume
-            </button>
-          </Link>{" "} */}
     </div>
   );
 }

@@ -52,7 +52,7 @@ function RootLayout({ children }: { children: React.ReactNode }) {
       >
         <div className=" h-screen w-full bg-p-dark-600 flex flex-col">
           <main className=" h-full w-full overflow-y-auto">{children}</main>
-          <div className="fixed bottom-0 right-0 left-0">
+          <div className="fixed bottom-0 right-0 left-0 z-[999999]">
             <Header />
           </div>
         </div>

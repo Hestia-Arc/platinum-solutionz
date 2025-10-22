@@ -1,5 +1,6 @@
 import UiLine from "@/components/ui-line";
-import { GithubIcon, LinkedinIcon, X } from "lucide-react";
+import { FileDownIcon, GithubIcon, LinkedinIcon, X } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 const serviceStyle =
@@ -37,7 +38,7 @@ function page() {
   return (
     <div className="w-full h-full bg-p-dark-600 flex flex-col">
       {/* t */}
-      <div className="relative h-fit px-5 py-8 md:px-24 md:flex-1 ">
+      <div className="relative sm:h-[500px] md:h-[300px] lg:h-[320px] px-5 py-8 md:px-16 lg:px-24  ">
         <div
           style={{
             backgroundImage: `url(/mountain-bg.jpg)`,
@@ -71,12 +72,28 @@ function page() {
                 </div>
               </div>
 
-              <div className="mt-8 pl-1 flex gap-4">
-                {socialList?.map((item, i) => (
-                  <div key={i}>
-                    <SocialCard info={item} />
-                  </div>
-                ))}
+              <div className="w-full mt-8 pl-1 flex justify-between">
+                <div className=" flex gap-4">
+                  {socialList?.map((item, i) => (
+                    <div key={i}>
+                      <SocialCard info={item} />
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <Link
+                    href="/Afolabi_Esther_Resume.pdf"
+                    download="Esther's Cv"
+                    style={{ width: "100%" }}
+                    className="flex items-center gap-1"
+                  >
+                    <FileDownIcon className="hidden sm:block" />
+                    <button className="h-[42px] cbase-text w-fit mt-1 !text-[14px] hover:text-primary/50">
+                      Download Resume
+                    </button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -94,31 +111,35 @@ function page() {
       </div>
 
       {/* d */}
-      <div className="w-full pt-10 pb-20 md:pt-0 md:h-[300px] px-0 md:px-24 flex flex-col md:flex-row gap-1 md:justify-end">
-        <div className="w-[350px] px-5 py-9 ">
-          <UiLine />
-          <h4 className=" font-oswald text-[24px]">Skills</h4>
+      <div className="w-full pt-5 sm:pt-0 h-[300px] px-0 md:px-24 flex flex-col md:flex-row ">
+        <div className="w-1/2"></div>
 
-          <div className="flex flex-col gap-2 cbase-text mt-4">
-            {[
-              "Typescript",
-              "React",
-              "Nestjs",
-              "Prisma ORM",
-              "TailwindCSS",
-              "Shadcn UI",
-            ]?.map((item, i) => (
-              <div key={i} className="">
-                {item}
-              </div>
-            ))}
+        <div className="md:w-1/2 px-5  pb-20 md:pb-0 md:px-0 flex flex-col sm:flex-row justify-between ">
+          <div className="w-[60%] pr-5 py-9 ">
+            <UiLine />
+            <h4 className=" font-oswald text-[24px]">Skills</h4>
+
+            <div className="flex flex-col gap-2 cbase-text mt-4">
+              {[
+                "Typescript",
+                "React",
+                "Nestjs",
+                "Prisma ORM",
+                "TailwindCSS",
+                "Shadcn UI",
+              ]?.map((item, i) => (
+                <div key={i} className="">
+                  {item}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="w-full md:w-[250px] bg-[#242524]/50 cbase-text text-p-white-100/60">
-          <div className={`${serviceStyle}`}>Frontend development</div>
-          <div className={`${serviceStyle}`}>Backend development</div>
-          <div className={`${serviceStyle}`}>Mobile development</div>
-          <div className={`${serviceStyle}`}>AI & Machine Learning</div>
+          <div className="w-full sm:w-[200px] bg-[#242524]/50 cbase-text text-p-white-100/60">
+            <div className={`${serviceStyle}`}>Frontend development</div>
+            <div className={`${serviceStyle}`}>Backend development</div>
+            <div className={`${serviceStyle}`}>Mobile development</div>
+            <div className={`${serviceStyle}`}>AI & Machine Learning</div>
+          </div>
         </div>
       </div>
     </div>

@@ -123,13 +123,13 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               <Image
                 // width={100}
                 // height={100}
-                className="embla__slide__img  object-fill object-top rounded-xs"
+                className="embla__slide__img  object-fill rounded-xs"
                 fill
                 // objectFit="cover"
                 src={item}
                 alt="Your alt text"
               />
-              <p>{index + 1}</p>
+              {/* <p>{index + 1}</p> */}
             </div>
           ))}
         </div>

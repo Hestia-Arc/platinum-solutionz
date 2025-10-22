@@ -12,13 +12,28 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className={` h-full w-full bg-p-dark-600 flex flex-col px-3 md:px-24`}>
+    <div
+      className={` relative h-full w-full bg-p-dark-600 flex flex-col px-3 md:px-24`}
+    >
+      <div
+        style={{
+          backgroundImage: `url(/workspace-bg.jpg)`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "bottom center",
+        }}
+        className=" absolute inset-0"
+      >
+        {" "}
+      </div>
+      <div className="absolute inset-0 bg-p-dark-600/98" />
+      {/* c-bg */}
       <div className="absolute top-0 bottom-0 left-10 md:left-24 bg-primary/60 w-[2px]"></div>
 
       <div className="flex flex-col">
         {/* t */}
-        <div className="relative pt-10 md:pt-20 flex justify-end">
-          <div className="absolute top-0 bottom-0 right-0 bg-primary/20 w-[60px] md:w-[100px]"></div>
+        <div className="relative pt-16 md:pt-20 flex justify-end">
+          <div className="absolute top-0 bottom-0 right-0 bg-primary/20 w-[80px] md:w-[100px]"></div>
 
           <p className={`cbase-text w-[80%] md:w-[40%] `}>
             I specialize in developing websites and web applications that bridge
@@ -27,16 +42,22 @@ export default function Home() {
         </div>
 
         {/* b */}
-        <div className="mt-20 bg-p-dark-600 p-2 ml-[-20px] z-[999999999]">
-          <div className=" flex gap-[4px]">
-            <h2
-              className={`  text-[#f2f2f2] font-marcellus text-[45px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
-            >
-              Software
-            </h2>
-            <div className="mt-[62px] w-3 h-3 bg-primary"></div>
-          </div>
+        <div className="mt-20 flex w-fit p-2 sm:ml-[-20px] z-[99]">
+          <div className="bg-p-dark-600/98 w-[30px] h-full"></div>
+          <div className=" ml-[-30px] md:ml-[-40px]">
+            <div className=" flex gap-[4px]">
+              <h2
+                className={`  text-[#f2f2f2] font-marcellus text-[45px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
+              >
+                Software
+              </h2>
+              {/* <div className="mt-[62px] w-3 h-3 bg-primary"></div> */}
+            </div>
 
+            <h3 className=" text-[#f2f2f2] font-oswald text-[45px] md:text-[75px] capitalize font-semibold leading-tight -tracking-wide">
+              Development
+            </h3>
+          </div>
           {/* <h4 className=" font-mont text-md tracking-wider uppercase">
               Hello, I&apos;m
             </h4>
@@ -46,7 +67,7 @@ export default function Home() {
               Esther
             </h2> */}
 
-          <div className=" flex flex-col gap-8">
+          {/* <div className=" flex flex-col gap-8">
             <div className="r-wrapper w-fit h-[120px] overflow-hidden flex items-center justify-center">
               <ul className="r-words text-[#f2f2f2] font-oswald text-[45px] md:text-[75px] capitalize font-semibold leading-tight -tracking-wide">
                 <li>Development</li>
@@ -55,7 +76,7 @@ export default function Home() {
                 <li>Engineering</li>
               </ul>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* <a

@@ -21,7 +21,7 @@ export const projects: IProjectProps[] = [
   {
     id: 1,
     title: "Cr-Cycle AI-Powered CRM",
-    img: "/p-cr-cycle.png",
+    img: "/p-cr-crm.png",
     link: "https://cr-cycle-crm.vercel.app/",
     desc: "An AI-powered real estate crm.(in development mode). ",
     stack: [
@@ -31,15 +31,15 @@ export const projects: IProjectProps[] = [
     api: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
     type: "web app",
   },
-  {
-    id: 2,
-    title: "Recykle Naija",
-    img: "/Weather-Application.resized.png",
-    link: "",
-    desc: "A gamify recycling app(3mtt hackathon project)",
-    stack: ["React-Native, Expo, Mobx, Tanstack Query, TailwindCSS"],
-    type: "mobile app",
-  },
+  // {
+  //   id: 2,
+  //   title: "Recykle Naija",
+  //   img: "/Weather-Application.resized.png",
+  //   link: "",
+  //   desc: "A gamify recycling app(3mtt hackathon project)",
+  //   stack: ["React-Native, Expo, Mobx, Tanstack Query, TailwindCSS"],
+  //   type: "mobile app",
+  // },
   {
     id: 3,
     title: "Icon Legal",
@@ -110,14 +110,14 @@ export const projects: IProjectProps[] = [
   //   stack: ["wordpress"],
   //   type: "wordpress",
   // },
-  {
-    id: 8,
-    title: "Cyesiscare",
-    img: "/p-cyesiscare.png",
-    link: "https://cyesiscare.com",
-    stack: ["wordpress"],
-    type: "wordpress",
-  },
+  // {
+  //   id: 8,
+  //   title: "Cyesiscare",
+  //   img: "/p-cyesiscare.png",
+  //   link: "https://cyesiscare.com",
+  //   stack: ["wordpress"],
+  //   type: "wordpress",
+  // },
 
   // {
   //   id: 4,

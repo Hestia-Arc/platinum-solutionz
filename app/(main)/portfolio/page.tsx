@@ -1,9 +1,8 @@
 "use client";
 
-import { Link } from "lucide-react";
+import { Link2Icon } from "lucide-react";
 import React, { useState } from "react";
 import { projects as initialProjects } from "@/resources/data";
-import { primaryColor } from "@/resources/utils";
 import EmblaCarousel from "./_components/embla-carousel";
 import { EmblaOptionsType } from "embla-carousel";
 import UiLine from "@/components/ui-line";
@@ -40,13 +39,13 @@ function Projects() {
       className={` w-full h-full bg-p-dark-600 flex flex-col md:flex-row px-0 md:px-24 cbase-text `}
     >
       <div className="flex flex-col-reverse gap-5 justify-between md:flex-row w-full h-full overflow-y-auto">
-        <div className="w-full h-fit md:w-1/2 flex flex-col px-5 md:px-0 md:pr-14">
-          <div className=" w-full h-full pt-2 pb-16 md:pt-16 md:pb-16 flex flex-col justify-between">
+        <div className="w-full h-[45%] md:h-full md:w-1/2 pt-2 pb-16 md:pt-16 md:pb-16 flex flex-col px-5 md:px-0 md:pr-14">
+          <div className=" w-full h-full flex flex-col justify-between">
             <div>
               <h6 className=" w-fit text-[12px] text-primary uppercase font-oswald ">
                 {selected?.type}
               </h6>
-              <div className="flex items-end w-[60%] mb-2 md:mb-7 ">
+              <div className=" inline-flex items-center sm:w-[80%] mb-4 md:mb-5 ">
                 <h3
                   className={`font-oswald leading-8 md:leading-12 text-[24px] capitalize lg:text-[40px] tracking-wide h-fit`}
                 >
@@ -57,14 +56,14 @@ function Projects() {
                   href={selected?.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="-mt-2 "
+                  className=" ml-2 mt-1"
                 >
                   {" "}
-                  <Link color={primaryColor} className="  h-4 w-4" />
+                  <Link2Icon className=" text-primary h-6 w-8" />
                 </a>
               </div>
 
-              <p className=" mt-1 md:mt-3 opacity-90">
+              <p className=" mt-1 opacity-90">
                 {selected?.desc}
                 {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
@@ -82,7 +81,8 @@ function Projects() {
 
               </div> */}
             </div>
-            <div>
+
+            <div className="pb-10 sm:pb-16">
               <div className="md:w-1/2 cbase-text !text-[15px] min-h-[50px]">
                 <UiLine />
                 {selected?.stack}
