@@ -45,8 +45,8 @@ function Header() {
                     }}
                     className={` h-[50px] ${
                       items?.length - 1 !== i && "border-b-[1px] "
-                    } border-p-dark-500/50 capitalize px-4 flex items-center gap-1 font-oswald text-[16px] ${
-                      pathname === item.url ? "text-white bg-cyan-700" : ""
+                    } border-p-dark-500/50 capitalize px-4 flex items-center gap-1 font-oswald text-white text-[16px] ${
+                      pathname === item.url ? "bg-cyan-700" : ""
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -62,7 +62,7 @@ function Header() {
       </AnimatePresence>
 
       <div
-        className={`z-[999] w-full h-[65px] overflow-x-hidden text-[15px] px-5 md:px-24 border-t-[1px] border-p-dark-500/20 flex bg-p-dark-600 `}
+        className={`z-[999] w-full h-[65px] overflow-x-hidden text-[15px] px-1 md:px-24 border-t-[1px] border-p-dark-500/20 flex bg-p-dark-600 `}
       >
         <div className="h-full w-full flex justify-between ">
           {/* l-screen nav */}
@@ -93,7 +93,7 @@ function Header() {
           {/* m-nav */}
           <div className="flex items-center gap-1 md:hidden ">
             <button className="" onClick={() => setMenuOpen(!menuOpen)}>
-              <Menu className=" w-10" />
+              <Menu className=" w-10 text-[#fefffe]" />
             </button>
 
             <div
@@ -124,7 +124,7 @@ function Header() {
               <div className="text-[11px]">Got a project?</div>
               <a
                 href="mailto:starafolab@gmail.com"
-                className="text-p-white-100 "
+                className="text-p-white-100 text-[14px] "
               >
                 starafolab@gmail.com
               </a>
