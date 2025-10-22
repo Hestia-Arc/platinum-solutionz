@@ -15,7 +15,7 @@ export default function Home() {
     <div
       className={` relative h-full w-full bg-[#323232] flex flex-col px-3 md:px-24`}
     >
-      <div
+      {/* <div
         style={{
           backgroundImage: `url(/workspace-bg.jpg)`,
           backgroundRepeat: "no-repeat",
@@ -26,7 +26,7 @@ export default function Home() {
       >
         {" "}
       </div>
-      <div className="absolute inset-0 bg-[#323232]/98" />
+      <div className="absolute inset-0 bg-[#323232]/98" /> */}
       {/* c-bg */}
       <div className="absolute top-0 bottom-0 left-10 md:left-24 bg-primary/60 w-[2px]"></div>
 
@@ -43,7 +43,7 @@ export default function Home() {
 
         {/* b */}
         <div className="mt-20 flex w-fit p-2 sm:ml-[-20px] z-[99]">
-          <div className="bg-[#323232]/98 w-[30px] h-full"></div>
+          <div className="bg-[#32323298] w-[30px] h-full"></div>
           <div className=" ml-[-30px] md:ml-[-40px]">
             <div className=" flex gap-[4px]">
               <h2

@@ -40,7 +40,7 @@ const SocialCard = ({ info }: { info: SocialInfo }) => {
 
 function page() {
   return (
-    <div className="w-full h-full bg-p-dark-600 flex flex-col">
+    <div className="w-full h-full text-p-white-100 bg-p-dark-600 flex flex-col">
       {/* t */}
       <div className="relative sm:h-[500px] md:h-[300px] lg:h-[320px] px-5 py-8 md:px-16 lg:px-24  ">
         <div
@@ -94,7 +94,7 @@ function page() {
                   >
                     <FileDownIcon className="hidden sm:block" />
                     <button className="h-[42px] cbase-text w-fit mt-1 !text-[14px] hover:text-primary/50">
-                      Download Resume
+                      Download <br className="block sm:hidden" /> Resume
                     </button>
                   </Link>
                 </div>
