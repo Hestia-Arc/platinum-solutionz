@@ -47,7 +47,7 @@ function Experiences() {
           backgroundImage: `url(/mountain-bg.jpg)`,
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
-          backgroundPosition: "center center",
+          backgroundPosition: "top right",
         }}
         className="w-full h-[500px] sm:h-full md:w-1/2 text-p-white-100 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
       >
