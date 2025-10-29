@@ -65,9 +65,10 @@ function page() {
                 </h3>
                 <div className="pl-1">
                   <p className="cbase-text mb-4">
-                    As a driven and detail-oriented software developer, adept in
-                    building modern, responsive UI and functional web solutions
-                    that deliver on your specific needs.
+                    As a driven and detail-oriented software developer
+                    (frontend-heavy), adept in building modern, responsive UI
+                    and functional web solutions that deliver on your specific
+                    needs.
                   </p>
                   <p className="cbase-text">
                     I leverage my experience in building intuitive web
@@ -103,13 +104,13 @@ function page() {
           </div>
 
           <div className=" mt-5 md:mt-0 h-[120px] border-t-[1px] border-p-dark-400/50 md:border-none md:h-full w-full md:w-1/2 flex justify-center items-center">
-            <div className="flex items-center gap-2 h-full rounded-md w-[180px]">
+            {/* <div className="flex items-center gap-2 h-full rounded-md w-[180px]">
               <h3 className="text-[52px] font-oswald text-center">3+</h3>
               <p className=" uppercase font-oswald text-[14px] tracking-wider">
                 Years Of <br />
                 Experience
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -118,31 +119,74 @@ function page() {
       <div className="w-full pt-5 sm:pt-0 h-[300px] px-0 md:px-24 flex flex-col md:flex-row ">
         <div className="w-1/2"></div>
 
-        <div className="md:w-1/2 px-5  pb-20 md:pb-0 md:px-0 flex flex-col sm:flex-row justify-between ">
-          <div className="w-[60%] pr-5 py-9 ">
-            <UiLine />
-            <h4 className=" font-oswald text-[24px]">Skills</h4>
+        <div className="w-full md:w-1/2 px-5  pb-20 md:pb-0 md:px-0 flex flex-col sm:flex-row justify-between ">
+          <div className="w-full md:w-[60%] pr-5 py-9 ">
+            {/* fr */}
+            <div>
+              <div className="flex items-center gap-2">
+                <UiLine />
+                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
+                  Frontend
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2 cbase-text mt-2">
+                {[
+                  "Typescript",
+                  "React",
+                  "Next.js",
+                  "TailwindCSS",
+                  "Shadcn UI",
+                  "MUI",
+                  "React-Native",
+                ]?.map((item, i) => (
+                  <div key={i} className="">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-            <div className="flex flex-col gap-2 cbase-text mt-4">
-              {[
-                "Typescript",
-                "React",
-                "Nestjs",
-                "Prisma ORM",
-                "TailwindCSS",
-                "Shadcn UI",
-              ]?.map((item, i) => (
-                <div key={i} className="">
-                  {item}
-                </div>
-              ))}
+            {/* bk */}
+            <div className=" mt-5">
+              <div className="flex items-center gap-2">
+                <UiLine />
+                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
+                  Backend
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2 cbase-text mt-2">
+                {["Node.js", "PostgreSQL", "Nest.js", "Prisma ORM"]?.map(
+                  (item, i) => (
+                    <div key={i} className="">
+                      {item}
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+
+            {/* tls */}
+            <div className=" mt-5">
+              <div className="flex items-center gap-2">
+                <UiLine />
+                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
+                  Tools
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2 cbase-text mt-2">
+                {["Git", "Github", "Figma"]?.map((item, i) => (
+                  <div key={i} className="">
+                    {item}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <div className="w-full sm:w-[200px] bg-[#242524]/50 cbase-text text-p-white-100/60">
-            <div className={`${serviceStyle}`}>Frontend development</div>
-            <div className={`${serviceStyle}`}>Backend development</div>
-            <div className={`${serviceStyle}`}>Mobile development</div>
-            <div className={`${serviceStyle}`}>AI & Machine Learning</div>
+            <div className={`${serviceStyle}`}>Software architecture</div>
+            <div className={`${serviceStyle}`}>Design Principles</div>
+            <div className={`${serviceStyle}`}>TDD</div>
+            {/* <div className={`${serviceStyle}`}>AI & Machine Learning</div> */}
           </div>
         </div>
       </div>

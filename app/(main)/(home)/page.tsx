@@ -24,11 +24,10 @@ export default function Home() {
         }}
         className=" absolute inset-0"
       >
-        {" "}
       </div>
-      <div className="absolute inset-0 bg-[#323232]/98" /> */}
+      <div className="absolute inset-0 bg-[#111111] mix-blend-hard-light " /> */}
       {/* c-bg */}
-      <div className="absolute top-0 bottom-0 left-10 md:left-24 bg-primary/60 w-[2px]"></div>
+      <div className="absolute top-0 bottom-0 left-12 md:left-24 bg-primary/60 w-[1.5px]"></div>
 
       <div className="relative flex flex-col">
         {/* t */}
@@ -43,20 +42,20 @@ export default function Home() {
 
         {/* b */}
         <div className="mt-20 flex w-fit p-2 sm:ml-[-20px] z-[99]">
-          <div className="bg-[#32323298] w-[30px] h-full"></div>
-          <div className=" ml-[-30px] md:ml-[-40px]">
+          {/* <div className="bg-p-dark-700 w-[30px] h-full"></div> */}
+          <div className=" bg-p-dark-600 py-8 ml-[-5px] sm:ml-[-30px] ">
             <div className=" flex gap-[4px]">
               <h2
-                className={`  text-[#f2f2f2] font-marcellus text-[45px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
+                className={`  text-[#f2f2f2] font-marcellus text-[40px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
               >
-                Software
+                Afolabi Esther
               </h2>
               {/* <div className="mt-[62px] w-3 h-3 bg-primary"></div> */}
             </div>
 
-            <h3 className=" text-[#f2f2f2] font-oswald text-[45px] md:text-[75px] capitalize font-semibold leading-tight -tracking-wide">
-              Development
-            </h3>
+            <h5 className=" text-p-dark-400/60 font-manrope text-[18px] sm:text-[24px] capitalize font-medium leading-tight tracking-tight">
+              Software Developer
+            </h5>
           </div>
           {/* <h4 className=" font-mont text-md tracking-wider uppercase">
               Hello, I&apos;m
