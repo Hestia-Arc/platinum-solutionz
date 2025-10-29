@@ -25,7 +25,7 @@ function Portfolio() {
                 </h6>
                 <div className=" inline-flex items-center sm:w-[80%] mb-4 md:mb-5 ">
                   <h3
-                    className={`font-oswald leading-8 md:leading-12 text-[24px] capitalize lg:text-[32px] tracking-wide h-fit`}
+                    className={`font-oswald text-p-white-200 leading-8 md:leading-12 text-[24px] capitalize lg:text-[32px] tracking-wide h-fit`}
                   >
                     {selected?.title}
                   </h3>
@@ -41,7 +41,7 @@ function Portfolio() {
                   </a>
                 </div>
 
-                <p className=" mt-1 opacity-90">
+                <p className=" text-p-white-200 mt-1 opacity-90">
                   {selected?.desc}
                   {/* {selected?.desc?.length > 30
                         ? selected?.desc?.slice(0, 30) + "..."
