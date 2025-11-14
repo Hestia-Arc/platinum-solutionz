@@ -1,5 +1,6 @@
 "use client";
 
+import { dmMono } from "@/resources/fonts";
 import { useState } from "react";
 
 function Experiences() {
@@ -9,13 +10,13 @@ function Experiences() {
 
   return (
     <div
-      className={` w-full h-full flex flex-col-reverse md:flex-row md:pl-24 bg-p-dark-600`}
+      className={` ${dmMono.className} w-full h-full flex flex-col-reverse md:flex-row md:pl-24 bg-p-dark-600`}
     >
       <div className="w-full h-[50%]  md:w-1/2 md:pr-20">
         <div className="mx-5 my-14 pb-20 md:pb-0 md:mx-0 ">
           <div>
             <div className="flex items-center gap-3 ">
-              <h6 className=" w-fit text-[12px] text-primary capitalize font-oswald ">
+              <h6 className=" w-fit text-[12px] text-primary capitalize  ">
                 {xCard?.role}
               </h6>
               <p className="text-[14px] font-oswald text-p-dark-500">
@@ -28,7 +29,7 @@ function Experiences() {
             </h3>
           </div>
 
-          <div className="pl-1">
+          <div className="pl-1 h-[400px] overflow-y-auto">
             <ul className="cbase-text flex flex-col gap-3">
               {xCard?.info.map((item, i) => (
                 <li key={i} className="flex gap-2">
@@ -53,10 +54,10 @@ function Experiences() {
       >
         <div>
           <div className="pr-[50px] ">
-            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]">
+            {/* <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]">
               Work
-            </h3>
-            <h3 className=" text-right font-oswald font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mt-[-14px] mb-3 md:mb-5">
+            </h3> */}
+            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]  mb-1 md:mb-1">
               Experience
             </h3>
             {/* <p className="cbase-text">
@@ -71,7 +72,7 @@ function Experiences() {
                 return (
                   <button
                     key={i}
-                    className={`h-[52px] w-full  font-oswald flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
+                    className={`h-[52px] w-full flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
                       item?.name === xCard?.name
                         ? "bg-p-white-200 text-primary"
                         : ""

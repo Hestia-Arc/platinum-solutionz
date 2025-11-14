@@ -319,7 +319,7 @@ body {
     @apply !h-[42px] !text-[14px] lg:!h-[54px] lg:!text-[15px] tracking-wide !text-nowrap uppercase !font-poppins flex items-center justify-center !rounded-[3px] !bg-white !text-primary !w-fit !py-4 !px-8 mt-[30px];
   }
   .cbase-text {
-    @apply text-[16px] lg:text-[16px] text-p-white-100 font-normal tracking-wide font-manrope;
+    @apply text-[16px] lg:text-[16px] text-p-white-100 font-normal leading-6;
   }
 }
 

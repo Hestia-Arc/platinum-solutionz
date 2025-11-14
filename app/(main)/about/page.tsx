@@ -1,10 +1,11 @@
 import UiLine from "@/components/ui-line";
+import { dmMono } from "@/resources/fonts";
 import { FileDownIcon, GithubIcon, LinkedinIcon, X } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
 const serviceStyle =
-  "h-[55px] md:h-[25%] flex justify-center items-center border-b-[1px] border-p-dark-700";
+  "h-[55px] md:h-[25%] flex justify-center items-center text-center border-b-[1px] border-p-dark-700";
 
 const socialList = [
   { label: "Github", icon: GithubIcon, link: "https://github.com/Hestia-Arc" },
@@ -40,9 +41,11 @@ const SocialCard = ({ info }: { info: SocialInfo }) => {
 
 function page() {
   return (
-    <div className="w-full h-full text-p-white-100 bg-p-dark-600 flex flex-col">
+    <div
+      className={` ${dmMono.className} w-full h-full text-p-white-100 bg-p-dark-600 flex flex-col`}
+    >
       {/* t */}
-      <div className="relative sm:h-[500px] md:h-[300px] lg:h-[320px] px-5 py-8 md:px-16 lg:px-24  ">
+      <div className="relative sm:h-[500px] md:h-[300px] lg:h-[320px] px-5 py-5 md:px-16 lg:px-24  ">
         <div
           style={{
             backgroundImage: `url(/mountain-bg.jpg)`,
@@ -58,7 +61,7 @@ function page() {
         {/* c-bg */}
         <div className="relative h-full flex flex-col md:flex-row">
           <div className="w-full md:w-1/2 relative text-p-white-200 ">
-            <div className="md:absolute md:top-10 md:left-0 md:mr-20">
+            <div className="md:absolute md:top-1 md:left-0 md:mr-20">
               <div className=" bg-primary/88 px-6 py-6 md:px-[50px] md:py-14 rounded-[2px]">
                 <h3 className=" font-oswald font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mb-5">
                   About...
@@ -120,12 +123,12 @@ function page() {
         <div className="w-1/2"></div>
 
         <div className="w-full md:w-1/2 px-5  pb-20 md:pb-0 md:px-0 flex flex-col sm:flex-row justify-between ">
-          <div className="w-full md:w-[60%] pr-5 py-9 ">
+          <div className="w-full md:w-[80%] pr-1 py-9 ">
             {/* fr */}
             <div>
               <div className="flex items-center gap-2">
                 <UiLine />
-                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
+                <h4 className=" -mt-3  text-[14px] text-p-dark-500">
                   Frontend
                 </h4>
               </div>
@@ -135,7 +138,7 @@ function page() {
                   "React",
                   "Next.js",
                   "TailwindCSS",
-                  "Shadcn UI",
+                  "Shadcn-UI",
                   "MUI",
                   "React-Native",
                 ]?.map((item, i) => (
@@ -150,9 +153,7 @@ function page() {
             <div className=" mt-5">
               <div className="flex items-center gap-2">
                 <UiLine />
-                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
-                  Backend
-                </h4>
+                <h4 className=" -mt-3  text-[14px] text-p-dark-500">Backend</h4>
               </div>
               <div className="flex flex-wrap gap-2 cbase-text mt-2">
                 {["Node.js", "PostgreSQL", "Nest.js", "Prisma ORM"]?.map(
@@ -169,9 +170,7 @@ function page() {
             <div className=" mt-5">
               <div className="flex items-center gap-2">
                 <UiLine />
-                <h4 className=" -mt-3 font-oswald text-[14px] text-p-dark-500">
-                  Tools
-                </h4>
+                <h4 className=" -mt-3  text-[14px] text-p-dark-500">Tools</h4>
               </div>
               <div className="flex flex-wrap gap-2 cbase-text mt-2">
                 {["Git", "Github", "Figma"]?.map((item, i) => (
@@ -182,9 +181,14 @@ function page() {
               </div>
             </div>
           </div>
-          <div className="w-full sm:w-[200px] bg-[#242524]/50 cbase-text text-p-white-100/60">
-            <div className={`${serviceStyle}`}>Software architecture</div>
-            <div className={`${serviceStyle}`}>Design Principles</div>
+          <div className="w-full sm:w-[180px] bg-[#242524]/50 cbase-text text-p-white-100/60">
+            <div className={`${serviceStyle}`}>
+              Software
+              <br className=" hidden sm:block" /> architecture
+            </div>
+            <div className={`${serviceStyle}`}>
+              Design <br className=" hidden sm:block" /> Principles
+            </div>
             <div className={`${serviceStyle}`}>TDD</div>
             {/* <div className={`${serviceStyle}`}>AI & Machine Learning</div> */}
           </div>

@@ -14,6 +14,7 @@ import React, { useState } from "react";
 
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { dmMono } from "@/resources/fonts";
 
 function Header() {
   const pathname = usePathname();
@@ -77,7 +78,9 @@ function Header() {
                 <Link
                   key={item.title}
                   href={item.url}
-                  className={` h-[52px] capitalize px-4 pt-4 pb-1 flex items-center gap-1 font-oswald text-[15px] ${
+                  className={` h-[52px] px-4 pt-4 pb-1 flex items-center gap-1 uppercase ${
+                    dmMono.className
+                  } text-[14px] ${
                     pathname === item.url
                       ? "text-white bg-cyan-700 rounded-b-xs"
                       : "text-p-white-100"
@@ -97,7 +100,7 @@ function Header() {
             </button>
 
             <div
-              className={` h-full capitalize px-4 flex items-center font-oswald text-[15px] text-white bg-cyan-700 rounded-b-xs `}
+              className={` h-full px-4 flex items-center uppercase ${dmMono.className} text-[15px] text-white bg-cyan-700 rounded-b-xs `}
             >
               {/* <item.icon className="h-4 w-4" /> */}
               <span className=" mt-[2px]">{selected.title}</span>
@@ -120,7 +123,7 @@ function Header() {
               />
             </svg>
 
-            <div className="flex flex-col">
+            <div className={`flex flex-col ${dmMono.className} `}>
               <div className="text-[11px]">Got a project?</div>
               <a
                 href="mailto:starafolab@gmail.com"
