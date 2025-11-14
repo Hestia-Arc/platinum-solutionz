@@ -4,6 +4,7 @@ import { useState } from "react";
 import { projects as initialProjects } from "@/resources/data";
 import UiLine from "@/components/ui-line";
 import { Link2Icon } from "lucide-react";
+import { dmMono } from "@/resources/fonts";
 
 type Project = (typeof initialProjects)[number];
 
@@ -13,19 +14,19 @@ function Portfolio() {
 
   return (
     <div
-      className={` w-full h-full flex flex-col-reverse md:flex-row md:pl-24 bg-p-dark-600`}
+      className={`${dmMono.className} w-full h-full flex flex-col-reverse md:flex-row md:pl-24 bg-p-dark-600`}
     >
       <div className="h-[50%] w-full md:w-1/2 md:pr-20">
         <div className="mx-5 my-14 pb-20 md:pb-0 md:mx-0 ">
           <div>
-            <div className=" w-full h-full flex flex-col gap-10">
+            <div className={`  w-full h-full flex flex-col gap-10`}>
               <div>
-                <h6 className=" w-fit text-[11.5px] text-primary uppercase font-oswald ">
+                <h6 className={` w-fit text-[11.5px] text-primary uppercase  `}>
                   {selected?.type}
                 </h6>
-                <div className=" inline-flex items-center sm:w-[80%] mb-4 md:mb-5 ">
+                <div className=" inline-flex items-center sm:w-[100%] mb-4 md:mb-5 ">
                   <h3
-                    className={`font-oswald text-p-white-200 leading-8 md:leading-12 text-[24px] capitalize lg:text-[32px] tracking-wide h-fit`}
+                    className={`font-oswald font-bold text-p-white-200 leading-8 md:leading-12 text-[24px] capitalize lg:text-[38px] tracking-wide h-fit`}
                   >
                     {selected?.title}
                   </h3>
@@ -84,7 +85,9 @@ function Portfolio() {
       >
         <div>
           <div className="pr-[50px] ">
-            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]">
+            <h3
+              className={`font-oswald text-right font-light tracking-tighter capitalize text-[28px] md:text-[44px]`}
+            >
               Portfolio
             </h3>
             {/* <h3 className=" text-right font-oswald font-bold tracking-tighter capitalize text-[28px] md:text-[44px] mt-[-14px] mb-3 md:mb-5">
@@ -98,7 +101,7 @@ function Portfolio() {
                 return (
                   <button
                     key={i}
-                    className={`h-[52px] w-full  font-oswald flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
+                    className={`h-[52px] w-full flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
                       item?.title === selected?.title
                         ? "bg-p-white-200 text-primary"
                         : ""

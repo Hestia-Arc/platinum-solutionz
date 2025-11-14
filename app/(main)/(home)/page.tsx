@@ -1,3 +1,4 @@
+import { dmMono } from "@/resources/fonts";
 import { Metadata } from "next";
 
 // &apos; = '
@@ -34,7 +35,7 @@ export default function Home() {
         <div className="relative pt-16 md:pt-20 flex justify-end">
           <div className="absolute top-0 bottom-0 right-0 bg-primary/20 w-[80px] md:w-[100px]"></div>
 
-          <p className={`cbase-text w-[80%] md:w-[40%] `}>
+          <p className={` ${dmMono.className} cbase-text w-[80%] md:w-[40%] `}>
             I specialize in developing websites and web applications that bridge
             the gap between complex human needs and technological solutions.
           </p>
@@ -43,17 +44,20 @@ export default function Home() {
         {/* b */}
         <div className="mt-20 flex w-fit p-2 sm:ml-[-20px] z-[99]">
           {/* <div className="bg-p-dark-700 w-[30px] h-full"></div> */}
-          <div className=" bg-p-dark-600 py-8 ml-[-5px] sm:ml-[-30px] ">
+          <div className=" bg-p-dark-600 py-5 sm:py-8 ml-[-5px] sm:ml-[-30px] ">
             <div className=" flex gap-[4px]">
               <h2
-                className={`  text-[#f2f2f2] font-marcellus text-[40px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
+                className={`  text-[#f2f2f2] font-oswald text-[48px] md:text-[75px] capitalize font-bold leading-tight -tracking-wide `}
               >
                 Afolabi Esther
               </h2>
               {/* <div className="mt-[62px] w-3 h-3 bg-primary"></div> */}
             </div>
 
-            <h5 className=" text-p-dark-400/60 font-manrope text-[18px] sm:text-[24px] capitalize font-medium leading-tight tracking-tight">
+            <h5
+              className={` text-p-dark-400/60 ${dmMono.className} capitalize
+               text-[18px] sm:text-[24px] font-light leading-tight tracking-wide`}
+            >
               Software Developer
             </h5>
           </div>

@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import React from "react";
 import "../styles/globals.css";
 import Header from "./(main)/_components/header";
+import { GoogleAnalytics } from "@/utils/google-analytics";
 
-const title = "Platinum Solutnz | Software Developer";
+const title = "Platinum Solutionz | Software Developer";
 const description = "Esther's Portfolio";
 
 export const metadata: Metadata = {
@@ -50,6 +51,8 @@ function RootLayout({ children }: { children: React.ReactNode }) {
       <body
         className={`h-screen flex  min-w-[320px] max-w-[1440px] mx-auto 2xl:h-[700px] antialiased`}
       >
+        <GoogleAnalytics gaId="G-FG962JDMZP" />
+
         <div className=" h-screen w-full bg-p-dark-600 flex flex-col">
           <main className=" h-full w-full overflow-y-auto">{children}</main>
           <div className="fixed bottom-0 right-0 left-0 z-[999999]">

@@ -1,5 +1,7 @@
 import {
   Didact_Gothic,
+  DM_Mono,
+  DM_Sans,
   Manrope,
   Marcellus,
   Montserrat,
@@ -9,6 +11,18 @@ import {
   Taviraj,
   Urbanist,
 } from "next/font/google";
+
+export const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+});
+
+export const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "700"],
+});
 
 export const manrope = Manrope({
   variable: "--font-manrope",
