@@ -12,7 +12,7 @@ const socialList = [
   {
     label: "LinkedIn",
     icon: LinkedinIcon,
-    link: "https://www.linkedin.com/in/platinum-esther-dev/",
+    link: "https://www.linkedin.com/in/architectesther2411/",
   },
   { label: "X", icon: X, link: "https://twitter.com/arc_hestia00" },
 ];
