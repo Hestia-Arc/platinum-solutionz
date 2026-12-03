@@ -68,12 +68,15 @@ function page() {
                 </h3>
                 <div className="pl-1">
                   <p className="cbase-text mb-4">
-                    I'm a driven and detail-oriented software developer experienced in building web applications, with a growing focus on backend engineering and developing reliable software solutions.
+                    I&apos;m a driven and detail-oriented software developer
+                    experienced in building web applications, with a growing
+                    focus on backend engineering and developing reliable
+                    software solutions.
                   </p>
                   <p className="cbase-text">
-                    Combinig my frontend experience with backend development 
-                    and an interest in AI-powered technologies to build functional, 
-                    scalable, and meaningful digital solutions.
+                    Combining my frontend experience with backend development
+                    and an interest in AI-powered technologies to build
+                    functional, scalable, and meaningful digital solutions.
                   </p>
                 </div>
               </div>
@@ -131,28 +134,7 @@ function page() {
                 </h4>
               </div>
               <div className="flex flex-wrap gap-2 cbase-text mt-2">
-                {[
-                  "JavaScript",
-                  "TypeScript",
-                  "Python",
-                  "Go",
-                  "SQL",
-                ]?.map((item, i) => (
-                  <div key={i} className="">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* bk */}
-            <div className=" mt-5">
-              <div className="flex items-center gap-2">
-                <UiLine />
-                <h4 className=" -mt-3  text-[14px] text-p-dark-500">Frontend/Backend</h4>
-              </div>
-              <div className="flex flex-wrap gap-2 cbase-text mt-2">
-                {["React.js", "Nest.js", "FastAPI", "PostgreSQL", "Prisma ORM"]?.map(
+                {["JavaScript", "TypeScript", "Python", "Go", "SQL"]?.map(
                   (item, i) => (
                     <div key={i} className="">
                       {item}
@@ -162,18 +144,45 @@ function page() {
               </div>
             </div>
 
-            {/* de tls */}
+            {/* bk */}
             <div className=" mt-5">
               <div className="flex items-center gap-2">
                 <UiLine />
-                <h4 className=" -mt-3  text-[14px] text-p-dark-500">Development Tools</h4>
+                <h4 className=" -mt-3  text-[14px] text-p-dark-500">
+                  Frontend/Backend
+                </h4>
               </div>
               <div className="flex flex-wrap gap-2 cbase-text mt-2">
-                {["Git", "Github", "Docker", "Supabase", "Figma"]?.map((item, i) => (
+                {[
+                  "React.js",
+                  "Nest.js",
+                  "FastAPI",
+                  "PostgreSQL",
+                  "Prisma ORM",
+                ]?.map((item, i) => (
                   <div key={i} className="">
                     {item}
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* de tls */}
+            <div className=" mt-5">
+              <div className="flex items-center gap-2">
+                <UiLine />
+                <h4 className=" -mt-3  text-[14px] text-p-dark-500">
+                  Development Tools
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2 cbase-text mt-2">
+                {["Git", "Github", "Docker", "Supabase", "Figma"]?.map(
+                  (item, i) => (
+                    <div key={i} className="">
+                      {item}
+                    </div>
+                  )
+                )}
               </div>
             </div>
           </div>
