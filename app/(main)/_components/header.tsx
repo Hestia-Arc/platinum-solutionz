@@ -107,7 +107,7 @@ function Header() {
             </div>
           </div>
 
-          <div className="h-[52px] pt-4 pr-1 md:pr-0 flex items-center gap-1 text-primary ">
+          <div className="h-[52px] pt-4 pl-1 pr-1 md:pr-0 flex items-center gap-1 text-primary ">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"

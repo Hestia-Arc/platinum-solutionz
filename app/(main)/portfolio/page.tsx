@@ -26,7 +26,7 @@ function Portfolio() {
                 </h6>
                 <div className=" inline-flex items-center sm:w-[100%] mb-4 md:mb-5 ">
                   <h3
-                    className={`font-oswald font-bold text-p-white-200 leading-8 md:leading-12 text-[24px] capitalize lg:text-[38px] tracking-wide h-fit`}
+                    className={`font-oswald font-bold text-p-white-200 leading-8 md:leading-12 text-[28px] capitalize lg:text-[38px] tracking-wide h-fit`}
                   >
                     {selected?.title}
                   </h3>
@@ -84,9 +84,9 @@ function Portfolio() {
         className="w-full h-[500px] sm:h-full md:w-1/2 text-p-white-100 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
       >
         <div>
-          <div className="pr-[50px] ">
+          <div className=" pr-[45px] sm:pr-[50px] ">
             <h3
-              className={`font-oswald text-right font-light tracking-tighter capitalize text-[28px] md:text-[44px]`}
+              className={`font-oswald text-right font-light tracking-tighter capitalize text-[32px] md:text-[44px]`}
             >
               Portfolio
             </h3>
@@ -95,13 +95,13 @@ function Portfolio() {
             </h3> */}
           </div>
 
-          <div className=" bg-primary/88 pr-[50px] h-[200px] overflow-y-scroll sm:h-fit min-w-[200px] py-10 md:py-14 rounded-[2px]">
+          <div className=" bg-primary/88 pr-[45px] sm:pr-[50px] h-[200px] overflow-y-scroll sm:h-fit min-w-[200px] py-10 md:py-14 rounded-[2px]">
             <div className="">
               {projectList?.map((item, i) => {
                 return (
                   <button
                     key={i}
-                    className={`h-[52px] w-full flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
+                    className={`h-[52px] w-full flex items-center px-6 sm:px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
                       item?.title === selected?.title
                         ? "bg-p-white-200 text-primary"
                         : ""
