@@ -36,8 +36,8 @@ export default function Home() {
           <div className="absolute top-0 bottom-0 right-0 bg-primary/20 w-[80px] md:w-[100px]"></div>
 
           <p className={` ${dmMono.className} cbase-text w-[80%] md:w-[40%] `}>
-            I specialize in developing websites and web applications that bridge
-            the gap between complex human needs and technological solutions.
+            I develop software solutions that connect business needs with technology, building reliable backend systems, integrated applications, and AI-powered solutions 
+            that simplify operations and create meaningful impact.
           </p>
         </div>
 

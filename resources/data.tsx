@@ -20,26 +20,30 @@ export interface IProjectProps {
 export const projects: IProjectProps[] = [
   {
     id: 1,
-    title: "Cr-Cycle AI-Powered CRM",
-    img: "/p-cr-crm.png",
-    link: "https://cr-cycle-crm.vercel.app/",
-    desc: "An AI-powered real estate crm.(in development mode). ",
+    title: "LeCadence Decor",
+    img: "/Cadence-Store.png",
+    link: "https://lecadance-decor--storefront.pages.dev/",
+    desc: "Developing a full-stack e-commerce platform. (in development) ",
     stack: [
-      "Nestjs, Neon, Prisma, Zod, Nextjs, Typescript, Tanstack Query, Shadcn UI, TailwindCSS",
+      "Reactjs, Typescript, TailwindCSS, ReduxToolkits, Nestjs, PostgreSQL, Supabase, Turborepo,",
+    ],
+    src: "https://github.com/Hestia-Arc/cadence-store.git",
+    type: "web app",
+  },
+   {
+    id: 2,
+    title: "AI Product Integrity System",
+    img: "/Product-Listing-pic.png",
+    link: "https://ai-pd-integrity-system-solz.streamlit.app/",
+    desc: "AI-powered product listing integrity monitoring application.(in development)",
+    stack: [
+      "Python, Google Gemini API, Pydantic, Streamlit",
     ],
     src: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
     api: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
     type: "web app",
   },
-  // {
-  //   id: 2,
-  //   title: "Recykle Naija",
-  //   img: "/Weather-Application.resized.png",
-  //   link: "",
-  //   desc: "A gamify recycling app(3mtt hackathon project)",
-  //   stack: ["React-Native, Expo, Mobx, Tanstack Query, TailwindCSS"],
-  //   type: "mobile app",
-  // },
+  
   {
     id: 3,
     title: "Icon Legal",
@@ -54,29 +58,15 @@ export const projects: IProjectProps[] = [
     title: "Reydesk",
     img: "/reydesk-shot.png",
     link: "https://reydesk.com",
-    desc: "An help-desk management system. ",
+    desc: "An help-desk management system. (At Netware Innovative Labs)",
     stack: [
       "React, Typescript, MUI, TailwindCSS, ReduxToolkits, Socket.io, Axios, Framer-motion",
     ],
     src: "",
     type: "web app",
   },
-
   {
     id: 5,
-    title: "LeCadence store",
-    img: "/Cadence-Store.png",
-    link: "https://cadence-store.vercel.app/",
-    desc: "A PERN e-commerce platform.",
-    stack: [
-      "Reactjs, Typescript, TailwindCSS, ReduxToolkits, Supabase, Framer-motion,",
-    ],
-    src: "https://github.com/Hestia-Arc/cadence-store.git",
-    type: "web app",
-  },
-
-  {
-    id: 6,
     title: "Splitify",
     img: "/Splitify-dashboard.png",
     link: "https://splitify-frontend.onrender.com",
@@ -92,16 +82,39 @@ export const projects: IProjectProps[] = [
     type: "web app",
   },
   {
-    id: 7,
+    id: 6,
     title: "Spring Strategy",
     img: "/Home-SpringStrategyPic.png",
-    // link: "https://springstrategy.com.ng",
+    link: "https://spring-strategy-f148c.firebaseapp.com/",
     desc: "A responsive website for a consulting firm.",
     stack: ["HTML, CSS, Vanilla Javascript "],
     // src: "https://github.com/Hestia-Arc/spring-strategy.git",
     p1: "A responsive website for a consulting firm that conduct research to provide innovative ideas to their clients by analyze market trends, assess operational efficiency, or identify growth opportunities. ",
     type: "website",
   },
+// {
+  //   id: 1,
+  //   title: "Cr-Cycle AI-Powered CRM",
+  //   img: "/p-cr-crm.png",
+  //   link: "https://cr-cycle-crm.vercel.app/",
+  //   desc: "An AI-powered real estate crm.(in development mode). ",
+  //   stack: [
+  //     "Nestjs, Neon, Prisma, Zod, Nextjs, Typescript, Tanstack Query, Shadcn UI, TailwindCSS",
+  //   ],
+  //   src: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
+  //   api: "https://github.com/Hestia-Arc/cr-cycle-crm.git",
+  //   type: "web app",
+  // },
+  // {
+  //   id: 2,
+  //   title: "Recykle Naija",
+  //   img: "/Weather-Application.resized.png",
+  //   link: "",
+  //   desc: "A gamify recycling app(3mtt hackathon project)",
+  //   stack: ["React-Native, Expo, Mobx, Tanstack Query, TailwindCSS"],
+  //   type: "mobile app",
+  // },
+
   // {
   //   id: 8,
   //   title: "SciPrimeX",

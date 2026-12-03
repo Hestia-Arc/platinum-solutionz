@@ -53,11 +53,11 @@ function Experiences() {
         className="w-full h-[500px] sm:h-full md:w-1/2 text-p-white-100 inset-0 pl-10 md:pl-20 py-10 md:py-14 flex justify-end "
       >
         <div>
-          <div className="pr-[50px] ">
+          <div className="pr-[45px] sm:pr-[50px] ">
             {/* <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]">
               Work
             </h3> */}
-            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[28px] md:text-[44px]  mb-1 md:mb-1">
+            <h3 className=" text-right font-oswald font-light tracking-tighter capitalize text-[32px] md:text-[44px]  mb-1 md:mb-1">
               Experience
             </h3>
             {/* <p className="cbase-text">
@@ -66,13 +66,13 @@ function Experiences() {
             </p> */}
           </div>
 
-          <div className=" bg-primary/88 pr-[50px] h-fit min-w-[200px] py-10 md:py-14 rounded-[2px]">
+          <div className=" bg-primary/88 pr-[45px] sm:pr-[50px] h-fit min-w-[200px] py-10 md:py-14 rounded-[2px]">
             <div className="">
               {expList?.map((item, i) => {
                 return (
                   <button
                     key={i}
-                    className={`h-[52px] w-full flex items-center px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
+                    className={`h-[52px] w-full flex items-center px-6 sm:px-8 border-b-[1px] border-p-dark-400/40 transition-all duration-500 ${
                       item?.name === xCard?.name
                         ? "bg-p-white-200 text-primary"
                         : ""
@@ -176,8 +176,16 @@ export default Experiences;
 
 const expList = [
   {
+    name: "Learn2Earn AI Engineering Training",
+    date: "Feb 2026 - Present",
+    role: "AI Engineering Training",
+    info: [
+      "Practical training and project-based learning covering full-stack software development, backend engineering, Python application development, and AI-powered applications.",
+    ],
+  },
+  {
     name: "Netware Innovative Labs",
-    date: "April 2024 - Present",
+    date: "April 2024 - June 2025",
     role: "Frontend Developer",
     info: [
       "Contributed to translating high-fidelity Figma designs into functional and accessible user interfaces by collaborating with the Frontend Lead  UI designer using React, TailwindCSS and MUI, ensuring a consistent and enjoyable user interface across the application.",
